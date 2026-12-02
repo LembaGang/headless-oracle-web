@@ -67,6 +67,7 @@ Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --ch
 ## Test kit and spec
 
 - [Test kit: five tampering cases and an untouched control, chain alone against witnessed](https://github.com/LembaGang/chirindo/tree/main/examples/e015-4-kit)
+- [Agent log tampering: what nine log tools' documents say, ours included](https://headlessoracle.com/scorecard/agent-log-tampering)
 - The [Witness spec](https://api.headlessoracle.com/v1/witness/spec) is machine-readable: request format, every check in order, receipt format, signing and its limits.
 - [Check a log against its witness receipt in your browser](https://headlessoracle.com/verify), or offline with [@headlessoracle/receipt-verify](https://www.npmjs.com/package/@headlessoracle/receipt-verify) and `chirindo verify`.
 - [For auditors and insurers: checking a log without relying on the operator](https://headlessoracle.com/auditors)

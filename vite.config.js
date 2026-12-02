@@ -31,6 +31,7 @@ export default defineConfig({
         evidenceForJustt: resolve(__dirname, 'evidence/for/justt.html'),
         evidenceForChargebacks911: resolve(__dirname, 'evidence/for/chargebacks911.html'),
         errata2026Calendars: resolve(__dirname, 'errata-2026-calendars.html'),
+        scorecardAgentLogTampering: resolve(__dirname, 'scorecard/agent-log-tampering.html'),
       },
     },
   },

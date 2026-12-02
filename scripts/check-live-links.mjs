@@ -29,6 +29,15 @@
  * other host is fetched (HEAD, then GET, 15 s timeout) and reported; it fails the gate
  * only on 404 or 410 (confirmed through the host's API where there is one).
  *
+ * Two addresses are never requested by this gate, in any spelling (DENY below): every request
+ * goes through guardedFetch, which refuses them before any request and checks each redirect hop.
+ * A direct link to one, an address in a discovery file, or an outside link that redirects to one
+ * prints DENIED and does not fail the gate; a same-origin or sitemap address that redirects to one
+ * is reported as a failed fetch (FAIL), and a discovery-file address whose API lookup redirects to
+ * one as an ERROR (nothing is requested on any of these paths). For every other address
+ * guardedFetch follows redirects as Node's fetch does, as the tests in check-live-links.test.mjs
+ * compare case by case.
+ *
  * Then sitemap drift (W5): every built page without `noindex` must be in the live
  * sitemap.xml, and every sitemap URL must be indexable (in dist/ without `noindex`, or
  * 200 live without a noindex meta or X-Robots-Tag). Drift recorded in
@@ -62,11 +71,75 @@ const UA = 'headless-oracle-web check-live-links (+https://headlessoracle.com)';
 
 class SourceError extends Error {}
 
+/**
+ * Addresses this gate never requests (deny list, added 2026-12-01). Each entry is a path on
+ * github.com, www.github.com or api.github.com (the API's /repos/ form included), compared
+ * lowercased, percent-decoded, with repeated and trailing slashes removed, with any suffix, query
+ * or fragment, the issue number with or without leading zeros. GitHub's /repositories/<id>/ form
+ * is not listed (the ids are not known here).
+ */
+const DENY = [
+  /^(?:\/repos)?\/agentsystems\/agentsystems-notary\/issues\/0*40(?:\D.*)?$/,
+  /^(?:\/repos)?\/datadog\/documentation\/issues\/0*41891(?:\D.*)?$/,
+];
+
+export function isDenied(raw) {
+  let u;
+  try { u = new URL(raw); } catch { return false; }
+  const host = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!['github.com', 'www.github.com', 'api.github.com'].includes(host)) return false;
+  let p = u.pathname;
+  try { p = decodeURIComponent(p); } catch { /* malformed escape: compare it as written */ }
+  p = p.toLowerCase().replace(/\/{2,}/g, '/').replace(/\/+$/, '');
+  return DENY.some((re) => re.test(p));
+}
+
+export class DeniedError extends Error {}
+
+/**
+ * fetch, except that a denied address is never requested, directly or on a redirect hop. With
+ * redirect 'manual' it is one fetch. With redirect 'follow' (fetch's default) it follows redirects
+ * by hand the way Node's fetch (undici) does: only 301, 302, 303, 307 and 308 with a Location
+ * header; a Location holding bytes outside 0x20 to 0x7E read as UTF-8; a Location that does not
+ * parse, or whose scheme is not http or https, or that carries a user name or password, and a 21st
+ * redirect, are network errors thrown as fetch throws them (TypeError "fetch failed"); a redirect's
+ * body is not read. This gate sends only GET and HEAD without a body, so a 303 changes nothing.
+ * A Location value that starts or ends with a tab or space, or holds CR, LF or NUL, is an error,
+ * as in fetch.
+ */
+const FOLLOWED = new Set([301, 302, 303, 307, 308]);
+const FETCH_REDIRECT_LIMIT = 20;
+
+export async function guardedFetch(url, init = {}) {
+  const follow = (init.redirect ?? 'follow') === 'follow';
+  let current = String(url);
+  for (let count = 0; ; count++) {
+    if (isDenied(current)) throw new DeniedError(current);
+    const res = await fetch(current, { ...init, redirect: 'manual' });
+    if (!follow) return res;
+    let location = res.headers.get('location');
+    if (!FOLLOWED.has(res.status) || location === null) return res;
+    // As undici does: a Location value starting or ending with a tab or space, or holding CR, LF or
+    // NUL, is not a valid header value; fetch fails on it.
+    if (/^[\t ]|[\t ]$|[\r\n\0]/.test(location)) throw new TypeError('fetch failed', { cause: new Error('invalid Location header value') });
+    // As undici does: a Location holding bytes outside 0x20-0x7E is read as UTF-8.
+    if (/[^\x20-\x7e]/.test(location)) location = Buffer.from(location, 'latin1').toString('utf8');
+    let next;
+    try { next = new URL(location, current); } catch (e) { throw new TypeError('fetch failed', { cause: e }); }
+    if (next.protocol !== 'http:' && next.protocol !== 'https:') throw new TypeError('fetch failed', { cause: new Error('URL scheme must be a HTTP(S) scheme') });
+    if (count >= FETCH_REDIRECT_LIMIT) throw new TypeError('fetch failed', { cause: new Error('redirect count exceeded') });
+    if (next.username || next.password) throw new TypeError('fetch failed', { cause: new Error('cross origin not allowed for request mode "cors"') });
+    // As undici does: the redirect's body is not waited for.
+    await res.body?.cancel().catch(() => {});
+    current = next.href;
+  }
+}
+
 /** Follows up to MAX_REDIRECTS redirects by hand so the count is enforced. */
 async function get(url) {
   let current = url;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const res = await fetch(current, {
+    const res = await guardedFetch(current, {
       redirect: 'manual',
       headers: { 'User-Agent': UA },
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -134,6 +207,7 @@ async function checkOne(item, ctx) {
   try {
     r = await get(url);
   } catch (e) {
+    if (e instanceof DeniedError) return { level: 'DENIED', line: `DENIED  ${rule} ${url} redirects to ${e.message} (never requested)` };
     return { level: 'ERROR', line: `ERROR ${rule.padEnd(7)} ${url} fetch failed (${e.message})` };
   }
   const final = r.url !== url ? ` -> ${r.url}` : '';
@@ -207,7 +281,8 @@ export async function runLiveLinks({ allowDistFixes = true } = {}) {
   const dist = resolve('dist');
   const items = new Map();
   const skipped = [];
-  const add = (url, rule) => items.set(`${rule} ${url}`, { url, rule });
+  const denied = new Set();
+  const add = (url, rule) => (isDenied(url) ? denied.add(url) : items.set(`${rule} ${url}`, { url, rule }));
 
   let sitemap, catalog;
   const texts = [];
@@ -264,12 +339,13 @@ export async function runLiveLinks({ allowDistFixes = true } = {}) {
   const lines = results.map((r) => r.line);
   const uniqSkipped = [...new Set(skipped)];
   for (const s of uniqSkipped) lines.push(`SKIPPED template ${s}`);
+  for (const d of denied) lines.push(`DENIED  ${d} (in a discovery file; never requested)`);
   const count = (lvl) => results.filter((r) => r.level === lvl).length;
   const fixed = results.filter((r) => r.line.endsWith('(fixed by this deploy)')).length;
   lines.push(
     `SUMMARY ${results.length} checked: ${count('PASS')} pass (${fixed} fixed by this deploy), ${count('FAIL')} fail, ` +
       `${count('ERROR')} error; ${uniqSkipped.length} skipped template(s); sources: sitemap ${locs.length} locs, ` +
-      `${TEXT_SOURCES.join(' ')}, api-catalog ${catalog.linkset.length} anchors; allowDistFixes=${allowDistFixes}`,
+      `${TEXT_SOURCES.join(' ')}, api-catalog ${catalog.linkset.length} anchors; allowDistFixes=${allowDistFixes}${denied.size ? `; ${denied.size} denied (never requested)` : ''}`,
   );
   // Links inside the built pages (W4). Dead links on /blog shipped for months because only
   // the discovery files were checked; every href a reader can click is checked now too.
@@ -330,7 +406,7 @@ export async function checkSitemapDrift(dist, locs) {
       continue;
     }
     try {
-      const res = await fetch(ORIGIN + p, { redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+      const res = await guardedFetch(ORIGIN + p, { redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
       const body = await res.text();
       const robots = res.headers.get('x-robots-tag') || '';
       if (res.status !== 200) notIndexable.push(`${p} (live ${res.status})`);
@@ -407,10 +483,10 @@ function idsIn(html) {
 async function probe(url) {
   const opts = (method) => ({ method, redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(EXTERNAL_TIMEOUT_MS) });
   try {
-    const h = await fetch(url, opts('HEAD'));
+    const h = await guardedFetch(url, opts('HEAD'));
     if (h.status < 400) return { status: h.status };
-  } catch { /* some hosts refuse HEAD; GET decides */ }
-  const g = await fetch(url, opts('GET'));
+  } catch (e) { if (e instanceof DeniedError) throw e; /* some hosts refuse HEAD; GET decides */ }
+  const g = await guardedFetch(url, opts('GET'));
   await g.arrayBuffer().catch(() => {});
   return { status: g.status };
 }
@@ -420,6 +496,7 @@ export async function checkPageLinks(dist, redirects) {
   const files = htmlFiles(dist);
   const internal = new Map(); // url -> [pages]
   const external = new Map();
+  const deniedLinks = new Map();
   let fail = 0;
   for (const file of files) {
     const html = readFileSync(file, 'utf8');
@@ -432,6 +509,12 @@ export async function checkPageLinks(dist, redirects) {
       let u;
       try { u = new URL(raw, base); } catch { lines.push(`FAIL  href    ${raw} on ${servedPath(dist, file)} (unparseable)`); fail++; continue; }
       if (!/^https?:$/.test(u.protocol)) { lines.push(`FAIL  href    ${raw} on ${servedPath(dist, file)} (scheme ${u.protocol})`); fail++; continue; }
+      if (isDenied(u.href)) {
+        const k = u.href.split('#')[0];
+        if (!deniedLinks.has(k)) deniedLinks.set(k, new Set());
+        deniedLinks.get(k).add(servedPath(dist, file));
+        continue;
+      }
       const map = u.hostname === 'headlessoracle.com' ? internal : external;
       const key = u.hostname === 'headlessoracle.com' ? u.pathname + u.hash : u.href.split('#')[0];
       if (!map.has(key)) map.set(key, new Set());
@@ -484,13 +567,15 @@ export async function checkPageLinks(dist, redirects) {
       }
       return { fail: false, line: `${status < 400 ? 'PASS ' : 'NOTE '} external ${url} ${status}` };
     } catch (e) {
+      if (e instanceof DeniedError) return { fail: false, line: `DENIED  external ${url} redirects to ${e.message} (never requested)` };
       return { fail: false, line: `NOTE  external ${url} not reachable from here (${e.name === 'TimeoutError' ? 'timeout' : e.message})` };
     }
   });
   for (const r of extResults) { lines.push(r.line); if (r.fail) fail++; }
+  for (const [d, pages] of deniedLinks) lines.push(`DENIED  external ${d} on ${[...pages].slice(0, 3).join(', ')} (never requested)`);
 
   lines.push(`PAGE-LINKS ${files.length} built pages: ${internal.size} same-origin targets (${live.length} not in dist, checked live), ` +
-    `${external.size} external; ${fail} fail`);
+    `${external.size} external${deniedLinks.size ? `, ${deniedLinks.size} denied (never requested)` : ''}; ${fail} fail`);
   return { fail, lines };
 }
 
