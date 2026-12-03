@@ -67,7 +67,7 @@ npx -y @headlessoracle/chirindo verify .gate/sessions/<session-id>.jsonl --key .
 
 `init` makes the signing key. The second line is the command your MCP client launches in place of your server; `policy.json` lists the tools to deny, and `{"deny": []}` records everything and blocks nothing. `verify` checks every signature and link offline.
 
-Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --checkpoint-every`) is on the main branch of the [Chirindo repository](https://github.com/LembaGang/chirindo); the current npm release, 0.4.0, does not include it yet.
+Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --checkpoint-every`) is in Chirindo's npm release 0.7.0, the latest as of 2026-12-03, and in the [Chirindo repository](https://github.com/LembaGang/chirindo). (Updated on 2026-12-03. First published 2026-10-04, this line read: "Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --checkpoint-every`) is on the main branch of the Chirindo repository; the current npm release, 0.4.0, does not include it yet." It was accurate then. The release tagged v0.5.1 on 2026-10-09 already has these commands.)
 
 ## For auditors and insurers
 

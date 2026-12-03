@@ -240,6 +240,38 @@ const mdTable = (heads, rows) => [
 const fileRows = (files) => files.map((f) => [`<a href="${f.href}"><code>${f.name}</code></a>`, String(f.size), `<code>${f.sha256}</code>`]);
 const fileRowsMd = (files) => files.map((f) => [`[${f.name}](${f.href})`, String(f.size), `\`${f.sha256}\``]);
 
+// ---- the dated corrections -------------------------------------------------------------
+
+// Each withdrawn or updated statement stays on its page word for word with its first-published
+// date, so a reader who saw the old wording can find what changed and when. Each standard
+// text is held once here so that every page carries it character for character.
+const CORRECTED_ON = '2026-12-03';
+const JUSTT_TOP = `Prepared for the Justt team. As of ${CORRECTED_ON}, Justt has not endorsed this page. No page or menu on this site links to this page.`;
+const JUSTT_DESC = `A constructed test case of an agent card dispute, mapped to published kinds of missing evidence. As of ${CORRECTED_ON}, not endorsed by Justt. Corrected and updated on ${CORRECTED_ON}.`;
+const S1 = 'The bundle does not show who signed the instruction: it shows only that the instruction was signed with its principal key, the key the instruction names as its signer, which in the constructed cases on this site is a test key made for the example; it does not show that any customer approved the instruction.';
+const S0R = (ref) => `Headless Oracle withdrew this wording on ${CORRECTED_ON}, for the reason given in ${ref}.`;
+const S3 = `Corrected on ${CORRECTED_ON}. Every exhibit PDF on this site (the online and offline letter PDFs of we-4-1, we-4-2, we-5-1 and we-5-2, first published 2026-10-26), and any exhibit made with the verifier at commit 6285832c, has a line that begins "The customer's signed instruction with its limits:". Headless Oracle withdrew this wording on ${CORRECTED_ON}. ${S1} Read that line as beginning "The instruction with its limits:". The exhibits carry test values (a TEST order id and a .example merchant) but do not say on their own that their case is constructed. The PDFs are kept as published and are not regenerated, so they stay byte for byte as first published. The copy of the verifier inside chirindo-evidence-6285832c2944.zip (first published 2026-10-26) uses the same phrase, "the customer's signed instruction", in its examples/evidence-bundle/lib/exhibit.mjs line 81 and examples/evidence-bundle/README.md line 159, and the zip holds copies of the four offline letter PDFs; the zip is also kept as published.`;
+const S4 = `Nothing is withdrawn. Where this page shows a verdict or a row saying that a decision or an instruction was recorded before the charge, that holds because the case was built that way: each stated authorization time is the witness receipt's time plus 60 seconds, written to the whole second, and the verdicts come from an online run that read Headless Oracle's witness. An offline run of the verifier never gives those verdicts. They do not describe Chirindo's purchase check. In Chirindo 0.7.0, the latest npm release as of ${CORRECTED_ON}, the purchase check sends its checkpoint to the witness after it has answered, and a witness failure does not change the answer. A provider that seeks authorization as soon as it has the answer can do so before the witness has seen the record, so such a record can show as witnessed after the authorization time, or not witnessed at all. Chirindo 0.7.0 has no option for the purchase check to wait for the witness before it answers.`;
+const DEF = 'Terms used on this page: Chirindo is Headless Oracle\'s open-source (Apache-2.0) software. Its gate checks each action an AI agent sends through it and signs a record of its decision, kept in a log; a checkpoint is a signed summary of such a log (the gate\'s, or the purchase check\'s) at one moment; the witness is Headless Oracle\'s service that signs a receipt saying when it saw a checkpoint; the verifier is the open-source (Apache-2.0) program that checks a bundle of these records. An online run of the verifier also reads, over the internet, the witness\'s own list of receipts and the key set that the records name; an offline run reads nothing over the internet beyond fetching the bundle file itself when given an order\'s pointer: it uses the bundle, the verifier\'s own pins and the charge details its user states. Chirindo\'s purchase check is a separate part that a payment provider runs before a charge, to test an order against the limits in an instruction the provider signed.';
+const N_JU = `This page was corrected and updated on ${CORRECTED_ON}. Each withdrawn or updated statement is kept, word for word, in the section "Corrections and updates" below, with the date it was first published.`;
+const N_C = `This page was corrected on ${CORRECTED_ON}. Each withdrawn statement is kept, word for word, in the section "Corrections" below, with the date it was first published.`;
+// The gap explanation and the narrowed gap sentence, the same on the Justt and Chargebacks911 pages.
+const G = `The sentence is narrowed to this bundle; Chirindo has not changed in this respect. As of ${CORRECTED_ON}, no record written by Chirindo's purchase check or gate, in its 0.7.0 release or on its main branch, carries a hash of the gate's settings or of the checking rules in its program; a record names the software that wrote it only by name and version. The sentence is narrowed because a reader could take it to mean that Chirindo's records carry nothing about the limits that applied: the records of Chirindo's purchase check (released in version 0.6.0 on 2026-10-30 and not used in this case) carry the instruction's hash, which fixes the limits checked, and, for a refusal, its reasons; an approval carries an empty list of reasons. The purchase check writes no new record when the instruction or the order in a request cannot be read or is malformed, when a record could not be written, or when the same order, with the same order reference, comes again under the same instruction after it was approved, while the instruction is still valid, in which case it returns the earlier record. As of ${CORRECTED_ON}, the evidence-bundle verifier does not read those reasons, and this bundle holds no purchase-check record.`;
+const GAP_NEW = 'Gap: the gate\'s record in this bundle carries no hash of the gate\'s settings or of the checking rules in its program (it names the software that wrote it only by name and version); it is tied to the instruction, because the agent\'s request that the gate recorded carries the instruction\'s hash.';
+const GAP_OLD = 'Gap: a chirindo record does not commit to the policy that produced the decision.';
+// The case pages' description, used as the meta description and quoted in the case pages' note.
+const CASE_DESC = `A constructed card dispute test case: a script-built signed log of an AI agent's decision under a signed instruction, with a live witness receipt, checked against a stated test charge, with the verifier's own verdicts and every file needed to rerun them. Corrected on ${CORRECTED_ON}.`;
+const CASE_DESC_OLD = 'A constructed card dispute test case: a script-built signed log of an AI agent\'s decision under a customer\'s signed instruction, with a live witness receipt, checked against a stated test charge, with the verifier\'s own verdicts and every file needed to rerun them.';
+const PDF_REF = 'the note above about the exhibit PDFs';
+// Note A on a case page: the case's first sentence, withdrawn, and what it now reads.
+const caseNoteA = (oldFirst, newFirst) => `Corrected on ${CORRECTED_ON}. First published 2026-10-26, the first sentence of this section read: "${oldFirst}" ${S0R(PDF_REF)} It now reads: "${newFirst}"`;
+// Note B on a case page: the description, withdrawn, and what it now reads.
+const CASE_NOTE_B = `Corrected on ${CORRECTED_ON}. First published 2026-10-26, this page's description, which search engines and link previews show, read: "${CASE_DESC_OLD}" ${S0R(PDF_REF)} It now reads: "${CASE_DESC}"`;
+const PO_FIRST_OLD = 'This is a constructed test case for one situation: an AI agent orders a physical item for a customer who has signed an instruction that sets limits on what the agent may buy.';
+const PO_FIRST = 'This is a constructed test case for one situation: an AI agent orders a physical item for a customer, under a signed instruction that sets limits on what the agent may buy.';
+const HB_FIRST_OLD = 'This is a constructed test case for one situation: an AI agent books a hotel stay for a customer who has signed an instruction that sets limits on what the agent may book.';
+const HB_FIRST = 'This is a constructed test case for one situation: an AI agent books a hotel stay for a customer, under a signed instruction that sets limits on what the agent may book.';
+
 // ---- the case pages --------------------------------------------------------------------
 
 const CASES = {
@@ -248,9 +280,12 @@ const CASES = {
     title: 'Worked example: a constructed test case of an AI agent ordering a physical item',
     h1: 'A constructed test case: an AI agent orders a physical item, and what the evidence shows',
     case: [
-      'This is a constructed test case for one situation: an AI agent orders a physical item for a customer who has signed an instruction that sets limits on what the agent may buy. A script, using a test key, builds a signed log in the format a Chirindo gate writes, as if for the agent\'s separate decision call. The log\'s checkpoint was sent to Headless Oracle\'s live witness, which signed a receipt with its own clock time. The card charge time is a test value, the witness receipt\'s time plus 60 seconds written to the whole second, so the check that the witness receipt\'s time is before the charge time passes by construction here.',
+      PO_FIRST + ' A script, using a test key, builds a signed log in the format a Chirindo gate writes, as if for the agent\'s separate decision call. The log\'s checkpoint was sent to Headless Oracle\'s live witness, which signed a receipt with its own clock time. The card charge time is a test value, the witness receipt\'s time plus 60 seconds written to the whole second, so the check that the witness receipt\'s time is before the charge time passes by construction here.',
       'The customer, the merchant, the order and the charge are test values made for this example. No real purchase was made, no card was charged, and no AI agent or gate ran: the files show what the verifier checks and what it reports. The limits above are the verifier\'s standard wording for a log of this format; here Headless Oracle holds the test key and a script built the log.',
       'In variant 1 the order is inside the instruction. In variant 2 the order holds a final-sale item, and the instruction allows only refundable items.',
+      S3,
+      caseNoteA(PO_FIRST_OLD, PO_FIRST),
+      CASE_NOTE_B,
     ],
   },
   'hotel-booking': {
@@ -258,9 +293,12 @@ const CASES = {
     title: 'Worked example: a constructed test case of an AI agent booking a hotel',
     h1: 'A constructed test case: an AI agent books a hotel, and what the evidence shows',
     case: [
-      'This is a constructed test case for one situation: an AI agent books a hotel stay for a customer who has signed an instruction that sets limits on what the agent may book. A script, using a test key, builds a signed log in the format a Chirindo gate writes, as if for the agent\'s separate decision call. The log\'s checkpoint was sent to Headless Oracle\'s live witness, which signed a receipt with its own clock time. The card charge time is a test value, the witness receipt\'s time plus 60 seconds written to the whole second, so the check that the witness receipt\'s time is before the charge time passes by construction here.',
+      HB_FIRST + ' A script, using a test key, builds a signed log in the format a Chirindo gate writes, as if for the agent\'s separate decision call. The log\'s checkpoint was sent to Headless Oracle\'s live witness, which signed a receipt with its own clock time. The card charge time is a test value, the witness receipt\'s time plus 60 seconds written to the whole second, so the check that the witness receipt\'s time is before the charge time passes by construction here.',
       'The customer, the hotel, the stay, its dates and the charge are test values made for this example. No real booking was made, no card was charged, and no AI agent or gate ran: the files show what the verifier checks and what it reports. The limits above are the verifier\'s standard wording for a log of this format; here Headless Oracle holds the test key and a script built the log.',
       'In variant 1 the order is inside the instruction. In variant 2 the order holds a non-refundable rate, and the instruction allows only refundable ones.',
+      S3,
+      caseNoteA(HB_FIRST_OLD, HB_FIRST),
+      CASE_NOTE_B,
     ],
   },
 };
@@ -440,7 +478,7 @@ function casePage(slug) {
   if (ex[a].page.limit !== ex[b].page.limit) die(`${slug}: the example's limit differs between the variants`);
   const path = `/evidence/cases/${slug}`;
   const variants = cfg.ids.map((id, i) => variantBlock(id, i + 1));
-  const description = 'A constructed card dispute test case: a script-built signed log of an AI agent\'s decision under a customer\'s signed instruction, with a live witness receipt, checked against a stated test charge, with the verifier\'s own verdicts and every file needed to rerun them.';
+  const description = CASE_DESC;
 
   const body = [
     section('limits', 'What this example does not show', `    <p>The example's own limit, as its page file states it:</p>
@@ -515,8 +553,10 @@ function indexPage() {
     [REPO, `The chirindo repository (commit ${COMMIT})`],
   ];
   const intro = [
-    'A dispute evidence bundle holds the records of what an AI agent was allowed to do and what it did: the customer\'s signed instruction, the gate\'s signed record of the agent\'s decision, and a witness receipt for a checkpoint of that record\'s log. Both worked examples here are constructed test cases: a script builds the signed log with a test key, and only the witness receipts are live.',
+    'A dispute evidence bundle holds the records of what an AI agent was allowed to do and what it did: a signed instruction that sets the agent\'s limits, the gate\'s signed record of the agent\'s decision, and a witness receipt for a checkpoint of that record\'s log. Both worked examples here are constructed test cases: a script builds the signed log with a test key, and only the witness receipts are live.',
     'An open verifier checks a bundle and says what it shows and what it does not, so a merchant, a chargeback platform or a card issuer can check the same files without trusting whoever assembled them.',
+    S3,
+    `Corrected on ${CORRECTED_ON}. First published 2026-10-26, the first sentence of this section read: "A dispute evidence bundle holds the records of what an AI agent was allowed to do and what it did: the customer's signed instruction, the gate's signed record of the agent's decision, and a witness receipt for a checkpoint of that record's log." ${S0R(PDF_REF)} It now reads: "A dispute evidence bundle holds the records of what an AI agent was allowed to do and what it did: a signed instruction that sets the agent's limits, the gate's signed record of the agent's decision, and a witness receipt for a checkpoint of that record's log."`,
   ];
   const body = [
     section('what', 'What it is for', `${intro.map((p) => `    <p>${escHtml(p)}</p>`).join('\n')}
@@ -604,6 +644,7 @@ ${preCmds(pointerCmd)}
     <p>The run above, in this order:</p>
 ${table(['check', 'status', 'detail'], result)}`),
     section('path', 'Verify a bundle file, and make the views', `    <p>With a bundle file in hand, give its path. The exhibit (a one-page PDF for a chargeback platform's exhibits) and the data-point export (a flat JSON object for argument engines) are each made from the verdict JSON alone.</p>
+    <p>${S3}</p>
 ${preCmds(pathCmds)}
     <p>The worked examples' outputs of these commands are on the <a href="/evidence/cases/physical-order">physical order</a> and <a href="/evidence/cases/hotel-booking">hotel booking</a> pages. Every member of the export is defined on <a href="/evidence/datapoints">the data-point sheet</a>.</p>`),
     section('exit', 'Exit codes', table(['command', 'exit', 'meaning'], exits.map(([c, e, m]) => [`<code>${c}</code>`, e, escHtml(m)]))),
@@ -645,6 +686,8 @@ ${mdTable(['check', 'status', 'detail'], resultMd)}
 ## Verify a bundle file, and make the views
 
 With a bundle file in hand, give its path. The exhibit (a one-page PDF for a chargeback platform's exhibits) and the data-point export (a flat JSON object for argument engines) are each made from the verdict JSON alone.
+
+${S3}
 
 ${mdCmds(pathCmds)}
 
@@ -772,6 +815,7 @@ function chargeflowPage() {
   const st = (bid) => V(binding(v1, bid).state);
   const LT = (lid) => `<blockquote><p>${V(lid)}: ${V(limitOf(v1, lid).text)}</p></blockquote>`;
   const item = (text) => (quoted(2, text) ? q(text) : V(text));
+  const CELL = 'An instruction with its limits, signed with its principal key, which in this constructed case is a test key made for the example. The bundle does not show who holds that key, or that any customer approved the instruction.';
 
   const chenLine = quoted(1, 'As agent context becomes available, it belongs in the decisions made at every stage') && chen?.count >= 1
     ? `    <blockquote><p>${q('As agent context becomes available, it belongs in the decisions made at every stage')}</p></blockquote>
@@ -785,7 +829,7 @@ function chargeflowPage() {
     </ul>`;
   const rows = [
     [item('Agent identity and signature check'), `The gate's signed record of which agent key acted. The key's origin, as B-KEY shows it, is headlessoracle.com, the operator itself. A payment network's agent-identity record is not in this bundle.${LT('L6')}`, `B-LOG ${st('B-LOG')}; B-KEY ${st('B-KEY')}`],
-    [item('Customer mandate'), `The customer's signed instruction with its limits.${LT('L12')}`, `B-INS ${st('B-INS')}`],
+    [item('Customer mandate'), `${CELL} Corrected on ${CORRECTED_ON}; see Corrections, item 2.${LT('L12')}`, `B-INS ${st('B-INS')}`],
     [item('Cart as approved and as placed'), `The cart committed at decision time, against the stated charge, and inside the instruction's limits. How the order was placed in the merchant's system is not in this bundle.${LT('L25')}`, `B-CARD ${st('B-CARD')}; B-INS ${st('B-INS')}; <code>agent_order_matches_charge</code> ${V(dp1.agent_order_matches_charge)}`],
     ['Timing', `The witness's received_at before the stated authorization time (B-CARD rule 3).${LT('L3')}${LT('L7')}`, `B-WIT ${st('B-WIT')}; <code>agent_decision_before_auth</code> ${V(dp1.agent_decision_before_auth)}`],
     [`${item('Customer recognition')}, ${item('Payment authentication')}, ${item('Fulfillment')}`, `Not carried by this bundle: they are the platform's and the processor's records. For payment authentication:${LT('L24')}`, 'not carried'],
@@ -794,10 +838,19 @@ function chargeflowPage() {
   const tableHead = mosh?.count >= 1 && s2.status === 200
     ? `    <p>The items of the evidence playbook by ${attribution(2, 'Dan Moshkovich')}, each with what this bundle supplies and the state in variant 1's online verdict:</p>`
     : '    <p>The items of a published evidence playbook, each with what this bundle supplies and the state in variant 1\'s online verdict:</p>';
-  const exhibits = `    <p>Two of the playbook's exhibit names: the ${item('mandate record')} sits beside the customer's signed instruction, and the ${item('cart as approved compared with the order as placed')} beside the cart against the charge. Our exhibit's sections for the customer's signed instruction and for the cart against the charge are in the online exhibits: ${fileLink('we-4-1', 'we-4-1.online.letter.pdf')} and ${fileLink('we-4-2', 'we-4-2.online.letter.pdf')}. The playbook's signature verification record is not mapped here: it is a payment network's agent-identity record, not the gate operator's key.</p>`;
+  const exhibits = `    <p>Two of the playbook's exhibit names: the ${item('mandate record')} sits beside the signed instruction, and the ${item('cart as approved compared with the order as placed')} beside the cart against the charge. Our exhibit's sections for the signed instruction and for the cart against the charge are in the online exhibits: ${fileLink('we-4-1', 'we-4-1.online.letter.pdf')} and ${fileLink('we-4-2', 'we-4-2.online.letter.pdf')}. The playbook's signature verification record is not mapped here: it is a payment network's agent-identity record, not the gate operator's key. Corrected on ${CORRECTED_ON}; see Corrections, item 3.</p>`;
+  // Each item is one line, so that every line holding a withdrawn wording also holds its date.
+  const corrections = [
+    `    <p>On ${CORRECTED_ON} Headless Oracle corrected two statements on this page and the label in the site's exhibit PDFs, and added one note. Each withdrawn statement is kept below word for word, with the date it was first published, in a quotation.</p>`,
+    `    <p><strong>1. Correction: the exhibit PDFs.</strong> ${S3}</p>`,
+    `    <p><strong>2. Correction: who signed the instruction.</strong> First published 2026-10-26, in the row "Customer mandate", the cell read:</p><blockquote><p>The customer's signed instruction with its limits.</p></blockquote><p>${S0R('item 1')} The cell now begins:</p><blockquote><p>${CELL}</p></blockquote>`,
+    `    <p><strong>3. Correction: the exhibits paragraph.</strong> First published 2026-10-26, its first two sentences read:</p><blockquote><p>Two of the playbook's exhibit names: the "mandate record" sits beside the customer's signed instruction, and the "cart as approved compared with the order as placed" beside the cart against the charge. Our exhibit's sections for the customer's signed instruction and for the cart against the charge are in the online exhibits: we-4-1.online.letter.pdf (775084 bytes) and we-4-2.online.letter.pdf (775192 bytes).</p></blockquote><p>${S0R('item 1')} They now read:</p><blockquote><p>Two of the playbook's exhibit names: the "mandate record" sits beside the signed instruction, and the "cart as approved compared with the order as placed" beside the cart against the charge. Our exhibit's sections for the signed instruction and for the cart against the charge are in the online exhibits: we-4-1.online.letter.pdf (775084 bytes) and we-4-2.online.letter.pdf (775192 bytes).</p></blockquote>`,
+    `    <p><strong>4. Note added: what "before the charge" shows here.</strong> ${S4}</p>`,
+  ].join('\n');
   const cmd = runCommands('we-4-1')[8];
   const body = [
-    section('front', 'Read this first', `${packFront('Chargeflow', 'we-4-1')}\n${verdictNote(['we-4-1', 'we-4-2']).html}`),
+    section('front', 'Read this first', `    <p>${N_C}</p>\n    <p>${DEF}</p>\n${packFront('Chargeflow', 'we-4-1')}\n${verdictNote(['we-4-1', 'we-4-2']).html}`),
+    section('corrections', 'Corrections', corrections),
     section('stages', 'At every stage', `${chenLine}\n${stages}`),
     section('items', 'The playbook\'s items', `${tableHead}\n${table(['item', 'what this bundle supplies', 'state in we-4-1'], rows)}\n${exhibits}`),
     section('more', 'Run it', `    <p>The <a href="/evidence/cases/physical-order">physical order case</a>, <a href="/evidence/integration">integration</a>, and <a href="/evidence/examples/${ZIP}"><code>${ZIP}</code></a>. The one command for variant 1, from <code>examples/evidence-bundle</code> after setup:</p>
@@ -818,10 +871,11 @@ function justtPage() {
   const it = (i, plain) => (confirmed ? q(ITEMS[i]) : escHtml(plain));
   const ins = v1.instructions.find((i) => i.cited) ?? die('we-5-1: no cited instruction');
   const limitsShown = ins.card_limits.filter((l) => l.result !== 'not-declared').map((l) => `${V(l.limit)} ${V(l.result)}`).join(', ');
+  const CELL = 'An instruction with card limits, signed with its principal key, which in this constructed case is a test key made for the example. The bundle does not show who holds that key, or that any customer approved the instruction. In Chirindo\'s purchase check, which this case does not use, the agent\'s payment provider signs the instruction, and Chirindo does not see the customer\'s approval.';
   const rows = [
-    [it(0, 'delegated authority'), `The customer's signed instruction.${LT('L12')}`, `B-INS ${st('B-INS')}`],
+    [it(0, 'delegated authority'), `${CELL} Corrected on ${CORRECTED_ON}; see Corrections and updates, item 4.${LT('L12')}`, `B-INS ${st('B-INS')}`],
     [it(1, 'timing and scope of approval'), `The instruction's validity window and card limits, and the witness time against the stated authorization.${LT('L7')}`, `B-INS ${st('B-INS')}; B-WIT ${st('B-WIT')}; <code>agent_decision_before_auth</code> ${V(dp1.agent_decision_before_auth)}`],
-    [it(2, 'rules or parameters that were set'), `The gate's decision on the action (<code>decision</code>: ${V(v1.decision.value)}) and the instruction's card limits as the verdict lists them (${limitsShown}). Gap: a chirindo record does not commit to the policy that produced the decision.`, `B-INS ${st('B-INS')}`],
+    [it(2, 'rules or parameters that were set'), `The gate's decision on the action (<code>decision</code>: ${V(v1.decision.value)}) and the instruction's card limits as the verdict lists them (${limitsShown}). ${GAP_NEW} Updated on ${CORRECTED_ON}; see Corrections and updates, item 5.`, `B-INS ${st('B-INS')}`],
     [it(3, 'whether the agent interpreted the instructions correctly'), `Not shown by the records in this bundle.${LT('L1')}`, 'not shown'],
   ];
   const lead = confirmed
@@ -835,19 +889,31 @@ function justtPage() {
   const upload = fmtOk
     ? `    <p>The evidence upload guide states ${q('Supported formats : PDF')} and ${q('Maximum file size : 6MB')} (<a href="${QURL[4]}">${escHtml(QURL[4])}</a>, read ${V(dateOf(qsrc(4)))}).</p>`
     : '';
+  // Each item is one line, so that every line holding a withdrawn wording also holds its date.
+  const corrections = [
+    `    <p>On ${CORRECTED_ON} Headless Oracle corrected one statement on this page and the label in the site's exhibit PDFs, updated three other statements on this page, and added one note. Each is kept below word for word, with the date it was first published, in a quotation.</p>`,
+    `    <p><strong>1. Update: the line at the top of this page.</strong> First published 2026-10-26, it read:</p><blockquote><p>Prepared for the Justt team. As of 2026-10-26, Justt has not reviewed or endorsed this page, and no page or menu on this site links to it.</p></blockquote><p>Updated on ${CORRECTED_ON}. It now reads:</p><blockquote><p>${JUSTT_TOP}</p></blockquote>`,
+    `    <p><strong>2. Update: this page's description, which search engines and link previews show.</strong> First published 2026-10-27, it read:</p><blockquote><p>A constructed test case of an agent card dispute, mapped to published kinds of missing evidence. Not reviewed or endorsed by Justt.</p></blockquote><p>Updated on ${CORRECTED_ON}. It now reads:</p><blockquote><p>${JUSTT_DESC}</p></blockquote>`,
+    `    <p><strong>3. Correction: the exhibit PDFs.</strong> ${S3}</p>`,
+    `    <p><strong>4. Correction: who signed the instruction.</strong> First published 2026-10-26, in "The missing evidence", row "Proof that the customer delegated authority", the cell read:</p><blockquote><p>The customer's signed instruction.</p></blockquote><p>${S0R('item 3')} The cell now begins:</p><blockquote><p>${CELL}</p></blockquote>`,
+    `    <p><strong>5. Update: the gap in "Rules or parameters that were set".</strong> First published 2026-10-26, the sentence read:</p><blockquote><p>${GAP_OLD}</p></blockquote><p>${G} Updated on ${CORRECTED_ON}. The sentence now reads:</p><blockquote><p>${GAP_NEW}</p></blockquote>`,
+    `    <p><strong>6. Note added: what "before the charge" shows here.</strong> ${S4}</p>`,
+  ].join('\n');
   const cmd = runCommands('we-5-1')[8];
   const body = [
-    section('front', 'Read this first', `${packFront('Justt', 'we-5-1')}\n${verdictNote(['we-5-1', 'we-5-2']).html}`),
+    section('front', 'Read this first', `    <p>${N_JU}</p>\n    <p>${DEF}</p>\n${packFront('Justt', 'we-5-1', JUSTT_TOP)}\n${verdictNote(['we-5-1', 'we-5-2']).html}`),
+    section('corrections', 'Corrections and updates', corrections),
     section('items', 'The missing evidence', `${lead}\n${table(['item', 'what this bundle shows', 'state in we-5-1'], rows)}`),
     section('datapoints', 'The data points', `    <p>The online exports of variant 1 (<code>we-5-1</code>, ${V(dp1.agent_evidence_verdict)}) and variant 2 (<code>we-5-2</code>, ${V(dp2.agent_evidence_verdict)}). Every member is defined on <a href="/evidence/datapoints">the data-point sheet</a>.</p>
 ${table(['member', 'we-5-1', 'we-5-2'], dpRows)}
 ${tailor}`),
     section('exhibit', 'The exhibit', `    <p>The online exhibits, one page each: ${fileLink('we-5-1', 'we-5-1.online.letter.pdf')} and ${fileLink('we-5-2', 'we-5-2.online.letter.pdf')}.</p>
+    <p>Headless Oracle withdrew the line in both exhibits that begins "The customer's signed instruction" on ${CORRECTED_ON} (Corrections and updates, item 3). The files are kept as published.</p>
 ${upload}`),
     section('more', 'Run it', `    <p>The <a href="/evidence/cases/hotel-booking">hotel booking case</a>, <a href="/evidence/integration">integration</a>, and <a href="/evidence/examples/${ZIP}"><code>${ZIP}</code></a>. The one command for variant 1, from <code>examples/evidence-bundle</code> after setup:</p>
 ${preCmds([cmd])}`),
   ].join('\n');
-  return [{ file: 'evidence/for/justt.html', text: htmlPage({ path: '/evidence/for/justt', title: 'Agent dispute evidence, prepared for Justt', description: 'A constructed test case of an agent card dispute, mapped to published kinds of missing evidence. Not reviewed or endorsed by Justt.', indexable: false, twin: null, kicker: 'Agent dispute evidence', h1: 'A constructed agent card dispute, and the missing evidence', body }) }];
+  return [{ file: 'evidence/for/justt.html', text: htmlPage({ path: '/evidence/for/justt', title: 'Agent dispute evidence, prepared for Justt', description: JUSTT_DESC, indexable: false, twin: null, kicker: 'Agent dispute evidence', h1: 'A constructed agent card dispute, and the missing evidence', body }) }];
 }
 
 // The Paypers paraphrases Chargebacks911; its 15 May article prints three recommendations and
@@ -875,16 +941,25 @@ function chargebacks911Page() {
   const ins = v1.instructions.find((i) => i.cited) ?? die('we-5-1: no cited instruction');
   const limitsShown = ins.card_limits.filter((l) => l.result !== 'not-declared').map((l) => `${V(l.limit)} ${V(l.result)}`).join(', ');
   const rows = [
-    [q(ITEMS[0]), `The customer's signed instruction, issued at ${tv('ins-d iat')}, whose hash the gate's log entry carries; the witness received that log's checkpoint at ${tv('selected witness receipt received_at (sidecar-d line 1)')}, before the stated authorization time ${tv('stated authorization time')}. So the instruction was on record before the charge, not assembled after a dispute. The moment of delegation itself is the principal's own statement.${LT('L12')}${LT('L7')}`, `B-INS ${st('B-INS')}; B-WIT ${st('B-WIT')}; <code>agent_decision_before_auth</code> ${V(dp1.agent_decision_before_auth)}`],
-    [q(ITEMS[1]), `The instruction's validity window and card limits as the verdict lists them (${limitsShown}), and the gate's decision on the action (<code>decision</code>: ${V(v1.decision.value)}). Gap: a chirindo record does not commit to the policy that produced the decision.`, `B-INS ${st('B-INS')}`],
+    [q(ITEMS[0]), `The signed instruction, issued at ${tv('ins-d iat')}, whose hash the gate's log entry carries; the witness received that log's checkpoint at ${tv('selected witness receipt received_at (sidecar-d line 1)')}, before the stated authorization time ${tv('stated authorization time')}. So the instruction was on record before the charge, not assembled after a dispute. The moment of delegation itself is the principal's own statement. Corrected on ${CORRECTED_ON}; see Corrections and updates, item 2.${LT('L12')}${LT('L7')}`, `B-INS ${st('B-INS')}; B-WIT ${st('B-WIT')}; <code>agent_decision_before_auth</code> ${V(dp1.agent_decision_before_auth)}`],
+    [q(ITEMS[1]), `The instruction's validity window and card limits as the verdict lists them (${limitsShown}), and the gate's decision on the action (<code>decision</code>: ${V(v1.decision.value)}). ${GAP_NEW} Updated on ${CORRECTED_ON}; see Corrections and updates, item 3.`, `B-INS ${st('B-INS')}`],
     [q(ITEMS[2]), `The gate's signed, hash-chained log, with a witnessed checkpoint over its head. It holds only what passed through the gate: steps of the journey that did not reach the gate, such as browsing before it or delivery after it, are not carried by this bundle.${LT('L2')}${LT('L9')}`, `B-LOG ${st('B-LOG')}; B-CKP ${st('B-CKP')}; B-WIT ${st('B-WIT')}`],
     [q(ITEMS[3]), `Each log record carries the operator's time (the decision here: ${tv('log-d record 0 ts')}), and the witness receipt carries Headless Oracle's time of receipt. Each time is its own clock's statement; only the order of the records rests on the hash chain alone.${LT('L7')}${LT('L3')}`, `B-LOG ${st('B-LOG')}; B-WIT ${st('B-WIT')}; <code>agent_witness_time</code> ${V(dp1.agent_witness_time)}`],
   ];
   const lead = `    <p>As reported by The Paypers on ${V(qsrc(6).published.slice(0, 10))} (${attribution(6, 'Iulia Musat')}), which paraphrases the company: the first three are the steps Chargebacks911 recommends, and the fourth is among the records the article says the company's own dispute system captures. Beside each, what this bundle shows and the state in variant 1's online verdict:</p>`;
   const launch = `    <p>On ${V(qsrc(7).published.slice(0, 10))} The Paypers reported the launch of ${q(LAUNCH)}, and printed: ${q(KOSS)} (${attribution(7, 'Claudia Pincovski')}).</p>`;
+  // Each item is one line, so that every line holding a withdrawn wording also holds its date.
+  const corrections = [
+    `    <p>On ${CORRECTED_ON} Headless Oracle corrected one statement on this page and the label in the site's exhibit PDFs, updated one other statement on this page, and added one note. Each is kept below word for word, with the date it was first published, in a quotation.</p>`,
+    `    <p><strong>1. Correction: the exhibit PDFs.</strong> ${S3}</p>`,
+    `    <p><strong>2. Correction: who signed the instruction.</strong> First published 2026-11-04, in the table's first row, the first sentence read:</p><blockquote><p>The customer's signed instruction, issued at 2026-10-24T15:07:27Z (principal clock), whose hash the gate's log entry carries; the witness received that log's checkpoint at 2026-10-25T15:17:03.685Z (headless-oracle clock), before the stated authorization time 2026-10-25T15:18:03Z (processor clock).</p></blockquote><p>${S0R('item 1')} It now reads:</p><blockquote><p>The signed instruction, issued at 2026-10-24T15:07:27Z (principal clock), whose hash the gate's log entry carries; the witness received that log's checkpoint at 2026-10-25T15:17:03.685Z (headless-oracle clock), before the stated authorization time 2026-10-25T15:18:03Z (processor clock).</p></blockquote>`,
+    `    <p><strong>3. Update: the gap in the second row.</strong> First published 2026-11-04, the sentence read:</p><blockquote><p>${GAP_OLD}</p></blockquote><p>${G} Updated on ${CORRECTED_ON}. The sentence now reads:</p><blockquote><p>${GAP_NEW}</p></blockquote>`,
+    `    <p><strong>4. Note added: what "before the charge" shows here.</strong> ${S4}</p>`,
+  ].join('\n');
   const cmd = runCommands('we-5-1')[8];
   const body = [
-    section('front', 'Read this first', `${packFront('Chargebacks911', 'we-5-1','Prepared for the Chargebacks911 team. Chargebacks911 has not reviewed or endorsed this page. It is not listed on this site.')}\n${verdictNote(['we-5-1']).html}`),
+    section('front', 'Read this first', `    <p>${N_JU}</p>\n    <p>${DEF}</p>\n${packFront('Chargebacks911', 'we-5-1','Prepared for the Chargebacks911 team. Chargebacks911 has not reviewed or endorsed this page. It is not listed on this site.')}\n${verdictNote(['we-5-1']).html}`),
+    section('corrections', 'Corrections and updates', corrections),
     section('items', 'Their list, and this bundle', `${lead}\n${table(['item, as reported', 'what this bundle shows', 'state in we-5-1'], rows)}`),
     section('launch', 'The indemnification launch', launch),
     section('more', 'Run it', `    <p>The <a href="/evidence/cases/hotel-booking">hotel booking case</a>, <a href="/evidence/integration">integration</a>, and <a href="/evidence/examples/${ZIP}"><code>${ZIP}</code></a>. The online exhibit is ${fileLink('we-5-1', 'we-5-1.online.letter.pdf')}. The one command for variant 1, from <code>examples/evidence-bundle</code> after setup:</p>
