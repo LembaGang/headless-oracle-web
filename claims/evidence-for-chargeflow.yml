@@ -1,0 +1,164 @@
+# Claims register for evidence/for/chargeflow.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: evidence/for/chargeflow.html
+names: [Chargeflow]
+quoted: true
+claims:
+  - id: chargeflow-001
+    sentence: Prepared for the Chargeflow team.
+    status: SOURCED
+    source: scripts/make-evidence-pages.mjs writes evidence/for/chargeflow.html for Chargeflow (Headless Oracle's own statement of the page's audience)
+    depends_on:
+      - scripts/make-evidence-pages.mjs
+    external: []
+    checked_on: 2026-12-20
+  - id: chargeflow-002
+    sentence: As of 2026-10-26, Chargeflow has not reviewed or endorsed this page, and no page or menu on this site links to it.
+    status: UNSOURCED
+    source: the founder's correspondence with the company (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Re-check with the founder before each release: has the company reviewed or endorsed the page since the date stated?"
+  - id: chargeflow-003
+    sentence: Every exhibit PDF on this site (the online and offline letter PDFs of we-4-1, we-4-2, we-5-1 and we-5-2, first published 2026-10-26), and any exhibit made with the verifier at commit 6285832c, has a line that begins "The customer's signed instruction with its limits:".
+    status: SOURCED
+    source: "the eight letter PDFs under public/evidence/examples/we-*/ (pdftotext): each has the line; the verifier at 6285832c writes it (public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81); withdrawal dated by commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: chargeflow-004
+    sentence: Read that line as beginning "The instruction with its limits:".
+    status: SOURCED
+    source: Headless Oracle's correction, commit d46c06c (2026-12-03T12:13:50+00:00)
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: chargeflow-005
+    sentence: The copy of the verifier inside chirindo-evidence-6285832c2944.zip (first published 2026-10-26) uses the same phrase, "the customer's signed instruction", in its examples/evidence-bundle/lib/exhibit.mjs line 81 and examples/evidence-bundle/README.md line 159, and the zip holds copies of the four offline letter PDFs; the zip is also kept as published.
+    status: SOURCED
+    source: "public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81, examples/evidence-bundle/README.md line 159, and pages/we-*.letter.pdf byte-identical (sha256) to the site's four offline letter PDFs"
+    depends_on:
+      - public/evidence/examples/chirindo-evidence-6285832c2944.zip
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: chargeflow-006
+    sentence: "Two of the playbook's exhibit names: the \"mandate record\" sits beside the customer's signed instruction, and the \"cart as approved compared with the order as placed\" beside the cart against the charge."
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:15Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-007
+    sentence: "Two of the playbook's exhibit names: the \"mandate record\" sits beside the signed instruction, and the \"cart as approved compared with the order as placed\" beside the cart against the charge."
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:15Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-008
+    sentence: 'Note added: what "before the charge" shows here.'
+    status: SOURCED
+    source: "evidence/for/chargeflow.html itself: correction item added in commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: chargeflow-009
+    sentence: '"As agent context becomes available, it belongs in the decisions made at every stage"'
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/securing-agentic-commerce
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/securing-agentic-commerce
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:13Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-010
+    sentence: 'Ariel Chen, "Securing Agentic Commerce: Why Payment Is Just the Beginning" (https://www.chargeflow.io/blog/securing-agentic-commerce, read 2026-10-26).'
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/securing-agentic-commerce
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/securing-agentic-commerce
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:13Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-011
+    sentence: "The items of the evidence playbook by Dan Moshkovich, \"Agentic Commerce Chargebacks: The Evidence Playbook Merchants Need\" (https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need, read 2026-10-26), each with what this bundle supplies and the state in variant 1's online verdict:"
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:15Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-012
+    sentence: '"Agent identity and signature check"'
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:15Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-013
+    sentence: '"Cart as approved and as placed"'
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:15Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-014
+    sentence: '"Notification and cancel window"'
+    status: UNSOURCED
+    source: https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://www.chargeflow.io/blog/agentic-commerce-chargebacks-the-evidence-playbook-merchants-need
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:15Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: chargeflow-015
+    sentence: In Chirindo 0.7.0, the latest npm release as of 2026-12-03, the purchase check sends its checkpoint to the witness after it has answered, and a witness failure does not change the answer.
+    status: SOURCED
+    source: "npm registry: @headlessoracle/chirindo dist-tags.latest 0.7.0, published 2026-11-02T19:06:58Z, no later version; LembaGang/chirindo@v0.7.0 src/purchase/check.ts lines 65-66 (witness asynchronous, never changes an answer) and 453-457 (checkpoint sent after the receipt is written)"
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: &a1
+      - npm:@headlessoracle/chirindo
+      - github:LembaGang/chirindo
+    checked_on: 2026-12-20
+    note: "Scope checked: the npm registry record and src/purchase/check.ts at tag v0.7.0."
+  - id: chargeflow-016
+    sentence: Chirindo 0.7.0 has no option for the purchase check to wait for the witness before it answers.
+    status: SOURCED
+    source: 'LembaGang/chirindo@v0.7.0: PurchaseCheckOptions (src/purchase/check.ts lines 58-70) and TrialWitnessOptions (src/trial/types.ts) have no wait option; src/cli.ts and src/purchase/http.ts searched for "wait": only the 5-second shutdown wait for the final checkpoint'
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: 2026-12-20
+    note: "Scope checked: the option interfaces, cli.ts and purchase/http.ts at tag v0.7.0."
+  - id: chargeflow-017
+    sentence: The verifier on chirindo's main branch now writes evidence-bundle-verdict/0.11, whose only change is the PRESENT marker on members the verifier does not read (the verifier's README).
+    status: UNSOURCED
+    source: "LembaGang/chirindo main: examples/evidence-bundle/README.md"
+    depends_on: []
+    external: *a1
+    checked_on: null
+    note: "Partly checked on 2026-12-20: the README on main names evidence-bundle-verdict/0.11 and the PRESENT marker (lines 18-19); that this is the only change from 0.10 was not checked."

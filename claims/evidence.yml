@@ -1,0 +1,47 @@
+# Claims register for evidence.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: evidence.html
+names: []
+quoted: true
+claims:
+  - id: ev-001
+    sentence: Every exhibit PDF on this site (the online and offline letter PDFs of we-4-1, we-4-2, we-5-1 and we-5-2, first published 2026-10-26), and any exhibit made with the verifier at commit 6285832c, has a line that begins "The customer's signed instruction with its limits:".
+    status: SOURCED
+    source: "the eight letter PDFs under public/evidence/examples/we-*/ (pdftotext): each has the line; the verifier at 6285832c writes it (public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81); withdrawal dated by commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-002
+    sentence: Read that line as beginning "The instruction with its limits:".
+    status: SOURCED
+    source: Headless Oracle's correction, commit d46c06c (2026-12-03T12:13:50+00:00)
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-003
+    sentence: The copy of the verifier inside chirindo-evidence-6285832c2944.zip (first published 2026-10-26) uses the same phrase, "the customer's signed instruction", in its examples/evidence-bundle/lib/exhibit.mjs line 81 and examples/evidence-bundle/README.md line 159, and the zip holds copies of the four offline letter PDFs; the zip is also kept as published.
+    status: SOURCED
+    source: "public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81, examples/evidence-bundle/README.md line 159, and pages/we-*.letter.pdf byte-identical (sha256) to the site's four offline letter PDFs"
+    depends_on:
+      - public/evidence/examples/chirindo-evidence-6285832c2944.zip
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-004
+    sentence: "First published 2026-10-26, the first sentence of this section read: \"A dispute evidence bundle holds the records of what an AI agent was allowed to do and what it did: the customer's signed instruction, the gate's signed record of the agent's decision, and a witness receipt for a checkpoint of that record's log.\""
+    status: SOURCED
+    source: "git history of evidence.html: first in commit dbd06d0 (2026-10-26T23:30:20+02:00); withdrawn in d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-005
+    sentence: "It now reads: \"A dispute evidence bundle holds the records of what an AI agent was allowed to do and what it did: a signed instruction that sets the agent's limits, the gate's signed record of the agent's decision, and a witness receipt for a checkpoint of that record's log.\""
+    status: SOURCED
+    source: "evidence.html itself: the wording stands on the page (or in its meta description); changed in commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20

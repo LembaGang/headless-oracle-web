@@ -1,0 +1,79 @@
+# Claims register for evidence/cases/hotel-booking.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: evidence/cases/hotel-booking.html
+names: [Visa, Mastercard]
+quoted: true
+claims:
+  - id: ev-hotel-001
+    sentence: Every exhibit PDF on this site (the online and offline letter PDFs of we-4-1, we-4-2, we-5-1 and we-5-2, first published 2026-10-26), and any exhibit made with the verifier at commit 6285832c, has a line that begins "The customer's signed instruction with its limits:".
+    status: SOURCED
+    source: "the eight letter PDFs under public/evidence/examples/we-*/ (pdftotext): each has the line; the verifier at 6285832c writes it (public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81); withdrawal dated by commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-002
+    sentence: Read that line as beginning "The instruction with its limits:".
+    status: SOURCED
+    source: Headless Oracle's correction, commit d46c06c (2026-12-03T12:13:50+00:00)
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-003
+    sentence: The copy of the verifier inside chirindo-evidence-6285832c2944.zip (first published 2026-10-26) uses the same phrase, "the customer's signed instruction", in its examples/evidence-bundle/lib/exhibit.mjs line 81 and examples/evidence-bundle/README.md line 159, and the zip holds copies of the four offline letter PDFs; the zip is also kept as published.
+    status: SOURCED
+    source: "public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81, examples/evidence-bundle/README.md line 159, and pages/we-*.letter.pdf byte-identical (sha256) to the site's four offline letter PDFs"
+    depends_on:
+      - public/evidence/examples/chirindo-evidence-6285832c2944.zip
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-004
+    sentence: 'First published 2026-10-26, the first sentence of this section read: "This is a constructed test case for one situation: an AI agent books a hotel stay for a customer who has signed an instruction that sets limits on what the agent may book."'
+    status: SOURCED
+    source: "git history of evidence/cases/hotel-booking.html: first in commit dbd06d0 (2026-10-26T23:30:20+02:00); withdrawn in d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-005
+    sentence: 'It now reads: "This is a constructed test case for one situation: an AI agent books a hotel stay for a customer, under a signed instruction that sets limits on what the agent may book."'
+    status: SOURCED
+    source: "evidence/cases/hotel-booking.html itself: the wording stands on the page (or in its meta description); changed in commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-006
+    sentence: "First published 2026-10-26, this page's description, which search engines and link previews show, read: \"A constructed card dispute test case: a script-built signed log of an AI agent's decision under a customer's signed instruction, with a live witness receipt, checked against a stated test charge, with the verifier's own verdicts and every file needed to rerun them.\""
+    status: SOURCED
+    source: "git history of evidence/cases/hotel-booking.html: first in commit dbd06d0 (2026-10-26T23:30:20+02:00); withdrawn in d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-007
+    sentence: "It now reads: \"A constructed card dispute test case: a script-built signed log of an AI agent's decision under a signed instruction, with a live witness receipt, checked against a stated test charge, with the verifier's own verdicts and every file needed to rerun them. Corrected on 2026-12-03.\""
+    status: SOURCED
+    source: "evidence/cases/hotel-booking.html itself: the wording stands on the page (or in its meta description); changed in commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-008
+    sentence: Offline, the verifier trusts the bundle's copy of the witness receipt, so it does not confirm the witness time (the verifier's README, "What an offline run never says").
+    status: SOURCED
+    source: 'public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/README.md, section "What an offline run never says" (line 106)'
+    depends_on:
+      - public/evidence/examples/chirindo-evidence-6285832c2944.zip
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-hotel-009
+    sentence: "This bundle is named in none of the card network rules read for this specification (scope: the pages its sources list; the dispute chapters of the Visa Core Rules and the body of the Mastercard Chargeback Guide could not be read)."
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online-verdict.json: limits, id L8 (the verifier's own text)"
+    depends_on:
+      - public/evidence/examples/
+    external:
+      - the card network rules the specification read (Visa Core Rules, Mastercard Chargeback Guide)
+    checked_on: 2026-12-20
+    note: Checked as the verdict's text; what the card network rules say was not re-read.

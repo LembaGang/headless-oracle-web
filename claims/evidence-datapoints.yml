@@ -1,0 +1,42 @@
+# Claims register for evidence/datapoints.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: evidence/datapoints.html
+names: [Visa, Mastercard]
+quoted: true
+claims:
+  - id: ev-dp-001
+    sentence: "This bundle is named in none of the card network rules read for this specification (scope: the pages its sources list; the dispute chapters of the Visa Core Rules and the body of the Mastercard Chargeback Guide could not be read)."
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online-verdict.json: limits, id L8 (the verifier's own text)"
+    depends_on:
+      - public/evidence/examples/
+    external:
+      - the card network rules the specification read (Visa Core Rules, Mastercard Chargeback Guide)
+    checked_on: 2026-12-20
+    note: Checked as the verdict's text; what the card network rules say was not re-read.
+  - id: ev-dp-002
+    sentence: '"RECORDED BEFORE THE CHARGE: the decision and the instruction were recorded before the charge and match it"'
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online.datapoints.json: the string is a member value of the data-point export"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-dp-003
+    sentence: '"OUTSIDE THE INSTRUCTION: the decision was recorded before the charge and matches it, and the order falls outside the instruction or goes against the decision"'
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online.datapoints.json: the string is a member value of the data-point export"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: ev-dp-004
+    sentence: '"chirindo examples/evidence-bundle 0.10.0"'
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online.datapoints.json: the string is a member value of the data-point export"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20

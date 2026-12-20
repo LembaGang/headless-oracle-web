@@ -1,0 +1,263 @@
+# Claims register for evidence/for/justt.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: evidence/for/justt.html
+names: [Justt]
+quoted: true
+claims:
+  - id: justt-001
+    sentence: Each withdrawn or updated statement is kept, word for word, in the section "Corrections and updates" below, with the date it was first published.
+    status: SOURCED
+    source: 'evidence/for/justt.html itself: the section "Corrections and updates" (commit d46c06c, 2026-12-03T12:13:50+00:00)'
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-002
+    sentence: Prepared for the Justt team.
+    status: SOURCED
+    source: scripts/make-evidence-pages.mjs writes evidence/for/justt.html for Justt (Headless Oracle's own statement of the page's audience)
+    depends_on:
+      - scripts/make-evidence-pages.mjs
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-003
+    sentence: As of 2026-12-03, Justt has not endorsed this page.
+    status: UNSOURCED
+    source: the founder's correspondence with the company (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Re-check with the founder before each release: has the company reviewed or endorsed the page since the date stated?"
+  - id: justt-004
+    sentence: As of 2026-10-26, Justt has not reviewed or endorsed this page, and no page or menu on this site links to it.
+    status: UNSOURCED
+    source: the founder's correspondence with the company (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Re-check with the founder before each release: has the company reviewed or endorsed the page since the date stated?"
+  - id: justt-005
+    sentence: Not reviewed or endorsed by Justt.
+    status: UNSOURCED
+    source: the founder's correspondence with the company (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Re-check with the founder before each release: has the company reviewed or endorsed the page since the date stated?"
+  - id: justt-006
+    sentence: As of 2026-12-03, not endorsed by Justt.
+    status: UNSOURCED
+    source: the founder's correspondence with the company (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Re-check with the founder before each release: has the company reviewed or endorsed the page since the date stated?"
+  - id: justt-007
+    sentence: Every exhibit PDF on this site (the online and offline letter PDFs of we-4-1, we-4-2, we-5-1 and we-5-2, first published 2026-10-26), and any exhibit made with the verifier at commit 6285832c, has a line that begins "The customer's signed instruction with its limits:".
+    status: SOURCED
+    source: "the eight letter PDFs under public/evidence/examples/we-*/ (pdftotext): each has the line; the verifier at 6285832c writes it (public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81); withdrawal dated by commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-008
+    sentence: Read that line as beginning "The instruction with its limits:".
+    status: SOURCED
+    source: Headless Oracle's correction, commit d46c06c (2026-12-03T12:13:50+00:00)
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-009
+    sentence: The copy of the verifier inside chirindo-evidence-6285832c2944.zip (first published 2026-10-26) uses the same phrase, "the customer's signed instruction", in its examples/evidence-bundle/lib/exhibit.mjs line 81 and examples/evidence-bundle/README.md line 159, and the zip holds copies of the four offline letter PDFs; the zip is also kept as published.
+    status: SOURCED
+    source: "public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81, examples/evidence-bundle/README.md line 159, and pages/we-*.letter.pdf byte-identical (sha256) to the site's four offline letter PDFs"
+    depends_on:
+      - public/evidence/examples/chirindo-evidence-6285832c2944.zip
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-010
+    sentence: 'First published 2026-10-26, in "The missing evidence", row "Proof that the customer delegated authority", the cell read:'
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-011
+    sentence: 'Update: the gap in "Rules or parameters that were set".'
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-012
+    sentence: 'Note added: what "before the charge" shows here.'
+    status: SOURCED
+    source: "evidence/for/justt.html itself: correction item added in commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-013
+    sentence: "The four \"missing evidence\" items in Ronen Shnidman, \"Agentic Commerce Chargebacks and Solving the Evidence Gap\" (https://justt.ai/blog/solving-agentic-commerce-chargebacks/, read 2026-10-26), each with what this bundle shows and the state in variant 1's online verdict:"
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-014
+    sentence: '"Proof that the customer delegated authority"'
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-015
+    sentence: '"Timing and scope of approval"'
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-016
+    sentence: '"Rules or parameters that were set"'
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-017
+    sentence: '"Did the agent correctly interpret the instructions"'
+    status: UNSOURCED
+    source: https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://justt.ai/blog/solving-agentic-commerce-chargebacks/
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T12:12:00Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-018
+    sentence: '"RECORDED BEFORE THE CHARGE: the decision and the instruction were recorded before the charge and match it"'
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online.datapoints.json: the string is a member value of the data-point export"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-019
+    sentence: '"OUTSIDE THE INSTRUCTION: the decision was recorded before the charge and matches it, and the order falls outside the instruction or goes against the decision"'
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online.datapoints.json: the string is a member value of the data-point export"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-020
+    sentence: '"chirindo examples/evidence-bundle 0.10.0"'
+    status: SOURCED
+    source: "public/evidence/examples/we-*/we-*.online.datapoints.json: the string is a member value of the data-point export"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-021
+    sentence: "Justt's documentation describes per-customer API parameters: \"tailor-made solutions to each of our valued customers\" (https://developers.justt.ai/docs/customized-api-params, read 2026-10-26)."
+    status: UNSOURCED
+    source: https://developers.justt.ai/docs/customized-api-params
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://developers.justt.ai/docs/customized-api-params
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:17Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-022
+    sentence: Headless Oracle withdrew the line in both exhibits that begins "The customer's signed instruction" on 2026-12-03 (Corrections and updates, item 3).
+    status: SOURCED
+    source: public/evidence/examples/we-5-1 and we-5-2 online letter PDFs (pdftotext) carry the line; withdrawal dated by commit d46c06c (2026-12-03T12:13:50+00:00)
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: justt-023
+    sentence: 'The evidence upload guide states "Supported formats : PDF" and "Maximum file size : 6MB" (https://developers.justt.ai/docs/evidence-upload-guide, read 2026-10-26).'
+    status: UNSOURCED
+    source: https://developers.justt.ai/docs/evidence-upload-guide
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://developers.justt.ai/docs/evidence-upload-guide
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-10-26T11:00:16Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: justt-024
+    sentence: In Chirindo 0.7.0, the latest npm release as of 2026-12-03, the purchase check sends its checkpoint to the witness after it has answered, and a witness failure does not change the answer.
+    status: SOURCED
+    source: "npm registry: @headlessoracle/chirindo dist-tags.latest 0.7.0, published 2026-11-02T19:06:58Z, no later version; LembaGang/chirindo@v0.7.0 src/purchase/check.ts lines 65-66 (witness asynchronous, never changes an answer) and 453-457 (checkpoint sent after the receipt is written)"
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: &a1
+      - npm:@headlessoracle/chirindo
+      - github:LembaGang/chirindo
+    checked_on: 2026-12-20
+    note: "Scope checked: the npm registry record and src/purchase/check.ts at tag v0.7.0."
+  - id: justt-025
+    sentence: Chirindo 0.7.0 has no option for the purchase check to wait for the witness before it answers.
+    status: SOURCED
+    source: 'LembaGang/chirindo@v0.7.0: PurchaseCheckOptions (src/purchase/check.ts lines 58-70) and TrialWitnessOptions (src/trial/types.ts) have no wait option; src/cli.ts and src/purchase/http.ts searched for "wait": only the 5-second shutdown wait for the final checkpoint'
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: 2026-12-20
+    note: "Scope checked: the option interfaces, cli.ts and purchase/http.ts at tag v0.7.0."
+  - id: justt-026
+    sentence: As of 2026-12-03, no record written by Chirindo's purchase check or gate, in its 0.7.0 release or on its main branch, carries a hash of the gate's settings or of the checking rules in its program; a record names the software that wrote it only by name and version.
+    status: UNSOURCED
+    source: LembaGang/chirindo at 0.7.0 and main as of 2026-12-03
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: null
+    note: "FLAG: chirindo main merged L-08 on 2026-12-20 (PR #5, merge 41dca3ce): gate receipts of a --policy decision now carry gate.policy_digest. The sentence is dated 2026-12-03, but a reader may take it as current; re-check and update the page before it is next sent."
+  - id: justt-027
+    sentence: "The sentence is narrowed because a reader could take it to mean that Chirindo's records carry nothing about the limits that applied: the records of Chirindo's purchase check (released in version 0.6.0 on 2026-10-30 and not used in this case) carry the instruction's hash, which fixes the limits checked, and, for a refusal, its reasons; an approval carries an empty list of reasons."
+    status: UNSOURCED
+    source: LembaGang/chirindo CHANGELOG.md at v0.6.0 and src/purchase/ at v0.7.0
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: null
+    note: "Partly checked on 2026-12-20: 0.6.0 was published on npm 2026-10-30 and its CHANGELOG adds the purchase check. The record contents and the cases in which no record is written were not re-read."
+  - id: justt-028
+    sentence: The verifier on chirindo's main branch now writes evidence-bundle-verdict/0.11, whose only change is the PRESENT marker on members the verifier does not read (the verifier's README).
+    status: UNSOURCED
+    source: "LembaGang/chirindo main: examples/evidence-bundle/README.md"
+    depends_on: []
+    external: *a1
+    checked_on: null
+    note: "Partly checked on 2026-12-20: the README on main names evidence-bundle-verdict/0.11 and the PRESENT marker (lines 18-19); that this is the only change from 0.10 was not checked."
+  - id: justt-029
+    sentence: In Chirindo's purchase check, which this case does not use, the agent's payment provider signs the instruction, and Chirindo does not see the customer's approval.
+    status: UNSOURCED
+    source: LembaGang/chirindo README.md, section "Purchase check (before you charge)"
+    depends_on: []
+    external: *a1
+    checked_on: null
+    note: Not re-read on 2026-12-20.
