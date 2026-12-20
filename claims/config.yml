@@ -1,0 +1,10 @@
+# The fact-check gate for counterparty-facing pages (L-03, R438). Read claims/README.md.
+#
+# Every page matching required_pages must have a register in claims/. A new page prepared
+# for a company (evidence/for/<company>.html), a new worked example or a new scorecard page
+# fails the check until its register exists.
+max_age_days: 30
+required_pages:
+  - evidence.html
+  - evidence/**/*.html
+  - scorecard/**/*.html

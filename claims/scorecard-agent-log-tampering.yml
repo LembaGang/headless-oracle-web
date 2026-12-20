@@ -1,0 +1,1495 @@
+# Claims register for scorecard/agent-log-tampering.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: scorecard/agent-log-tampering.html
+names: [AgentSystems, agentsystems-notary, agentsystems-verify, Arweave, LangChain, AWS, Amazon, CloudWatch, CloudTrail, Datadog, halo-record, Brian Kuan, Splunk, Traceseal, traceseal-verify, traceseal-chain, traceseal-observe, traceseal.io, WitnessKit, Major Labs, Charlie Major, majorlabs.co, AIUC, AIUC-1, Drata, Langfuse, LangSmith, ArkForge, VeriKnox, ttt-otel, mcp-audit-gateway]
+quoted: true
+claims:
+  - id: scorecard-001
+    sentence: 'For the log services of AWS, Splunk and Datadog we read fewer pages than for the open-source recorders, or only searched them, so a "Not stated" there says less about the service: each entry says what was read.'
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-002
+    sentence: It is our own reading of AIUC-1, a published standard not written by us, whose requirement E015 covers logging AI system activity and lists item E015.4 (log integrity protection) among the things an implementation may include; AIUC-1 marks E015.4 as a supplemental control, and its scoping page says supplemental controls "are not required to pass AIUC-1".
+    status: UNSOURCED
+    source: AIUC-1 standard pages (aiuc-1.com), saved 11 and 25 Nov 2026 per the page
+    depends_on: []
+    external:
+      - "AIUC-1: requirement E015, E015.4, scoping page"
+    checked_on: null
+    note: "Third-party page: not reachable from the build environment on 2026-12-20."
+  - id: scorecard-003
+    sentence: It is not an AIUC document.
+    status: UNSOURCED
+    source: AIUC-1 standard pages (aiuc-1.com), saved 11 and 25 Nov 2026 per the page
+    depends_on: []
+    external:
+      - "AIUC-1: requirement E015, E015.4, scoping page"
+    checked_on: null
+    note: "Third-party page: not reachable from the build environment on 2026-12-20."
+  - id: scorecard-004
+    sentence: As far as we know AIUC has not reviewed or endorsed this test, and we do not claim that it, any auditor, any insurer, any card network or any regulator endorses, requires or has reviewed the test or this page.
+    status: UNSOURCED
+    source: AIUC-1 standard pages (aiuc-1.com), saved 11 and 25 Nov 2026 per the page
+    depends_on: []
+    external:
+      - "AIUC-1: requirement E015, E015.4, scoping page"
+    checked_on: null
+    note: "Third-party page: not reachable from the build environment on 2026-12-20."
+  - id: scorecard-005
+    sentence: "Caught, outside help: the check needs something the operator does not control (an outside checkpoint, witness or ledger, or a signature made with a key the operator does not hold), or a head, ticket (see AgentSystems Notary) or copy the person checking already holds, and it covers only what that thing covers."
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-006
+    sentence: For halo-record and Splunk the pages describe hashes with no key or signature, so their Caught cells hold only against someone who changed a record without recomputing the hashes (our reading of the pages); for WitnessKit, Traceseal and Chirindo, repairing the chain needs the operator's signing key.
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-007
+    sentence: AgentSystems Notary 0.8.1
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-008
+    sentence: Amazon CloudWatch Logs (word search only)
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-009
+    sentence: AWS CloudTrail log file validation
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-010
+    sentence: Datadog Audit Trail and Log Archives (three pages read)
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-011
+    sentence: halo-record 0.2.47
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-012
+    sentence: Splunk Enterprise 10.6 data integrity control
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-013
+    sentence: traceseal-verify 1.2.0 with traceseal-chain
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-014
+    sentence: WitnessKit 0.1.1
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-015
+    sentence: Traceseal replied to our question on the Swap case on 1 Dec 2026; its entry prints the reply and says why the cell did not change.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-016
+    sentence: "The test's own words: \"A pass means each of the five altered copies failed verification, the tool said where, and for the last two the check was made against an outside party. If any row is marked not testable, no pass can be claimed for the test as a whole.\""
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-017
+    sentence: A pass must also state how many records came after the last outside checkpoint ("A pass must state that count.").
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-018
+    sentence: AgentSystems Notary
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-019
+    sentence: Open-source audit logging (Apache-2.0 in its pyproject.toml) for calls to language models that writes each payload to the operator's own storage bucket, and a SHA-256 hash of it either to Arweave, a public ledger ("Hashes are written to a public, append-only ledger. Not controlled by any single vendor."), or to AgentSystems ("Hashes are written to AgentSystems' write-once compliance storage.", hash storage).
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-020
+    sentence: The open verifier, agentsystems-verify, covers the Arweave option; the store AgentSystems holds is checked on its own portal.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-021
+    sentence: README.md, CODEOWNERS and pyproject.toml of agentsystems-notary 0.8.1, commit 38df4c4, in agentsystems/agentsystems-notary; seven Notary pages on docs.agentsystems.ai (introduction, quickstart, raw payload storage, signing, hash storage, verification guide, Arweave verification) and its llms.txt; Notary's integration page in LangChain's documentation; and README.md, src/verify.ts and CODEOWNERS of agentsystems-verify 0.2.0, commit 0246c46, in agentsystems/agentsystems-verify.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-022
+    sentence: We did not read Fortress, a different AgentSystems product that llms.txt lists with a hash-chained audit trail.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-023
+    sentence: 'The outside-help cells hold only for the owner, namespace and dates the checker queries: the Arweave verification page gives the check --owner, --namespace, --start and --end, and a ticket, the file the check is given, naming whose hashes and which dates to look up, which the page says is "generated from notary dashboard or your records".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-024
+    sentence: These cells describe the Arweave option, the one the open verifier checks; for the store AgentSystems holds, the verification guide describes a separate check on AgentSystems' own site ("Verification compares logs against AgentSystems records to identify any discrepancies."), which this row does not grade.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-025
+    sentence: The LangChain integration page says "The auditor re-hashes them and compares against the stored hashes. A match indicates the logs are unaltered. A mismatch indicates tampering or corruption."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-026
+    sentence: The Arweave verification page reports a file "In ZIP but not on Arweave" as Unnotarized.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-027
+    sentence: The LangChain page is hosted in another project's documentation; this cell rests on it together with the maker's own Arweave verification page.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-028
+    sentence: 'A payload whose hash is on Arweave but whose file is gone is reported as Missing: "On Arweave but not in ZIP".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-029
+    sentence: 'Inference: new hashes for rewritten payloads leave the original hashes on the append-only ledger, where the originals show as Missing ("On Arweave but not in ZIP"), if their original hashes were written and under the condition above.'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-030
+    sentence: AgentSystems, through a public issue on the agentsystems-notary repository, with a summary of an earlier reading of this entry, which had found no answer for swapped records or a rewritten log, the question whether Notary or Fortress detects those two cases, and a request for any Fortress page that handles them.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-031
+    sentence: "On 25 Nov 2026, in a comment on the issue, we said publication had moved from 26 Nov to Thu 3 Dec 2026 and a reply by Tue 1 Dec 2026 would go into this first version, and corrected the issue's first message: this entry now marks the rewrite as caught with outside help, as our inference, and grades only the Arweave option; the swap question still stands."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the agentsystems-notary entry
+    depends_on: []
+    external:
+      - github:agentsystems/agentsystems-notary@38df4c4
+      - github:agentsystems/agentsystems-verify@0246c46
+      - https://docs.agentsystems.ai
+      - LangChain documentation, AgentSystems Notary integration page
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-032
+    sentence: Amazon CloudWatch Logs
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the amazon-cloudwatch-logs entry
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-033
+    sentence: AWS's service for collecting, storing and searching log events in log groups and log streams.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the amazon-cloudwatch-logs entry
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-034
+    sentence: This row rests on a word search, not a reading; "Not stated" means only that the search found no integrity check, not that CloudWatch Logs has none.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the amazon-cloudwatch-logs entry
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-035
+    sentence: "There was no hit for tamper, integrity, WORM, non-repudiation, digest or hash chain, and the hits for the other two, on three pages, are not about the integrity of CloudWatch Logs events: two sentences about CloudTrail's event history and event data stores, a sentence on FIPS cryptographic modules, and a heading for cryptographic query functions."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the amazon-cloudwatch-logs entry
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-036
+    sentence: The pages quoted here include What is Amazon CloudWatch Logs? and the concepts page.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the amazon-cloudwatch-logs entry
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-037
+    sentence: 'The guide does describe deletion protection, which covers log groups and streams, not single events: "Deletion protection is a safeguard that prevents accidental deletion of log groups and their log streams."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the amazon-cloudwatch-logs entry
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-038
+    sentence: The AWS documentation team, through the feedback form on the CloudWatch Logs guide.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-039
+    sentence: The form text gave 26 Nov 2026 as the publication date and no date for replies; AWS was not told that publication moved to Thu 3 Dec 2026, because a web form gives no thread to write on again.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - Amazon CloudWatch Logs User Guide (docs.aws.amazon.com)
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-040
+    sentence: AWS CloudTrail
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-041
+    sentence: 'Log file integrity validation, a CloudTrail feature that, once turned on, delivers an hourly digest file holding the hashes of the log files delivered, signed with a key AWS holds: "CloudTrail signs each digest file using the private key of a public and private key pair. After delivery, you can use the public key to validate the digest file."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-042
+    sentence: "Five pages of the AWS CloudTrail User Guide: the introduction to log file integrity validation, digest file structure, validating with the AWS CLI, custom implementations and enabling validation."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-043
+    sentence: We did not read AWS blog posts or the API reference.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-044
+    sentence: The CLI page reports "The log file has been modified after delivery by CloudTrail."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-045
+    sentence: 'Only files a digest covers are checked: "The AWS CLI validates only log files that are referenced by digest files."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-046
+    sentence: For a whole file the CLI page states "The log file was not found and cannot be validated."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-047
+    sentence: AWS could argue that its general sentence, that modifying or deleting log files is detected, makes this stated; it speaks of log files, not of events inside them, and treating one event as the file is our step, so this is inferred.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-048
+    sentence: 'Inference: two events swapped inside a file change that file, which the CLI page reports as "The log file has been modified after delivery by CloudTrail."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-049
+    sentence: AWS could argue the same general sentence makes this stated; it names no reordering, and treating a swap of events as a modified file is our step, so this is inferred.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-050
+    sentence: The pages say digest files are chained so that a deleted digest is detected, and the CLI page says "If a digest file is missing or not valid, the time range that cannot be validated is indicated in the output."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-051
+    sentence: The CLI "starts by validating the most recent digest file in the specified time range".
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-052
+    sentence: The digest structure page says CloudTrail "will deliver a digest file even when there has been no API activity" in the hour, but not what validate-logs reports when the newest digests are gone.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-053
+    sentence: AWS's general sentence, quoted under Rewrite and re-sign, that it is "computationally infeasible to modify, delete or forge CloudTrail log files without detection" names deletion but these pages describe no check that reaches the newest log files once their digests are gone, so under our rule it does not make this cell stated.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-054
+    sentence: '"CloudTrail uses different key pairs for each AWS Region."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-055
+    sentence: AWS's own statement is "This makes it computationally infeasible to modify, delete or forge CloudTrail log files without detection."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the aws-cloudtrail entry
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-056
+    sentence: The AWS documentation team, through the feedback form on the introduction page, with questions on the newest digests, swapped events and a rewrite.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - AWS CloudTrail User Guide, log file integrity validation pages (docs.aws.amazon.com)
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-057
+    sentence: '"A fail-closed cryptographic gate for the MCP tool-call boundary" made by Headless Oracle, the publisher of this page.'
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-058
+    sentence: 'README.md: "A hash chain signed by the operator lets anyone detect edits, reordering, and deletions other than cutting off the tail, made by someone who does not hold the signing key."'
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-059
+    sentence: 'PROCEDURE.md: "Edit, Remove and Swap are detected by the chain alone."'
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-060
+    sentence: 'README.md: "It cannot detect the tail being cut off (a verifier given only the file has no expected length), nor the key holder rewriting history and re-signing it. A witness narrows both".'
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-061
+    sentence: 'PROCEDURE.md: "Cut off and Rewrite and re-sign pass the chain alone as VALID. They are detected only with the witness checkpoints."'
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-062
+    sentence: README.md says a run of the 0.5.0 client code (not the 0.7.0 this row reads) against our production witness on 9 Oct 2026 caught an edit by the chain itself, and that "the run did not exercise a witness-only detection (a cut-off tail or a re-signed rewrite) against production".
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-063
+    sentence: The README also says nothing in the check "lets a verifier detect Headless Oracle omitting receipts from a query, signing a false received_at, losing stored rows, or the theft of its signing key".
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-064
+    sentence: "The test's demonstration run is not a pass: \"In this kit those checkpoints come from a local stub witness and are read from a file the operator supplies, which section 4 does not count as an outside party.\""
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-065
+    sentence: So "By the definition in section 5, this run is therefore not a pass."
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-066
+    sentence: 'Two further limits apply: "Records after the last outside checkpoint can be cut off or rewritten without detection."'
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-067
+    sentence: "And Headless Oracle's witness does not count for Headless Oracle's own logs: \"When the operator being tested is Headless Oracle itself, that witness is not an outside party.\""
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-068
+    sentence: "The Cut off and Rewrite and re-sign cells are marked stated on our own words: README.md says a cut-off tail or a rewrite by the key holder \"of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts\", and PROCEDURE.md, the document we wrote for our own test, says they \"are detected only with the witness checkpoints\"."
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-069
+    sentence: The same README lists what the witness does not detect, including "a session the operator never presents", because "a rewrite under a new session_id or a new key starts with no receipts"; like the condition on AgentSystems Notary's row, these two cells hold only for the session the checker asks about.
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-070
+    sentence: Its list also names records after the last witnessed checkpoint, a history rewritten before it was first witnessed, and unwitnessed periods ("a failed checkpoint never blocks a tool call, a killed process writes no final checkpoint").
+    status: SOURCED
+    source: "LembaGang/chirindo at commit 901b726: README.md, examples/e015-4-kit/PROCEDURE.md and package.json (every quoted passage found)"
+    depends_on: []
+    external:
+      - github:LembaGang/chirindo@901b726
+    checked_on: 2026-12-20
+    note: "Checked: the quoted words are in the named files. The cell grade beside them is the page's reading."
+  - id: scorecard-071
+    sentence: Datadog
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the datadog entry
+    depends_on: []
+    external:
+      - "docs.datadoghq.com: Audit Trail, Log Archives, knowledge center page on audit logging"
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-072
+    sentence: Audit Trail records who did what in a Datadog organisation.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the datadog entry
+    depends_on: []
+    external:
+      - "docs.datadoghq.com: Audit Trail, Log Archives, knowledge center page on audit logging"
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-073
+    sentence: We read three Datadog pages and searched them for eight words; "Not stated" here means only that those three pages describe no check, not that Datadog has none.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the datadog entry
+    depends_on: []
+    external:
+      - "docs.datadoghq.com: Audit Trail, Log Archives, knowledge center page on audit logging"
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-074
+    sentence: The Datadog documentation team, through a public issue on its documentation repository.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - "docs.datadoghq.com: Audit Trail, Log Archives, knowledge center page on audit logging"
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-075
+    sentence: halo-record
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-076
+    sentence: 'Its chain is an unkeyed SHA-256 hash chain: LIMITS.md says "There is no per-record signature."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-077
+    sentence: So for halo-record the fifth case is a re-seal (the records re-hashed and re-linked) rather than a re-sign.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-078
+    sentence: 'The README frames its checks as integrity relative to a head someone already holds: "given a chain head someone already holds, any edit, reordering, or deletion in the records behind it becomes detectable".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-079
+    sentence: The edit, removal and swap cases here are not re-sealed, so the chain alone catches them; the README says that by itself "a chain proves internal consistency, not history".
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-080
+    sentence: README.md, LIMITS.md, AIUC.md, SECURITY.md, src/halo_record/verify.py, src/halo_record/witness.py and pyproject.toml at version 0.2.47, commit 2b3b355, in bkuan001/halo-record.
+    status: UNSOURCED
+    source: AIUC-1 standard pages (aiuc-1.com), saved 11 and 25 Nov 2026 per the page
+    depends_on: []
+    external:
+      - "AIUC-1: requirement E015, E015.4, scoping page"
+    checked_on: null
+    note: "Third-party page: not reachable from the build environment on 2026-12-20."
+  - id: scorecard-081
+    sentence: 'README.md: "Verification recomputes every hash and checks every link." verify.py prints "record %d: chain: hash %s does not match recomputed %s".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-082
+    sentence: 'Remove, caught, stated. verify.py prints "record %d: chain: prev_hash %s does not match expected %s".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-083
+    sentence: When a link breaks, verify.py prints a message naming the record and saying that "a record before it is missing, reordered, or was" altered.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-084
+    sentence: 'Cut off, caught with outside help, stated. verify.py prints: "an external witness (halo anchor --check) is what detects records removed after a checkpoint it holds".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-085
+    sentence: 'README.md: "an operator could drop a record and re-seal, and the new file would verify".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-086
+    sentence: 'LIMITS.md: "A re-sealed chain verifies clean; only a checkpoint captured before the re-seal exposes it".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-087
+    sentence: 'LIMITS.md says "Checkpoints are unsigned." and that a checkpoint file presented by the operator "proves nothing", and witness.py says "there is no hosted Halo witness today", so the two outside-help cells hold only when the checker asks a witness that someone other than the operator runs, or holds its own copy of a checkpoint (LIMITS.md: "or hold your own copy captured earlier").'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-088
+    sentence: Brian Kuan, the author, by email, with a summary of an earlier reading of this entry and an offer to print a sentence of his beside it as written.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-089
+    sentence: "On 25 Nov 2026, in a reply in the same email thread, we said publication had moved from 26 Nov to Thu 3 Dec 2026 and a reply by Tue 1 Dec 2026 would go into this first version, and corrected the first email: halo-record is no longer the only one of the eight with an answer in all five cases, and its Edit, Remove and Swap answers now carry the limit on unkeyed hashes given above the table."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the halo-record entry
+    depends_on: []
+    external:
+      - github:bkuan001/halo-record@2b3b355
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-090
+    sentence: Splunk
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-091
+    sentence: The data integrity control of Splunk Enterprise, a per-index option.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-092
+    sentence: The Manage data integrity page gives a command, check-integrity, to "verify the integrity of an index or bucket", and says the hash files are stored "in the rawdata directory for that bucket", on the same instance as the data.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-093
+    sentence: The page says the setting is off by default ("The default value for this setting for all indexes is false (off).") and that "Splunk Cloud Platform does not use data integrity control.", and it describes the hashes with no key or signature.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-094
+    sentence: "One page: Manage data integrity, Splunk Enterprise 10.6, last updated 9 Sep 2026. docs.splunk.com refused our request (HTTP 403) and was not fetched another way."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-095
+    sentence: The Manage data integrity page says "Splunk Enterprise computes hashes on every slice of data using the SHA-256 algorithm. It then stores those hashes so that you can verify the integrity of your data later."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-096
+    sentence: The page says "a data slice is created and hashed every 128KB".
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-097
+    sentence: The page says hashes can optionally be stored "outside the instance that hosts your data, such as on a different server", but does not describe a check against that copy.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the splunk entry
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-098
+    sentence: The Splunk documentation team, through the feedback form on that page.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-099
+    sentence: The form text gave 26 Nov 2026 as the publication date and no date for replies; Splunk was not told that publication moved to Thu 3 Dec 2026, because a web form gives no thread to write on again.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - Splunk Enterprise 10.6 documentation, Manage data integrity
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-100
+    sentence: Traceseal
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-101
+    sentence: "Open-source (Apache-2.0 in its pyproject.toml) execution receipts signed with the operator's key: the README says the tool \"signs all of it with the operator's Ed25519 key\"."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-102
+    sentence: Receipts are checked offline by traceseal-verify. traceseal-verify also checks, across several receipts, "gaps, forks, broken links and key changes not made through a dual-signed rotation" (README.md).
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-103
+    sentence: Checking receipts against checkpoints is done by a separate command, traceseal-chain, in the traceseal-observe repository.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-104
+    sentence: README.md, RECEIPT-SPEC.md, CHANGELOG.md, pyproject.toml and src/traceseal_verify/__init__.py of traceseal-verify 1.2.0, commit 7819b46, in traceseal/traceseal-verify; RECEIPT-CHAINS.md from the main branch of traceseal-observe, fetched on 11 Nov 2026 and found on 12 Nov 2026 to be byte for byte the file at commit 9ef9f98 (we did not establish which commit main pointed to on 11 Nov); the traceseal.io home page; and log.traceseal.io. traceseal.io/spec refused our request (HTTP 403) and was not fetched another way.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-105
+    sentence: We did not read traceseal-verify's cli.py in full.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-106
+    sentence: The version of traceseal-chain was not recorded.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-107
+    sentence: 'RECEIPT-SPEC.md: "If verification fails, the receipt is INVALID", and it gives as one cause that "the payload was tampered with after signing".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-108
+    sentence: RECEIPT-CHAINS.md says missing positions are reported as gaps, and "a set with gaps is not complete".
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-109
+    sentence: 'This holds for chained receipts only: the chain fields are an addition ("Receipts without these fields keep their existing meaning"), and section 1.5 says "An action signed with an unchained key" (or never signed) is outside the chain.'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-110
+    sentence: 'Each receipt carries its own position inside its signature (RECEIPT-CHAINS.md: the chain fields sit "inside execution, where the existing signature covers them"), and the verifier "Groups by chain_seq".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-111
+    sentence: RECEIPT-SPEC.md says "A verifier who has access to the operator's audit log (or a previous receipt from the same operator) can detect replayed or out-of-order receipts by checking the hash chain."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-112
+    sentence: It is not a check the pages say traceseal-verify or traceseal-chain makes, which is what this row grades, and it does not say what the check reports, so it does not change the cell.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-113
+    sentence: Traceseal answered our question on 1 Dec 2026.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-114
+    sentence: This is not a finding that Traceseal misses a swap.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-115
+    sentence: The README says traceseal-verify does not detect "missing receipts after the last one you give it (that needs a checkpoint held by someone other than the operator)".
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-116
+    sentence: RECEIPT-CHAINS.md says that once someone other than the operator holds a checkpoint, "Dropping receipts from the tail is then detectable."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-117
+    sentence: That check is in traceseal-chain (RECEIPT-CHAINS.md shows traceseal-chain verify receipts/*.json --checkpoint checkpoint.txt).
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-118
+    sentence: 'Rewrite and re-sign, caught with outside help, stated. traceseal.io: "deleted, inserted or replaced receipts are detectable up to any checkpoint held by someone other than the operator."'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-119
+    sentence: RECEIPT-CHAINS.md lists as not proved "Anything about the tail after the newest checkpoint someone else holds."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-120
+    sentence: 'Traceseal, by email to the "Talk to us" address on traceseal.io, with a summary of an earlier reading of this entry and one question: "does traceseal-chain detect two receipts swapped in order?"'
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-121
+    sentence: Reply received on 1 Dec 2026, by email in the same thread, signed "Traceseal team".
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-122
+    sentence: Swapping the positions of two receipts, or what each one records, breaks both signatures, and traceseal-chain verify exits non-zero and reports the gap.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-123
+    sentence: We did not change the Swap cell, or any other cell, because a cell rests on published pages (see "How a cell is decided"), not on a maker's email, and the reply points to no page on the swap.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-124
+    sentence: Its one reference, "the spec says so", is about unchained keys, which this entry already quotes from RECEIPT-CHAINS.md 1.5.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-125
+    sentence: The pages listed under "What we read", re-read on 1 Dec 2026, still do not say what a swap reports.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-126
+    sentence: The reply agrees with the two readings given under Swap, and its second paragraph confirms the two points our message of 25 Nov 2026 added (see "Who we asked").
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-127
+    sentence: The reply also says what traceseal-chain verify reports when such a swap breaks signatures.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-128
+    sentence: "That account is Traceseal's own: we did not run traceseal-chain, and the pages we read say it exits with 0 only if the chain is complete and that missing positions are reported as gaps, but not that a receipt whose signature fails is reported as a gap."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the traceseal entry
+    depends_on: []
+    external:
+      - github:traceseal/traceseal-verify@7819b46
+      - github:traceseal/traceseal-observe@9ef9f98 RECEIPT-CHAINS.md
+      - https://traceseal.io
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-129
+    sentence: WitnessKit
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-130
+    sentence: An open-source recorder (MIT), published by Major Labs, in which each entry is hash-chained to the one before and signed with an Ed25519 key that the operator holds.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-131
+    sentence: README.md, SECURITY.md, CHANGELOG.md, python/witnesskit/verify.py, python/witnesskit/chain.py, python/pyproject.toml and CITATION.cff at version 0.1.1, commit 25dde68, in major-matters/witnesskit; the majorlabs.co home and security pages; and PyPI's metadata for the project, which lists 0.1.0 as the latest release.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-132
+    sentence: "SECURITY.md: \"Alter an entry's content | hash recomputation (content no longer matches its hash)\"."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-133
+    sentence: 'SECURITY.md: "Delete an entry | sequence-number gap + broken prev_hash link".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-134
+    sentence: 'SECURITY.md: "Reorder entries | sequence-number mismatch".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-135
+    sentence: The README says truncation "isn't detectable from the chain alone; pass a known expected_head to catch it".
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-136
+    sentence: SECURITY.md says to "anchor a known head and pass it as expected_head to detect it"; the pages read name no party that holds such a head today.
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-137
+    sentence: 'The README says a holder of the signing key "can rewrite the whole chain" and that "Preventing that needs external anchoring (a witness / transparency log)", which it lists as roadmap. verify.py fails any chain whose final hash differs from the head the checker passes in: "head hash does not match expected_head (truncated or forked)".'
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-138
+    sentence: Major Labs, by email to the general contact address on majorlabs.co, for Charlie Major, whom majorlabs.co names as the author.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-139
+    sentence: "That email gave an earlier reading of this entry, with an answer in four of the five cases and the rewrite case put as a question: whether verify.py's \"truncated or forked\" result also covers a chain rewritten and signed again with the key."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-140
+    sentence: "On 25 Nov 2026, in a reply in the same email thread, we said publication had moved from 26 Nov to Thu 3 Dec 2026 and a reply by Tue 1 Dec 2026 would go into this first version, and corrected the first email: this entry now marks the rewrite case as caught with outside help, as our inference from verify.py, which gives WitnessKit an answer in all five cases, not four."
+    status: UNSOURCED
+    source: the files and pages listed under "What we read" in the witnesskit entry
+    depends_on: []
+    external:
+      - github:major-matters/witnesskit@25dde68
+      - https://majorlabs.co
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-141
+    sentence: For the eight tools and services, this is a reading of the pages and code each entry lists under "What we read", and for Amazon CloudWatch Logs a word search of its guide.
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-142
+    sentence: "One cell also rests on a page about the tool hosted by another project: AgentSystems Notary's Edit cell uses Notary's integration page in LangChain's documentation together with the maker's own Arweave verification page, and the entry says so."
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-143
+    sentence: A sentence that a change is detected only with a checkpoint counts as stating that the checkpoint detects it, when the same pages describe that check; this applies to halo-record's Rewrite cell and to Chirindo's Cut off and Rewrite cells.
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-144
+    sentence: '"Caught, outside help" means it needs something the operator does not control, or a head, ticket or copy the person checking already holds, and it covers only what that thing covers.'
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-145
+    sentence: We looked at sixteen log tools and log services on 11 Nov 2026, found from their own claims of log integrity and from the log platforms AIUC-1's logging requirement names as examples (Datadog, Splunk and CloudWatch), and graded eight (Chirindo, our own tool, is not one of the eight); which eight was our choice and followed no written rule, and the eight left out are ArkForge Trust Layer, which signs single proofs rather than keeping a log, and VeriKnox, Drata's evidence feed, mcp-audit-gateway, ttt-otel, AWS S3 Object Lock, Langfuse and LangSmith, which were looked at once and not re-read in time.
+    status: UNSOURCED
+    source: AIUC-1 standard pages (aiuc-1.com), saved 11 and 25 Nov 2026 per the page
+    depends_on: []
+    external:
+      - "AIUC-1: requirement E015, E015.4, scoping page"
+    checked_on: null
+    note: "Third-party page: not reachable from the build environment on 2026-12-20."
+  - id: scorecard-146
+    sentence: AI agents working for Headless Oracle fetched and read the pages and proposed each cell; the lead AI agent ruled every cell; a second AI agent checked every cell, and every quotation from the saved pages, against those pages and, for Chirindo, against the files at commit 901b726, and proposed the rule given above under "How a cell is decided", six cell changes and the stated or inferred marks, which the lead AI agent adopted; scripts re-found every quotation from the saved pages; separate AI readers that saw only the page read it cold; Michael Msebenzi, Headless Oracle's founder, is answerable for every cell on this page.
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-147
+    sentence: "Each page quoted here was saved with its address, the time it was fetched and a sha256 fingerprint: on 11 Nov 2026, except AIUC-1's scoping page, saved on 25 Nov 2026."
+    status: UNSOURCED
+    source: AIUC-1 standard pages (aiuc-1.com), saved 11 and 25 Nov 2026 per the page
+    depends_on: []
+    external:
+      - "AIUC-1: requirement E015, E015.4, scoping page"
+    checked_on: null
+    note: "Third-party page: not reachable from the build environment on 2026-12-20."
+  - id: scorecard-148
+    sentence: Of the 292 CloudWatch Logs pages searched on 11 Nov 2026, 285 were not saved that day; all 292 were saved on 19 Nov 2026 and searched again.
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-149
+    sentence: Traceseal's reply, its signature and the question we asked it are quoted from the email thread, checked word for word against the messages; the eight files and pages the Traceseal entry lists as read were re-read on 1 Dec 2026, and the entry's quotations from them were checked against those copies.
+    status: UNSOURCED
+    source: the pages and files the page names
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Not re-checked on 2026-12-20: the third-party repositories and documentation sites were not reachable from the build environment."
+  - id: scorecard-150
+    sentence: The makers of halo-record, WitnessKit, Traceseal and AgentSystems Notary were each sent, on 18 Nov 2026, a summary of our reading of their tool at that time, with any questions it could not settle, and told that this page would be published on Thu 26 Nov 2026 and that a reply by Mon 23 Nov 2026 would go into this first version.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-151
+    sentence: The documentation teams of AWS, Splunk and Datadog were sent questions about their pages the same day, which said this page would be published on 26 Nov 2026 and gave no date for replies.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-152
+    sentence: "On 25 Nov 2026 we wrote again to the four makers and to Datadog, in the same email threads and issues: this page would be published on Thu 3 Dec 2026, and a reply by Tue 1 Dec 2026 would go into this first version."
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-153
+    sentence: AWS (two web forms) and Splunk (one web form) were not told of the new date, because a web form gives no thread to write on again.
+    status: UNSOURCED
+    source: the founder's mail threads, the public issues and the web forms the entry names (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Correspondence: re-check against the threads and issues before each release."
+  - id: scorecard-154
+    sentence: A graded run (called a conformance entry on the pricing page; that is the name of our own paid test run, not conformance to any standard) is $2,500 one-time; a re-grade after your tool changes is $750 one-time, published beside the original.
+    status: SOURCED
+    source: pricing.html lines 169-186 (conformance_entry $2,500 one-time; regrade $750 one-time)
+    depends_on:
+      - pricing.html
+      - public/pricing.md
+    external:
+      - endpoint:https://headlessoracle.com/v5/pricing (headless-oracle-v5)
+    checked_on: 2026-12-20
+  - id: scorecard-155
+    sentence: Both prices are introductory and held until 31 December 2026.
+    status: SOURCED
+    source: pricing.html line 156 and data-introductory-until="2026-12-31" on both plans (lines 169, 180)
+    depends_on:
+      - pricing.html
+      - public/pricing.md
+    external:
+      - endpoint:https://headlessoracle.com/v5/pricing (headless-oracle-v5)
+    checked_on: 2026-12-20
+    note: "The date passes on 2026-12-31: re-check this sentence then."

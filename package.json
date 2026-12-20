@@ -13,11 +13,13 @@
     "check:agent-discovery": "node scripts/check-agent-discovery.mjs",
     "check:live-links": "node scripts/check-live-links.mjs",
     "check:evidence": "node scripts/make-evidence-pages.mjs --check",
-    "deploy": "vite build && npm run check:banned && npm run check:hygiene && npm run check:prices && npm run check:agent-discovery && npm test && npm run check:live-links && npm run check:evidence && npx wrangler pages deploy dist --project-name headless-oracle-web",
-    "test": "node --test scripts/check-live-links.test.mjs"
+    "check:claims": "node scripts/check-claims.mjs",
+    "deploy": "vite build && npm run check:banned && npm run check:hygiene && npm run check:prices && npm run check:agent-discovery && npm test && npm run check:live-links && npm run check:evidence && npm run check:claims && npx wrangler pages deploy dist --project-name headless-oracle-web",
+    "test": "node --test scripts/check-live-links.test.mjs scripts/check-claims.test.mjs"
   },
   "devDependencies": {
-    "vite": "^7.3.1"
+    "vite": "^7.3.1",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@noble/ed25519": "^3.0.0",

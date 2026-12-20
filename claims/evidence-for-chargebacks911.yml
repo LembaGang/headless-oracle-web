@@ -1,0 +1,179 @@
+# Claims register for evidence/for/chargebacks911.html (L-03, rule R438). The manual is claims/README.md.
+# Every sentence on the page that names one of `names`, or (quoted: true) quotes a passage
+# of three words or more, must be inside a claim below, word for word. A SOURCED claim was
+# checked against `source` on `checked_on`; UNSOURCED means not yet checked.
+page: evidence/for/chargebacks911.html
+names: [Chargebacks911, The Paypers]
+quoted: true
+claims:
+  - id: cb911-001
+    sentence: Each withdrawn or updated statement is kept, word for word, in the section "Corrections and updates" below, with the date it was first published.
+    status: SOURCED
+    source: 'evidence/for/chargebacks911.html itself: the section "Corrections and updates" (commit d46c06c, 2026-12-03T12:13:50+00:00)'
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: cb911-002
+    sentence: Prepared for the Chargebacks911 team.
+    status: SOURCED
+    source: scripts/make-evidence-pages.mjs writes evidence/for/chargebacks911.html for Chargebacks911 (Headless Oracle's own statement of the page's audience)
+    depends_on:
+      - scripts/make-evidence-pages.mjs
+    external: []
+    checked_on: 2026-12-20
+  - id: cb911-003
+    sentence: Chargebacks911 has not reviewed or endorsed this page.
+    status: UNSOURCED
+    source: the founder's correspondence with the company (not readable from the build)
+    depends_on: []
+    external: []
+    checked_on: null
+    note: "Re-check with the founder before each release: has the company reviewed or endorsed the page since the date stated?"
+  - id: cb911-004
+    sentence: Every exhibit PDF on this site (the online and offline letter PDFs of we-4-1, we-4-2, we-5-1 and we-5-2, first published 2026-10-26), and any exhibit made with the verifier at commit 6285832c, has a line that begins "The customer's signed instruction with its limits:".
+    status: SOURCED
+    source: "the eight letter PDFs under public/evidence/examples/we-*/ (pdftotext): each has the line; the verifier at 6285832c writes it (public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81); withdrawal dated by commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: cb911-005
+    sentence: Read that line as beginning "The instruction with its limits:".
+    status: SOURCED
+    source: Headless Oracle's correction, commit d46c06c (2026-12-03T12:13:50+00:00)
+    depends_on:
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: cb911-006
+    sentence: The copy of the verifier inside chirindo-evidence-6285832c2944.zip (first published 2026-10-26) uses the same phrase, "the customer's signed instruction", in its examples/evidence-bundle/lib/exhibit.mjs line 81 and examples/evidence-bundle/README.md line 159, and the zip holds copies of the four offline letter PDFs; the zip is also kept as published.
+    status: SOURCED
+    source: "public/evidence/examples/chirindo-evidence-6285832c2944.zip: examples/evidence-bundle/lib/exhibit.mjs line 81, examples/evidence-bundle/README.md line 159, and pages/we-*.letter.pdf byte-identical (sha256) to the site's four offline letter PDFs"
+    depends_on:
+      - public/evidence/examples/chirindo-evidence-6285832c2944.zip
+      - public/evidence/examples/
+    external: []
+    checked_on: 2026-12-20
+  - id: cb911-007
+    sentence: 'Note added: what "before the charge" shows here.'
+    status: SOURCED
+    source: "evidence/for/chargebacks911.html itself: correction item added in commit d46c06c (2026-12-03T12:13:50+00:00)"
+    depends_on: []
+    external: []
+    checked_on: 2026-12-20
+  - id: cb911-008
+    sentence: "As reported by The Paypers on 2026-05-15 (Iulia Musat, \"Chargebacks911 warns of dispute risk gap in agentic payments\" (https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments, read 2026-11-04)), which paraphrases the company: the first three are the steps Chargebacks911 recommends, and the fourth is among the records the article says the company's own dispute system captures."
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:04:38Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-009
+    sentence: '"documenting authorisation at the point of delegation rather than reconstructing it after a dispute"'
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:04:38Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-010
+    sentence: '"establishing granular permission and scope frameworks for AI agents transacting on their platforms"'
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:04:38Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-011
+    sentence: '"logs agent behaviour continuously across the transaction journey rather than only at checkout"'
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:04:38Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-012
+    sentence: '"a timestamped record of each action taken"'
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-warns-of-dispute-risk-gap-in-agentic-payments
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:04:38Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-013
+    sentence: 'On 2026-10-27 The Paypers reported the launch of "an AI agent purchase indemnification service designed to protect merchants against qualifying chargebacks arising from these transactions", and printed: "Donald Kossmann, CTO of Chargebacks911, said that in agentic commerce the transaction is only one part of the picture, and that understanding behaviour, authorisation, and what happens after the purchase is necessary to assess risk."'
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-launches-indemnification-for-ai-agent-purchases
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-launches-indemnification-for-ai-agent-purchases
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:05:41Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-014
+    sentence: (Claudia Pincovski, "Chargebacks911 launches indemnification for AI agent purchases" (https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-launches-indemnification-for-ai-agent-purchases, read 2026-11-04)).
+    status: UNSOURCED
+    source: https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-launches-indemnification-for-ai-agent-purchases
+    depends_on:
+      - evidence-src/quotes.json
+    external:
+      - https://thepaypers.com/fraud-and-fincrime/news/chargebacks911-launches-indemnification-for-ai-agent-purchases
+    checked_on: null
+    note: evidence-src/quotes.json records this page fetched at 2026-11-04T10:05:41Z (HTTP 200). The host could not be reached from the build environment on 2026-12-20, so the quoted words were not re-checked.
+  - id: cb911-015
+    sentence: In Chirindo 0.7.0, the latest npm release as of 2026-12-03, the purchase check sends its checkpoint to the witness after it has answered, and a witness failure does not change the answer.
+    status: SOURCED
+    source: "npm registry: @headlessoracle/chirindo dist-tags.latest 0.7.0, published 2026-11-02T19:06:58Z, no later version; LembaGang/chirindo@v0.7.0 src/purchase/check.ts lines 65-66 (witness asynchronous, never changes an answer) and 453-457 (checkpoint sent after the receipt is written)"
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: &a1
+      - npm:@headlessoracle/chirindo
+      - github:LembaGang/chirindo
+    checked_on: 2026-12-20
+    note: "Scope checked: the npm registry record and src/purchase/check.ts at tag v0.7.0."
+  - id: cb911-016
+    sentence: Chirindo 0.7.0 has no option for the purchase check to wait for the witness before it answers.
+    status: SOURCED
+    source: 'LembaGang/chirindo@v0.7.0: PurchaseCheckOptions (src/purchase/check.ts lines 58-70) and TrialWitnessOptions (src/trial/types.ts) have no wait option; src/cli.ts and src/purchase/http.ts searched for "wait": only the 5-second shutdown wait for the final checkpoint'
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: 2026-12-20
+    note: "Scope checked: the option interfaces, cli.ts and purchase/http.ts at tag v0.7.0."
+  - id: cb911-017
+    sentence: As of 2026-12-03, no record written by Chirindo's purchase check or gate, in its 0.7.0 release or on its main branch, carries a hash of the gate's settings or of the checking rules in its program; a record names the software that wrote it only by name and version.
+    status: UNSOURCED
+    source: LembaGang/chirindo at 0.7.0 and main as of 2026-12-03
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: null
+    note: "FLAG: chirindo main merged L-08 on 2026-12-20 (PR #5, merge 41dca3ce): gate receipts of a --policy decision now carry gate.policy_digest. The sentence is dated 2026-12-03, but a reader may take it as current; re-check and update the page before it is next sent."
+  - id: cb911-018
+    sentence: "The sentence is narrowed because a reader could take it to mean that Chirindo's records carry nothing about the limits that applied: the records of Chirindo's purchase check (released in version 0.6.0 on 2026-10-30 and not used in this case) carry the instruction's hash, which fixes the limits checked, and, for a refusal, its reasons; an approval carries an empty list of reasons."
+    status: UNSOURCED
+    source: LembaGang/chirindo CHANGELOG.md at v0.6.0 and src/purchase/ at v0.7.0
+    depends_on:
+      - package:@headlessoracle/chirindo
+    external: *a1
+    checked_on: null
+    note: "Partly checked on 2026-12-20: 0.6.0 was published on npm 2026-10-30 and its CHANGELOG adds the purchase check. The record contents and the cases in which no record is written were not re-read."
+  - id: cb911-019
+    sentence: The verifier on chirindo's main branch now writes evidence-bundle-verdict/0.11, whose only change is the PRESENT marker on members the verifier does not read (the verifier's README).
+    status: UNSOURCED
+    source: "LembaGang/chirindo main: examples/evidence-bundle/README.md"
+    depends_on: []
+    external: *a1
+    checked_on: null
+    note: "Partly checked on 2026-12-20: the README on main names evidence-bundle-verdict/0.11 and the PRESENT marker (lines 18-19); that this is the only change from 0.10 was not checked."
