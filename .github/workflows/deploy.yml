@@ -1,0 +1,266 @@
+name: Deploy site (on demand)
+
+# Deploys the site to Cloudflare Pages from GitHub, so a deploy no longer needs
+# the founder's laptop. It runs ONLY when started by hand (workflow_dispatch)
+# with the confirm box set to the word "deploy". Nothing here runs on push,
+# merge, pull request or schedule. This is the repository's first workflow.
+#
+# What it does, in order (each step fails the run; nothing is skipped):
+#   1. refuse unless confirm == "deploy"; refuse when a credential is missing
+#   2. check out the requested ref and refuse unless that commit is on main
+#   3. every gate `npm run deploy` runs on the laptop, in the same order:
+#      vite build, check:banned, check:hygiene, check:prices,
+#      check:agent-discovery, npm test, check:live-links, check:evidence
+#   4. the Cloudflare token must verify, be active, and be the token id pinned
+#      in the repository variable CLOUDFLARE_DEPLOY_TOKEN_ID
+#   5. record the deployment production serves now (the rollback target), then
+#      `wrangler pages deploy dist --project-name headless-oracle-web --branch main`
+#      with this commit's hash attached
+#   6. after the deploy: the Pages API says production now serves this
+#      deployment and this commit, and scripts/post-deploy-check.mjs finds the
+#      home page and every page changed since the previous production commit
+#      answering 200 with the built title, and /index.md byte-identical to the build
+#
+# Rollback, if a live check fails: in the Cloudflare dashboard, Workers & Pages >
+# headless-oracle-web > Deployments, roll back to the deployment this run prints
+# under "Production before this deploy".
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type the word deploy to deploy to production'
+        required: true
+        type: string
+      ref:
+        description: 'Branch, tag or commit to deploy (must already be on main)'
+        required: false
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+# One production deploy at a time, across every ref. A second request waits;
+# it never cancels one that is running.
+concurrency:
+  group: production-deploy-headless-oracle-web
+  cancel-in-progress: false
+
+env:
+  PROJECT: headless-oracle-web
+  # The repository has no wrangler in package-lock.json, so the version is pinned
+  # here: the one headless-oracle-v5's lock installs.
+  WRANGLER: wrangler@4.72.0
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Gate, deploy, live-check
+    timeout-minutes: 30
+
+    steps:
+      - name: Refuse unless confirmed
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "deploy" ]; then
+            echo "::error::Not deployed: the confirm input must be the word deploy (it was something else)."
+            exit 1
+          fi
+
+      - name: Refuse when a credential is missing
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          TOKEN_ID_PIN: ${{ vars.CLOUDFLARE_DEPLOY_TOKEN_ID }}
+        run: |
+          missing=""
+          [ "$HAS_TOKEN" = "true" ] || missing="$missing secret CLOUDFLARE_API_TOKEN,"
+          [ "$HAS_ACCOUNT" = "true" ] || missing="$missing secret CLOUDFLARE_ACCOUNT_ID,"
+          [ -n "$TOKEN_ID_PIN" ] || missing="$missing variable CLOUDFLARE_DEPLOY_TOKEN_ID,"
+          if [ -n "$missing" ]; then
+            echo "::error::Not deployed: missing${missing%,}. Set the Actions secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and the Actions variable CLOUDFLARE_DEPLOY_TOKEN_ID, on this repository (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "Secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are set; token id pin is $TOKEN_ID_PIN."
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.ref }}
+          # Full history, for the ancestry check and the changed-pages diff.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Refuse unless the commit is on main
+        id: ref
+        shell: bash
+        run: |
+          SHA=$(git rev-parse HEAD)
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::Not deployed: $SHA is not on main. Only reviewed commits that have landed on main are deployed."
+            exit 1
+          fi
+          {
+            echo "sha=$SHA"
+            echo "subject<<SUBJECT_EOF"
+            git log -1 --format=%s
+            echo "SUBJECT_EOF"
+          } >> "$GITHUB_OUTPUT"
+          echo "Deploying $SHA ($(git log -1 --format=%s))"
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The gates of `npm run deploy` (package.json), one step each, same order.
+      - name: Build (vite build)
+        run: npx vite build
+      - name: check:banned
+        run: npm run check:banned
+      - name: check:hygiene
+        run: npm run check:hygiene
+      - name: check:prices
+        run: npm run check:prices
+      - name: check:agent-discovery
+        run: npm run check:agent-discovery
+      - name: npm test
+        run: npm test
+      - name: check:live-links
+        run: npm run check:live-links
+      - name: check:evidence
+        run: npm run check:evidence
+
+      - name: Cloudflare token is the pinned deploy token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TOKEN_ID_PIN: ${{ vars.CLOUDFLARE_DEPLOY_TOKEN_ID }}
+        shell: bash
+        run: |
+          if ! [[ "$TOKEN_ID_PIN" =~ ^[0-9a-f]{32}$ ]]; then
+            echo "::error::Not deployed: the Actions variable CLOUDFLARE_DEPLOY_TOKEN_ID must be the 32-hex id of the deploy token."
+            exit 1
+          fi
+          curl -sS -m 15 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            https://api.cloudflare.com/client/v4/user/tokens/verify > "$RUNNER_TEMP/verify.json" || true
+          # JavaScript template literals in single quotes, not shell expansions.
+          # shellcheck disable=SC2016
+          node -e '
+            const fs = require("fs");
+            let b = null; try { b = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch {}
+            const r = b && b.success === true ? b.result : null;
+            const pin = process.argv[2];
+            if (!r) { console.log("::error::Not deployed: the Cloudflare token did not verify."); process.exit(1); }
+            if (r.id !== pin) { console.log(`::error::Not deployed: the token verifies to id ${r.id}, but CLOUDFLARE_DEPLOY_TOKEN_ID is ${pin}.`); process.exit(1); }
+            if (r.status !== "active") { console.log(`::error::Not deployed: token ${r.id} is ${r.status}, not active.`); process.exit(1); }
+            console.log(`OK: token id ${r.id} active and pinned.`);
+          ' "$RUNNER_TEMP/verify.json" "$TOKEN_ID_PIN"
+
+      - name: Production before this deploy (rollback target)
+        id: before
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ steps.ref.outputs.sha }}
+        shell: bash
+        run: |
+          curl -sS -m 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/before.json"
+          PREV=$(node -e '
+            const b = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            if (!b.success) { console.error("Pages project read failed: " + JSON.stringify(b.errors)); process.exit(1); }
+            const d = b.result.canonical_deployment || {};
+            const meta = (d.deployment_trigger && d.deployment_trigger.metadata) || {};
+            console.log([d.id || "none", d.url || "none", meta.commit_hash || "none"].join(" "));
+          ' "$RUNNER_TEMP/before.json")
+          read -r PREV_ID PREV_URL PREV_SHA <<< "$PREV"
+          echo "Production before this deploy: $PREV_ID $PREV_URL (commit $PREV_SHA)"
+          # Pages the deploy changes: every file changed since the commit production
+          # serves now; the last commit alone when that commit is not in this history.
+          if [ "$PREV_SHA" != "none" ] && git cat-file -e "$PREV_SHA^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only "$PREV_SHA" "$SHA" | tr '\n' ' ')
+          else
+            CHANGED=$(git diff --name-only "$SHA~1" "$SHA" | tr '\n' ' ')
+          fi
+          {
+            echo "previous=$PREV_ID $PREV_URL (commit $PREV_SHA)"
+            echo "changed=$CHANGED"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ steps.ref.outputs.sha }}
+          SUBJECT: ${{ steps.ref.outputs.subject }}
+        shell: bash
+        run: |
+          set -o pipefail
+          rc=0
+          npx --yes "$WRANGLER" pages deploy dist --project-name "$PROJECT" --branch main \
+            --commit-hash "$SHA" --commit-message "$SUBJECT" --commit-dirty=false 2>&1 | tee "$RUNNER_TEMP/deploy.log" || rc=$?
+          URL=$(sed -nE 's#.*Take a peek over at (https://[a-z0-9]+\.headless-oracle-web\.pages\.dev).*#\1#p' "$RUNNER_TEMP/deploy.log" | head -1)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "wrangler pages deploy exit $rc; deployment ${URL:-<none read>}"
+          exit $rc
+
+      # The live checks run whatever the deploy's exit code.
+      - name: Live check 1 of 2 — production now serves this deployment and commit
+        if: always() && steps.deploy.outcome != 'skipped'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ steps.ref.outputs.sha }}
+          URL: ${{ steps.deploy.outputs.url }}
+        shell: bash
+        run: |
+          if [ -z "$URL" ]; then
+            echo "::error::No deployment URL was read from the wrangler output, so the deploy cannot be confirmed."
+            exit 1
+          fi
+          curl -sS -m 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" > "$RUNNER_TEMP/after.json"
+          # JavaScript template literals in single quotes, not shell expansions.
+          # shellcheck disable=SC2016
+          node -e '
+            const b = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const [url, sha] = process.argv.slice(2);
+            if (!b.success) { console.log("::error::Pages project read failed: " + JSON.stringify(b.errors)); process.exit(1); }
+            const d = b.result.canonical_deployment || {};
+            const meta = (d.deployment_trigger && d.deployment_trigger.metadata) || {};
+            const errs = [];
+            if (d.url !== url) errs.push(`production serves ${d.url}, not ${url} (if this run deployed as a preview, the project production branch is not main)`);
+            if (meta.commit_hash !== sha) errs.push(`production deployment carries commit ${meta.commit_hash}, not ${sha}`);
+            if (errs.length) { console.log("::error::" + errs.join("; ")); process.exit(1); }
+            console.log(`OK: production serves ${url}, commit ${sha}.`);
+          ' "$RUNNER_TEMP/after.json" "$URL" "$SHA"
+
+      - name: Live check 2 of 2 — home page, changed pages and /index.md answer as built
+        if: always() && steps.deploy.outcome != 'skipped'
+        env:
+          CHANGED_FILES: ${{ steps.before.outputs.changed }}
+        run: node scripts/post-deploy-check.mjs
+
+      - name: Summary
+        if: always()
+        env:
+          SHA: ${{ steps.ref.outputs.sha }}
+          PREV: ${{ steps.before.outputs.previous }}
+          URL: ${{ steps.deploy.outputs.url }}
+          DEPLOY: ${{ steps.deploy.outcome }}
+          STATUS: ${{ job.status }}
+        shell: bash
+        run: |
+          {
+            echo "### Site deploy: $STATUS"
+            echo ""
+            echo "- Commit: \`${SHA:-not reached}\`"
+            echo "- Deploy step: ${DEPLOY:-not reached}"
+            echo "- New deployment: ${URL:-none}"
+            echo "- Production before this deploy (rollback target): ${PREV:-not read}"
+          } >> "$GITHUB_STEP_SUMMARY"
