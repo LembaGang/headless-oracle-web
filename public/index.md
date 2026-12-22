@@ -4,19 +4,31 @@
 
 Agent logs your auditor can check without trusting you.
 
-Chirindo signs each agent action into a hash-chained log. Witness signs a receipt saying when it saw each checkpoint of that log. If the log is later cut short, or rewritten by whoever holds the key, anywhere up to the last witnessed checkpoint, comparing it with the witness receipts shows it.
+Every entry in your agent's log gets a receipt signed by us, an outside witness, within seconds, or within about three minutes when the log is busy. The receipt commits to what the entry says and to its number in the log, so if an entry is later changed, removed or moved, a check shows it.
 
-Checking is free, with open-source tools, and an auditor can fetch the receipts from Witness directly instead of taking them from the operator.
+Your auditor can fetch the receipts straight from us, not from you. Receipts are tied to the Bitcoin blockchain, and the log itself is never sent.
 
-- [Get a free checkpoint](https://headlessoracle.com/#start): free checkpoints need no account and come from a shared pool of 2,000 a UTC day.
-- [Evidence Starter, $49/month](https://headlessoracle.com/pricing#witness): paid plans get their own key and quota.
+Beside any log with one entry per line:
+
+```sh
+npx -y @headlessoracle/chirindo witness agent.log --follow
+```
+
+Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together. Paid plans get their own key and quota.
+
+- [Start free](https://headlessoracle.com/witness#start)
+- [Evidence Starter, $49/month](https://headlessoracle.com/pricing#witness)
 - [Verify a receipt in your browser](https://headlessoracle.com/verify).
 
 ## The problem
 
 An agent's log is kept by the team that runs the agent. Signing each entry and chaining the hashes catches an edit in the middle, but not the last entries being cut off, and not a history rewritten and re-signed by whoever holds the key. An auditor handed the file cannot tell what it looked like before.
 
+[How to prove an AI agent's log wasn't changed: the options and what each one gives you](https://headlessoracle.com/prove-agent-log)
+
 ## How it works
+
+This is the Chirindo gate, which writes a signed log of an agent's tool calls. For a log you already have, one command gets a receipt for every entry: [how that works](https://headlessoracle.com/witness#how).
 
 1. **Every tool call becomes a signed entry.** The Chirindo gate sits in front of your MCP server. Each call it allows or denies is written as an entry signed with your key, carrying the hash of the entry before it. Change one in the middle and the signature and the next link no longer match.
 2. **Checkpoints go to Witness.** Every so often the gate signs a checkpoint, the entry count and the hash at the head of the log, and sends it to Witness. Witness keeps it and signs a receipt with the time it received it. Only the checkpoint is sent: never arguments, results or records.
@@ -24,7 +36,7 @@ An agent's log is kept by the team that runs the agent. Signing each entry and c
 
 ### What a witness receipt is, and what it is not
 
-A witness receipt is Headless Oracle's signed statement of what it was shown and when: at `received_at`, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.
+A witness receipt is Headless Oracle's signed statement of what it was shown and when: at `received_at`, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.
 
 - Entries after the last witnessed checkpoint can still be cut off or rewritten without detection.
 - A history rewritten before it was first witnessed is not detected. The gap between an entry's time and `received_at` is that exposure window.
@@ -34,6 +46,10 @@ A witness receipt is Headless Oracle's signed statement of what it was shown and
 The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
 ## Start in a minute
+
+For any log with one entry per line, run `npx -y @headlessoracle/chirindo witness agent.log --follow`. It prints a log ID: give it to whoever may need to check the log one day. [More ways to start, and what your auditor runs](https://headlessoracle.com/witness#start).
+
+### Or send one checkpoint by hand
 
 Witness accepts only a checkpoint signed with an Ed25519 key, so the request reads its body from a file. This script makes a key and a one-entry checkpoint and writes `checkpoint.json`. It needs Node 20 or later and nothing else.
 
@@ -55,7 +71,7 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
   --data-binary @checkpoint.json
 ```
 
-Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so `JSON.stringify` gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry. Free checkpoints share a pool of 2,000 new ones a UTC day.
+Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so `JSON.stringify` gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry. It is free: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together.
 
 ### Put the gate in front of your MCP server
 
@@ -67,7 +83,7 @@ npx -y @headlessoracle/chirindo verify .gate/sessions/<session-id>.jsonl --key .
 
 `init` makes the signing key. The second line is the command your MCP client launches in place of your server; `policy.json` lists the tools to deny, and `{"deny": []}` records everything and blocks nothing. `verify` checks every signature and link offline.
 
-Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --checkpoint-every`) is in Chirindo's npm release 0.7.0, the latest as of 2026-12-03, and in the [Chirindo repository](https://github.com/LembaGang/chirindo). (Updated on 2026-12-03. First published 2026-10-04, this line read: "Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --checkpoint-every`) is on the main branch of the Chirindo repository; the current npm release, 0.4.0, does not include it yet." It was accurate then. The release tagged v0.5.1 on 2026-10-09 already has these commands.)
+The `chirindo witness` command is new in Chirindo's npm release 0.8.0, published together with this version of the page. The gate commands that send checkpoints to Witness (`chirindo checkpoint`, `proxy --checkpoint-every`) have been on npm since release 0.5.0 of 2026-10-08. The source is in the [Chirindo repository](https://github.com/LembaGang/chirindo). (Updated on 2026-12-22. First published 2026-10-04, this line said that the gate commands were not yet in the npm release of that day, 0.4.0, which was accurate then.)
 
 ## For auditors and insurers
 
@@ -83,7 +99,7 @@ Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --ch
 
 | Plan | Price | What you get |
 |---|---|---|
-| Free | $0 | Anonymous checkpoints from a shared pool of 2,000 new ones a UTC day |
+| Free | $0 | No account, any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together |
 | Evidence Starter | $49/month | Your own Witness key, up to 1,000 new checkpoints a UTC day |
 | Evidence | $199/month | Your own Witness key, up to 3,000 new checkpoints a UTC day |
 | Evidence pilot | $4,900 fixed | For a team in its audit window, scope agreed by conversation |

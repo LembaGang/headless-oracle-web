@@ -9,7 +9,7 @@
  *
  * It also keeps public/index.md (served to `Accept: text/markdown`) in step with
  * index.html. The Markdown is hand-written, so it drifts unless something compares them.
- * Nothing here is hardcoded: the free pool, the paid quotas, the prices and the venue
+ * Nothing here is hardcoded: the free allowance of each log, the paid quotas, the prices and the venue
  * count are extracted from both files with the same patterns and must agree, the page's
  * H1 must appear verbatim in the Markdown, and every same-origin link on the page must
  * appear in the Markdown. A page change not mirrored in the Markdown fails.
@@ -126,10 +126,11 @@ function visibleText(html) {
 /**
  * Facts the homepage must state and the Markdown must state identically. The homepage
  * leads with Chirindo Witness since W4 (2026-10-04), so these are its facts: the free
- * pool, the paid quotas, every dollar amount, the monthly prices, the venue count.
+ * allowance of each log key and the limit all free users share, the paid quotas, every dollar amount, the monthly prices, the venue count.
  */
 const FACTS = {
-  pool: /pool of (\d[\d,]*)/g,
+  free_per_log: /up to (\d[\d,]*) new checkpoints a UTC day for each log key/g,
+  free_together: /within (\d[\d,]*) a day for all free users together/g,
   quota: /up to (\d[\d,]*) new checkpoints a UTC day/g,
   dollars: /\$(\d[\d,]*(?:\.\d+)?)/g,
   monthly: /\$(\d[\d,]*(?:\.\d+)?)\/month/g,

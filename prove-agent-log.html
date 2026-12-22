@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<title>How to prove an AI agent's log wasn't changed · Headless Oracle</title>
+<meta name="description" content="Have an outside party sign a receipt for each entry, covering its content and its number, and give the log's ID to whoever may check it. Why a signature or hash chain isn't enough, the options compared, and the commands.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://headlessoracle.com/prove-agent-log">
+<link rel="alternate" type="text/markdown" href="/prove-agent-log.md" title="This page in Markdown">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://headlessoracle.com/prove-agent-log">
+<meta property="og:title" content="How to prove an AI agent's log wasn't changed">
+<meta property="og:description" content="Have an outside party sign a receipt for each entry, covering its content and its number, and give the log's ID to whoever may check it. Why a signature or hash chain isn't enough, the options compared, and the commands.">
+<meta property="og:image" content="https://headlessoracle.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to prove an AI agent's log wasn't changed">
+<meta name="twitter:description" content="Have an outside party sign a receipt for each entry, covering its content and its number, and give the log's ID to whoever may check it. Why a signature or hash chain isn't enough, the options compared, and the commands.">
+<meta name="twitter:image" content="https://headlessoracle.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://headlessoracle.com/#org",
+      "name": "Headless Oracle",
+      "url": "https://headlessoracle.com/",
+      "email": "mike@headlessoracle.com",
+      "sameAs": [
+        "https://github.com/LembaGang"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How to prove an AI agent's log wasn't changed",
+      "description": "Have an outside party sign a receipt for each entry, covering its content and its number, and give the log's ID to whoever may check it. Why a signature or hash chain isn't enough, the options compared, and the commands.",
+      "url": "https://headlessoracle.com/prove-agent-log",
+      "mainEntityOfPage": "https://headlessoracle.com/prove-agent-log",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "image": "https://headlessoracle.com/og-image.png",
+      "author": {
+        "@id": "https://headlessoracle.com/#org"
+      },
+      "publisher": {
+        "@id": "https://headlessoracle.com/#org"
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQPage: every answer is the text under Questions on this page, word for word. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does signing my agent's log prove that it wasn't changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not to somebody who has to take your word for it. A signature shows that whoever holds the key signed this version. If you hold the key, you can change an entry and sign again, so the checker needs something you don't control, such as a receipt from an outside party."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the last entries of the log are deleted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The entries that are left still look like a complete log. The cut shows only against an outside record of how many entries there were. A receipt that holds the entry's number gives that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I prove that a log I already have wasn't changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only from its first outside receipt on. A receipt taken today shows what the log said today. It says nothing about changes made before."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the outside party get to read my agent's log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It doesn't have to. A hash of the log is enough for a receipt. Witness gets a count, one hash, an ID, a time, a public key and a signature, and, as with any request, your network address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an unchanged log prove that the agent did what it says?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It shows that the entries are the ones that were there when they got their receipts. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="/">Headless Oracle</a>
+    <nav aria-label="Main">
+      <ul class="nav-list nav-wide">
+        <li><a href="/witness">Witness</a></li>
+        <li><a href="/verify">Verify</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/auditors">For auditors</a></li>
+        <li><a href="https://github.com/LembaGang">GitHub</a></li>
+      </ul>
+      <details class="nav-small">
+        <summary>Menu</summary>
+        <ul>
+          <li><a href="/witness">Witness</a></li>
+          <li><a href="/verify">Verify</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/auditors">For auditors</a></li>
+          <li><a href="https://github.com/LembaGang">GitHub</a></li>
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+    <div class="wrap page-head">
+        <h1>How to prove an AI agent's log wasn't changed</h1>
+        <p class="legal-meta">Published 22 December 2026 by Headless Oracle, which makes and runs Witness, one of the options below.</p>
+    </div>
+    <div class="wrap page-body">
+      <div class="doc">
+        <p>Have somebody outside your company sign a receipt for each entry as it is written, covering what the entry says and its number in the log, and give the log's ID to whoever may check it on the first day. Later they compare your log with those receipts themselves, and an entry that was changed, removed or moved after its receipt shows.</p>
+        <p>If nobody outside your company ever has to trust the log, you need less: locked storage in a separate account is enough.</p>
+        <h2 id="why">Why your own signature or a hash chain isn't enough</h2>
+        <p>In a hash chain, each entry carries a fingerprint of the one before it. If somebody without your key edits an entry, the chain breaks. That is worth having, and it is where most logs should start.</p>
+        <p>But two changes leave a chain that still checks out:</p>
+        <ul>
+          <li><strong>The key holder rewrites it.</strong> Whoever holds the signing key can change an entry and sign the whole log again.</li>
+          <li><strong>The end is cut off.</strong> The entries that are left are still a valid chain.</li>
+        </ul>
+        <p>Both show only against something that the log's owner doesn't control: a receipt, a count or a copy held by somebody else.</p>
+        <h2 id="options">The options, and what each one gives you</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="The options compared">
+          <table class="table table--stack">
+            <thead><tr><th scope="col">Option</th><th scope="col">What you get</th><th scope="col">What to know</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Locked storage in another account you control</strong></td><td data-label="What you get">Copies of the log that can't be overwritten or deleted while the lock lasts. Amazon S3 Object Lock in compliance mode, for example, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html">stops every user, the root user included</a>.</td><td data-label="What to know">Enough when nobody outside your company has to trust you. Somebody outside still takes your word for what was written and when, because the account is yours. AWS says that in this mode a locked object can go early only if the whole account is deleted.</td></tr>
+              <tr><td><strong>A public transparency log, such as Rekor</strong></td><td data-label="What you get">An append-only log that somebody else runs and anybody can check. The Sigstore project runs a public <a href="https://docs.sigstore.dev/logging/overview/">Rekor</a>.</td><td data-label="What to know">What you add is public, and <a href="https://docs.sigstore.dev/about/security/">can't be changed or removed later</a>, so send only hashes. Rekor is built for software signing, so you work out yourself how your entries are numbered and found again.</td></tr>
+              <tr><td><strong>An outside receipt service</strong></td><td data-label="What you get">A signed receipt, with a time, for each entry you send.</td><td data-label="What to know">Simple, and good for proving one entry. Ask whether the receipts are numbered: a receipt for one entry by itself doesn't show that another is missing. You rely on that company and its key.</td></tr>
+              <tr><td><strong>An outside witness with numbered entries</strong></td><td data-label="What you get">A signed receipt for the whole log so far: how many entries, and one hash over all of them. Each entry's receipt holds its number.</td><td data-label="What to know">Shows missing and moved entries as well as changed ones. An entry is covered only once it has its receipt. You rely on that company and its key, and less so once its receipts are tied to something nobody controls, such as Bitcoin.</td></tr>
+              <tr><td><strong>Two keepers that have nothing to do with each other</strong></td><td data-label="What you get">Two of the outside options above, from separate companies, for the same log.</td><td data-label="What to know">For a log that matters. Neither company can be leaned on, fail or disappear and take your evidence with it. It is two services to run and two checks to make.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">What this page says about S3 Object Lock and Rekor is from their own documentation, read on 22 December 2026.</p>
+        <p>Our own service, Witness, is of the fourth kind. It isn't the only outside check there is. <a href="/scorecard/agent-log-tampering">This comparison of nine log tools and services</a>, ours included, says what each one's own documents say about five ways of changing a log.</p>
+        <h2 id="now">Do it now</h2>
+        <p>Headless Oracle, which publishes this page, makes and runs Witness, the service used here. It is free for any number of entries, with no account. You need Node 20 or later and a log with one entry per line.</p>
+        <div class="code-block">
+          <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-follow">Copy</button></div>
+<pre id="code-follow"><code>npx -y @headlessoracle/chirindo witness agent.log --follow</code></pre>
+        </div>
+        <p>It prints a log ID and gives each new entry a receipt, within seconds, or within about three minutes when the log is busy. The log stays on your machine. For an agent that calls tools, a step that must wait for its receipt, or a table in Postgres, see <a href="/witness#start">the ways to start</a>.</p>
+        <h2 id="day-one">What to hand over on day one</h2>
+        <ul>
+          <li><strong>The log ID.</strong> Send it to the customer, insurer or auditor who may need to check the log one day, in a way that leaves a date on their side, such as an email. Without it, you could start the log again under a new ID and nobody would know.</li>
+          <li><strong>How to check it.</strong> One line is enough: the command below.</li>
+          <li><strong>Which log it is.</strong> Say what the agent writes to it, and when it started.</li>
+        </ul>
+        <h2 id="check">How the auditor checks it</h2>
+        <p>They get a copy of the log from you, and run this with the ID they were given on day one:</p>
+        <div class="code-block">
+          <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-check">Copy</button></div>
+<pre id="code-check"><code>npx -y @headlessoracle/chirindo witness check agent.log --id &lt;log ID&gt;</code></pre>
+        </div>
+        <p>The command fetches the receipts from Witness itself, so the only thing that comes from you is the log. It answers with one of these:</p>
+        <ul>
+          <li><code>UNCHANGED</code>: every entry that has a receipt is what Witness saw. It also says how many later entries have none yet.</li>
+          <li><code>CHANGED</code>: an entry was edited, removed, added or moved, or an older file of a rotated log is missing. Give the command every file, oldest first.</li>
+          <li><code>SHORTER</code>: entries are missing, or the copy is older than the last receipt. Check a fresh copy.</li>
+          <li><code>NOT CHECKED</code>: the check couldn't be made. It says nothing about the log.</li>
+        </ul>
+        <p>Witness ties its receipts to the Bitcoin blockchain some hours after it signs them. Add <code>--bitcoin</code> to compare them with the block. That shows that a receipt existed by then, whoever holds our key now. Entries from the last hours have no Bitcoin proof yet, so the Bitcoin line can read <code>NOT CHECKED</code>, or say that it confirms only the entries up to a number. That isn't a finding against the log. If our service is ever gone, the log can still be checked from <a href="/witness#gone">a file you keep</a>.</p>
+        <h2 id="limits">What it doesn't prove</h2>
+        <ul>
+          <li>That an entry is true.</li>
+          <li>That everything the agent did was written to the log.</li>
+          <li>That nothing changed before an entry had its receipt. With Witness, one log gets at most 40 receipts at once and then one every three minutes, so on a busy log an entry can wait about three minutes. It can be longer if Witness can't be reached or the day's free limit is used up.</li>
+          <li>That there is no second log. This is why the ID is handed over on day one.</li>
+          <li>That the outside party is honest. A witness is one company with one key, ours included. For a log that matters, use two keepers that have nothing to do with each other.</li>
+        </ul>
+        <p>Receipts are evidence that may support an audit, a claim or a dispute. What they are worth there is for the auditor, the insurer or the court to say.</p>
+        <h2 id="questions">Questions</h2>
+        <h3>Does signing my agent's log prove that it wasn't changed?</h3>
+        <p>Not to somebody who has to take your word for it. A signature shows that whoever holds the key signed this version. If you hold the key, you can change an entry and sign again, so the checker needs something you don't control, such as a receipt from an outside party.</p>
+        <h3>What if the last entries of the log are deleted?</h3>
+        <p>The entries that are left still look like a complete log. The cut shows only against an outside record of how many entries there were. A receipt that holds the entry's number gives that.</p>
+        <h3>Can I prove that a log I already have wasn't changed?</h3>
+        <p>Only from its first outside receipt on. A receipt taken today shows what the log said today. It says nothing about changes made before.</p>
+        <h3>Does the outside party get to read my agent's log?</h3>
+        <p>It doesn't have to. A hash of the log is enough for a receipt. Witness gets a count, one hash, an ID, a time, a public key and a signature, and, as with any request, your network address.</p>
+        <h3>Does an unchanged log prove that the agent did what it says?</h3>
+        <p>No. It shows that the entries are the ones that were there when they got their receipts. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log.</p>
+        <h2 id="more">Read more</h2>
+        <ul>
+          <li><a href="/witness">Witness: how it works, the commands and the limits</a></li>
+          <li><a href="/auditors">For auditors and insurers: checking a log without relying on the operator</a></li>
+          <li><a href="https://github.com/LembaGang/chirindo/blob/main/docs/spec/witness-log-1.md">The format, witness-log/1</a>, if you want to build your own checker</li>
+        </ul>
+      </div>
+    </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="mono">Headless Oracle</span>
+    <ul class="foot-links">
+      <li><a href="/terms">Terms</a></li>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/refund">Refund</a></li>
+      <li><!--email_off--><a href="mailto:mike@headlessoracle.com">mike@headlessoracle.com</a><!--/email_off--></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+  });
+});
+</script>
+<script src="/js/ptxn-redirect.js"></script>
+</body>
+</html>

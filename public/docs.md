@@ -6,11 +6,13 @@ Two products: Chirindo Witness, signed receipts for the checkpoints of an agent'
 
 ## Chirindo Witness quickstart
 
+Any log with one entry per line can have an outside receipt for every entry with one command, `npx -y @headlessoracle/chirindo witness agent.log --follow`: see [/witness](https://headlessoracle.com/witness#start). The rest of this section is for the Chirindo gate and for clients that send checkpoints themselves.
+
 An operator sends signed chain checkpoints to the witness, which records each one and signs a receipt saying when it saw it. The witness attests only "at time T, I received this checkpoint, validly signed by the key with this thumbprint". It does not attest who owns the key, nor that the records are true.
 
 What it adds: a cut-off tail, or a rewrite by the key holder (edit, delete or reorder, then re-sign and re-link), of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts. Records after the last witnessed checkpoint, and a history rewritten before it was first witnessed, are not. The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
-The free pool needs no account and no key: anonymous checkpoints share one daily pool (figure in the plan table below). Because anyone can submit without an account, anyone can use up the rate limit or the daily cap until it resets; paid plans get their own key and quota.
+Free use needs no account. Each log key gets up to 600 new checkpoints per UTC day of its own, and only checkpoints signed with that key count against it. One checkpoint can cover any number of entries. A safety limit of 5,000 new checkpoints per UTC day covers all free users together. About ten very busy logs, or somebody using many keys, could use it up for the day. Then new free checkpoints are refused until 00:00 UTC; log entries are still written, and the next receipt covers them. Paid plans get their own key and quota.
 
 ### Send your first checkpoint
 
@@ -36,7 +38,7 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
 
 Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so `JSON.stringify` gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry.
 
-With the Chirindo gate in front of your MCP server, checkpoints come from your real log: see [/witness](https://headlessoracle.com/witness#start) for `npx -y @headlessoracle/chirindo init`, `proxy` and `verify`.
+With the Chirindo gate in front of your MCP server, checkpoints come from your real log: see [/witness](https://headlessoracle.com/witness#gate) for `npx -y @headlessoracle/chirindo init`, `proxy` and `verify`.
 
 ### Verify a receipt
 
@@ -49,7 +51,7 @@ With the Chirindo gate in front of your MCP server, checkpoints come from your r
 
 | Plan | Plan id | Price | Quota |
 |---|---|---|---|
-| Free pool | `witness_free` | $0 | 2,000 new checkpoints per UTC day, shared by every anonymous caller |
+| Free | `witness_free` | $0 | No account: up to 600 new checkpoints per UTC day for each log key, within 5,000 a day for all free users together |
 | Evidence Starter | `custody_90d` | $49/month | Up to 1,000 new checkpoints per UTC day, your own key |
 | Evidence | `custody_1y` | $199/month | Up to 3,000 new checkpoints per UTC day, your own key |
 

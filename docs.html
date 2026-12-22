@@ -126,9 +126,10 @@
                  Plan rows carry their plan id in <code> so check-prices holds them to /v5/pricing. -->
             <section id="witness-quickstart">
                 <h2>Chirindo Witness quickstart</h2>
+                <p>Any log with one entry per line can have an outside receipt for every entry with one command, <code>npx -y @headlessoracle/chirindo witness agent.log --follow</code>: see <a href="/witness#start">/witness</a>. The rest of this section is for the Chirindo gate and for clients that send checkpoints themselves.</p>
                 <p>An operator sends signed chain checkpoints to the witness, which records each one and signs a receipt saying when it saw it. The witness attests only &ldquo;at time T, I received this checkpoint, validly signed by the key with this thumbprint&rdquo;. It does not attest who owns the key, nor that the records are true.</p>
                 <p>What it adds: a cut-off tail, or a rewrite by the key holder (edit, delete or reorder, then re-sign and re-link), of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts. Records after the last witnessed checkpoint, and a history rewritten before it was first witnessed, are not. The full list is in the <a href="https://api.headlessoracle.com/v1/witness/spec">Witness spec</a>, under <code>honest_limits</code>.</p>
-                <p>The free pool needs no account and no key: anonymous checkpoints share one daily pool (figure in the plan table below). Because anyone can submit without an account, anyone can use up the rate limit or the daily cap until it resets; paid plans get their own key and quota.</p>
+                <p>Free use needs no account. Each log key gets up to 600 new checkpoints per UTC day of its own, and only checkpoints signed with that key count against it. One checkpoint can cover any number of entries. A safety limit of 5,000 new checkpoints per UTC day covers all free users together. About ten very busy logs, or somebody using many keys, could use it up for the day. Then new free checkpoints are refused until 00:00 UTC; log entries are still written, and the next receipt covers them. Paid plans get their own key and quota.</p>
 
                 <h3 id="witness-first-checkpoint">Send your first checkpoint</h3>
                 <p>Witness accepts only a checkpoint signed with an Ed25519 key, so the request reads its body from a file. This script makes a key and a one-entry checkpoint and writes <code>checkpoint.json</code>. It needs Node 20 or later and nothing else.</p>
@@ -144,7 +145,7 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
   -H 'Content-Type: application/json' \
   --data-binary @checkpoint.json</pre>
                 <p>Witness answers <code>201</code> with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so <code>JSON.stringify</code> gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry.</p>
-                <p class="small muted">With the Chirindo gate in front of your MCP server, checkpoints come from your real log: see <a href="/witness#start">/witness</a> for <code>npx -y @headlessoracle/chirindo init</code>, <code>proxy</code> and <code>verify</code>.</p>
+                <p class="small muted">With the Chirindo gate in front of your MCP server, checkpoints come from your real log: see <a href="/witness#gate">/witness</a> for <code>npx -y @headlessoracle/chirindo init</code>, <code>proxy</code> and <code>verify</code>.</p>
 
                 <h3 id="witness-verify">Verify a receipt</h3>
                 <ol>
@@ -161,7 +162,7 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
                             <tr><th>Plan</th><th>Plan id</th><th>Price</th><th>Quota</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td>Free pool</td><td><code>witness_free</code></td><td>$0</td><td>2,000 new checkpoints per UTC day, shared by every anonymous caller</td></tr>
+                            <tr><td>Free</td><td><code>witness_free</code></td><td>$0</td><td>No account: up to 600 new checkpoints per UTC day for each log key, within 5,000 a day for all free users together</td></tr>
                             <tr><td>Evidence Starter</td><td><code>custody_90d</code></td><td>$49/month</td><td>Up to 1,000 new checkpoints per UTC day, your own key</td></tr>
                             <tr><td>Evidence</td><td><code>custody_1y</code></td><td>$199/month</td><td>Up to 3,000 new checkpoints per UTC day, your own key</td></tr>
                         </tbody>

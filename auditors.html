@@ -91,13 +91,34 @@
   </div>
 </div>
 
-<section class="section" id="limits" aria-labelledby="h-limits">
+<section class="section" id="log-id" aria-labelledby="h-log-id">
   <div class="wrap sec-grid">
     <div class="sec-num">1</div>
     <div class="sec-body">
+      <h2 id="h-log-id">If you were given a log ID: one command</h2>
+      <div class="prose">
+        <p>A log ID is what the operator's <code>chirindo witness</code> command prints on its first run. Ask for it on day one and keep it yourself. When you need to check the log, get a copy of it and run this, with Node 20 or later:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-check">Copy</button></div>
+<pre id="code-check"><code>npx -y @headlessoracle/chirindo witness check agent.log --id &lt;log ID&gt;</code></pre>
+      </div>
+      <div class="prose">
+        <p>The command asks Witness for the receipts itself, so the operator supplies only the log. <code>UNCHANGED</code> means that every entry that has a receipt is what Witness saw. It also says how many later entries have none yet. <code>CHANGED</code> means that an entry was edited, removed, added or moved, or an older file of a rotated log is missing. Give the command every file, oldest first. <code>SHORTER</code> means that entries are missing, or that your copy is older than the last receipt, so ask for a fresh one. <code>NOT CHECKED</code> says nothing about the log.</p>
+        <p>Add <code>--bitcoin</code> to compare the receipts with the Bitcoin block they are tied to. Entries from the last hours have no Bitcoin proof yet, so the Bitcoin line can read <code>NOT CHECKED</code>, or say that it confirms only the entries up to a number. That isn't a finding against the log. If you were never given an ID, ask when this log was started and whether there was an earlier one: a log started again under a new ID starts with no receipts.</p>
+        <p>The rest of this page is what is behind that command, and how to check a log written by the Chirindo gate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limits" aria-labelledby="h-limits">
+  <div class="wrap sec-grid">
+    <div class="sec-num">2</div>
+    <div class="sec-body">
       <h2 id="h-limits">What a witness receipt is, and what it is not</h2>
       <div class="prose">
-        <p>A witness receipt is Headless Oracle's signed statement of what it was shown and when: at <code>received_at</code>, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.</p>
+        <p>A witness receipt is Headless Oracle's signed statement of what it was shown and when: at <code>received_at</code>, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.</p>
         <ul>
           <li>Entries after the last witnessed checkpoint can still be cut off or rewritten without detection.</li>
           <li>A history rewritten before it was first witnessed is not detected. The gap between an entry's time and <code>received_at</code> is that exposure window.</li>
@@ -113,7 +134,7 @@
 
 <section class="section" id="steps" aria-labelledby="h-steps">
   <div class="wrap sec-grid">
-    <div class="sec-num">2</div>
+    <div class="sec-num">3</div>
     <div class="sec-body">
       <h2 id="h-steps">Three steps</h2>
       <ol class="alist">
@@ -127,11 +148,11 @@
 
 <section class="section" id="fetch" aria-labelledby="h-fetch">
   <div class="wrap sec-grid">
-    <div class="sec-num">3</div>
+    <div class="sec-num">4</div>
     <div class="sec-body">
       <h2 id="h-fetch">Fetch the receipts from Witness yourself</h2>
       <div class="prose">
-        <p>Every entry in a Chirindo log carries the operator key's thumbprint (<code>kid</code>) and the <code>session_id</code>. Ask Witness for every receipt it holds for that pair. The query is public, needs no account, and answers any origin.</p>
+        <p>Every entry in a Chirindo log carries the operator key's thumbprint (<code>kid</code>) and the <code>session_id</code>. Ask Witness for every receipt it holds for that pair. A log ID is the same pair, written <code>kid/session_id</code>. The query is public, needs no account, and answers any origin.</p>
       </div>
       <div class="code-block">
         <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-query">Copy</button></div>
@@ -156,7 +177,7 @@
 
 <section class="section" id="run" aria-labelledby="h-run">
   <div class="wrap sec-grid">
-    <div class="sec-num">4</div>
+    <div class="sec-num">5</div>
     <div class="sec-body">
       <h2 id="h-run">Run the check</h2>
       <ul class="links prose">
@@ -170,10 +191,10 @@
 
 <section class="section" id="ask" aria-labelledby="h-ask">
   <div class="wrap sec-grid">
-    <div class="sec-num">5</div>
+    <div class="sec-num">6</div>
     <div class="sec-body">
       <h2 id="h-ask">Questions</h2>
-      <p class="prose">Write to Mike Msebenzi, founder: <!--email_off--><a href="mailto:mike@headlessoracle.com">mike@headlessoracle.com</a><!--/email_off-->. What Witness is and how its plans work: <a href="/witness">Chirindo Witness</a>.</p>
+      <p class="prose">Write to Mike Msebenzi, founder: <!--email_off--><a href="mailto:mike@headlessoracle.com">mike@headlessoracle.com</a><!--/email_off-->. What Witness is and how its plans work: <a href="/witness">Chirindo Witness</a>. Choosing between ways to keep a log honest: <a href="/prove-agent-log">how to prove an AI agent's log wasn't changed</a>.</p>
     </div>
   </div>
 </section>

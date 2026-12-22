@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <title>Tamper-evident agent action logs with signed receipts · Chirindo Witness · Headless Oracle</title>
-<meta name="description" content="Chirindo signs each agent action into a hash-chained, tamper-evident agent action log. Witness signs receipts for its checkpoints, so a log later cut short or rewritten, up to the last witnessed checkpoint, fails the check. AI agent evidence an auditor can verify without trusting the operator.">
+<meta name="description" content="Agent logs your auditor can check without trusting you. Every action gets a receipt signed by an outside witness, usually within seconds, so an entry that is later changed, missing or moved shows. A tamper-evident agent action log from one command, free, no account.">
 <meta name="robots" content="index, follow">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://headlessoracle.com/">
@@ -16,11 +16,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://headlessoracle.com/">
 <meta property="og:title" content="Chirindo Witness · Headless Oracle">
-<meta property="og:description" content="Agent logs your auditor can check without trusting you. Witness signs a receipt for each checkpoint of a signed, hash-chained agent log; checking is free and offline.">
+<meta property="og:description" content="Agent logs your auditor can check without trusting you. Every action gets a receipt signed by an outside witness, so a changed, missing or moved entry shows. Checking is free.">
 <meta property="og:image" content="https://headlessoracle.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chirindo Witness · Headless Oracle">
-<meta name="twitter:description" content="Agent logs your auditor can check without trusting you. Witness signs a receipt for each checkpoint of a signed, hash-chained agent log.">
+<meta name="twitter:description" content="Agent logs your auditor can check without trusting you. Every action gets a receipt signed by an outside witness.">
 <meta name="twitter:image" content="https://headlessoracle.com/og-image.png">
 <script type="application/ld+json">
 {
@@ -40,7 +40,7 @@
       "@id": "https://headlessoracle.com/#chirindo-witness",
       "name": "Chirindo Witness",
       "url": "https://headlessoracle.com/",
-      "description": "Chirindo signs each agent action into a hash-chained log. Witness signs a receipt saying when it saw each checkpoint of that log, so a log later cut short or rewritten by the key holder, up to the last witnessed checkpoint, fails the check. A witness receipt is Headless Oracle's signed statement of what it was shown and when; it does not prove the records are true or who controls the key.",
+      "description": "Every entry in an AI agent's log gets a receipt signed by an outside witness, within seconds, or within about three minutes when the log is busy. The receipt commits to what the entry says and to its number in the log, so an entry that is changed, removed or moved after its receipt shows when the log is checked. Receipts are tied to the Bitcoin blockchain some hours later. The log itself is never sent. A receipt does not prove that an entry is true or who holds the log's key.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any",
       "provider": { "@id": "https://headlessoracle.com/#org" },
@@ -52,7 +52,7 @@
           "name": "Free",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "Anonymous checkpoints from a shared pool of 2,000 new ones a UTC day",
+          "description": "No account, any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together",
           "url": "https://headlessoracle.com/#start"
         },
         {
@@ -123,14 +123,18 @@
       <p class="hero-kicker">Chirindo Witness</p>
       <h1 id="h1">Agent logs your auditor can check without trusting you.</h1>
       <div class="sub">
-        <p>Chirindo signs each agent action into a hash-chained log. Witness signs a receipt saying when it saw each checkpoint of that log. If the log is later cut short, or rewritten by whoever holds the key, anywhere up to the last witnessed checkpoint, comparing it with the witness receipts shows it.</p>
-        <p>Checking is free, with open-source tools, and an auditor can fetch the receipts from Witness directly instead of taking them from the operator.</p>
+        <p>Every entry in your agent's log gets a receipt signed by us, an outside witness, within seconds, or within about three minutes when the log is busy. The receipt commits to what the entry says and to its number in the log, so if an entry is later changed, removed or moved, a check shows it.</p>
+        <p>Your auditor can fetch the receipts straight from us, not from you. Receipts are tied to the Bitcoin blockchain, and the log itself is never sent.</p>
+      </div>
+      <div class="code-block" style="margin:24px 0 0">
+        <div class="code-head"><span>shell, beside any log with one entry per line</span><button type="button" class="copy" data-copy="code-first">Copy</button></div>
+<pre id="code-first"><code>npx -y @headlessoracle/chirindo witness agent.log --follow</code></pre>
       </div>
       <div class="ctas">
-        <a class="btn" href="#start">Get a free checkpoint</a>
+        <a class="btn" href="/witness#start">Start free</a>
         <a class="btn btn--line" href="/pricing#witness">Evidence Starter, $49/month</a>
       </div>
-      <p class="hero-note">Free checkpoints need no account and come from a shared pool of 2,000 a UTC day. Paid plans get their own key and quota.</p>
+      <p class="hero-note">Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together. Paid plans get their own key and quota.</p>
     </div>
 
     <article class="card" id="receipt" aria-labelledby="receipt-title">
@@ -187,6 +191,7 @@
     <div class="sec-body">
       <h2 id="h-problem">The problem</h2>
       <p class="statement">An agent's log is kept by the team that runs the agent. Signing each entry and chaining the hashes catches an edit in the middle, but not the last entries being cut off, and not a history rewritten and re-signed by whoever holds the key. An auditor handed the file cannot tell what it looked like before.</p>
+      <p><a href="/prove-agent-log">How to prove an AI agent's log wasn't changed: the options and what each one gives you</a></p>
     </div>
   </div>
 </section>
@@ -196,6 +201,7 @@
     <div class="sec-num">2</div>
     <div class="sec-body">
       <h2 id="h-how">How it works</h2>
+      <p class="prose">This is the Chirindo gate, which writes a signed log of an agent's tool calls, like the one in the card above. For a log you already have, one command gets a receipt for every entry: <a href="/witness#how">how that works</a>.</p>
       <div class="how-grid">
         <svg class="diagram" viewBox="0 0 440 552" role="img" aria-labelledby="dg-t dg-d" xmlns="http://www.w3.org/2000/svg">
           <title id="dg-t">How a witnessed log is checked</title>
@@ -283,7 +289,7 @@
 
       <div class="limits" id="limits">
         <h3>What a witness receipt is, and what it is not</h3>
-        <p>A witness receipt is Headless Oracle's signed statement of what it was shown and when: at <code>received_at</code>, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.</p>
+        <p>A witness receipt is Headless Oracle's signed statement of what it was shown and when: at <code>received_at</code>, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.</p>
         <ul>
           <li>Entries after the last witnessed checkpoint can still be cut off or rewritten without detection.</li>
           <li>A history rewritten before it was first witnessed is not detected. The gap between an entry's time and <code>received_at</code> is that exposure window.</li>
@@ -301,6 +307,10 @@
     <div class="sec-num">3</div>
     <div class="sec-body">
       <h2 id="h-start">Start in a minute</h2>
+      <div class="prose">
+        <p>For any log with one entry per line, run <code>npx -y @headlessoracle/chirindo witness agent.log --follow</code>. It prints a log ID: give it to whoever may need to check the log one day. <a href="/witness#start">More ways to start, and what your auditor runs</a>.</p>
+      </div>
+      <h3 class="step-title">Or send one checkpoint by hand</h3>
       <div class="prose">
         <p>Witness accepts only a checkpoint signed with an Ed25519 key, so the request reads its body from a file. This script makes a key and a one-entry checkpoint and writes <code>checkpoint.json</code>. It needs Node 20 or later and nothing else.</p>
       </div>
@@ -321,7 +331,7 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
   --data-binary @checkpoint.json</code></pre>
       </div>
       <div class="prose">
-        <p>Witness answers <code>201</code> with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so <code>JSON.stringify</code> gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry. Free checkpoints share a pool of 2,000 new ones a UTC day.</p>
+        <p>Witness answers <code>201</code> with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so <code>JSON.stringify</code> gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry. It is free: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together.</p>
       </div>
 
       <h3 class="step-title" style="margin-top:40px">Put the gate in front of your MCP server</h3>
@@ -333,7 +343,7 @@ npx -y @headlessoracle/chirindo verify .gate/sessions/&lt;session-id&gt;.jsonl -
       </div>
       <div class="prose small">
         <p><code>init</code> makes the signing key. The second line is the command your MCP client launches in place of your server; <code>policy.json</code> lists the tools to deny, and <code>{"deny": []}</code> records everything and blocks nothing. <code>verify</code> checks every signature and link offline.</p>
-        <p>Sending checkpoints to Witness from the gate (<code>chirindo checkpoint</code>, <code>proxy --checkpoint-every</code>) is in Chirindo's npm release 0.7.0, the latest as of 2026-12-03, and in the <a href="https://github.com/LembaGang/chirindo">Chirindo repository</a>. (Updated on 2026-12-03. First published 2026-10-04, this line read: "Sending checkpoints to Witness from the gate (<code>chirindo checkpoint</code>, <code>proxy --checkpoint-every</code>) is on the main branch of the Chirindo repository; the current npm release, 0.4.0, does not include it yet." It was accurate then. The release tagged v0.5.1 on 2026-10-09 already has these commands.)</p>
+        <p>The <code>chirindo witness</code> command is new in Chirindo's npm release 0.8.0, published together with this version of the page. The gate commands that send checkpoints to Witness (<code>chirindo checkpoint</code>, <code>proxy --checkpoint-every</code>) have been on npm since release 0.5.0 of 2026-10-08. The source is in the <a href="https://github.com/LembaGang/chirindo">Chirindo repository</a>. (Updated on 2026-12-22. First published 2026-10-04, this line said that the gate commands were not yet in the npm release of that day, 0.4.0, which was accurate then.)</p>
       </div>
     </div>
   </div>
@@ -363,7 +373,7 @@ npx -y @headlessoracle/chirindo verify .gate/sessions/&lt;session-id&gt;.jsonl -
       <table class="price-table">
         <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Free</th><td class="price">$0</td><td>Anonymous checkpoints from a shared pool of 2,000 new ones a UTC day</td></tr>
+          <tr><th scope="row">Free</th><td class="price">$0</td><td>No account, any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together</td></tr>
           <tr><th scope="row">Evidence Starter</th><td class="price">$49/month</td><td>Your own Witness key, up to 1,000 new checkpoints a UTC day</td></tr>
           <tr><th scope="row">Evidence</th><td class="price">$199/month</td><td>Your own Witness key, up to 3,000 new checkpoints a UTC day</td></tr>
           <tr><th scope="row">Evidence pilot</th><td class="price">$4,900 fixed</td><td>For a team in its audit window, scope agreed by conversation</td></tr>

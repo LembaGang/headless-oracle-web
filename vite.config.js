@@ -21,6 +21,7 @@ export default defineConfig({
         dashboard: resolve(__dirname, 'dashboard.html'),
         witness: resolve(__dirname, 'witness.html'),
         auditors: resolve(__dirname, 'auditors.html'),
+        proveAgentLog: resolve(__dirname, 'prove-agent-log.html'),
         about: resolve(__dirname, 'about.html'),
         evidence: resolve(__dirname, 'evidence.html'),
         evidenceCasePhysicalOrder: resolve(__dirname, 'evidence/cases/physical-order.html'),
