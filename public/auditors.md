@@ -30,12 +30,12 @@ If the log was split into several files, name all of them, oldest first. If you 
 | Exit code | Answer | What it means for you |
 |---|---|---|
 | 0 | `UNCHANGED` | Every entry in the files is what Witness saw. The answer says by when. |
-| 5 | `UNCHANGED` up to an entry | Some entries have no receipt yet, or could not be compared. Nothing vouches for those: treat them as the operator's word. If the answer says that the record goes on to a later entry, Witness saw more than you could compare. Ask the operator for the log and `agent.log.witness` up to that entry. |
+| 5 | `UNCHANGED` up to an entry | Some entries have no receipt yet, or were not in the files you gave. Nothing vouches for those: treat them as the operator's word. If the answer says that the record goes on to a later entry, Witness saw more than you could compare. Ask the operator for the log and `agent.log.witness` up to that entry. |
 | 7 | `UNCHANGED`, Witness not asked | The check ran offline, on the receipts that the operator kept. It would not show that the newest ones were left out, or that our signing key was replaced since. |
 | 8 | `UNCHANGED`, Bitcoin proof overdue | A receipt is older than 48 hours and still has no Bitcoin proof. Ask us why. It isn't a finding against the log. |
 | 10 | `CHANGED` | An entry was edited, removed, added or moved after Witness saw it, or the operator signed a wrong key for reading the log. The answer names the entry, or the span where it is. Both are for the operator to answer. |
 | 11 | `SHORTER` | Witness saw more entries than you were given. Either your copy is older than the last receipt, or the end was cut off, or the log went on elsewhere under the same ID. Ask for a fresh copy. If it is still shorter, ask where the missing entries are. |
-| 6 | `NOT CHECKED` | `agent.log.witness` is missing or belongs to another log, so the entries can't be compared. The number of receipts and their times can still be shown. Ask the operator for the file. |
+| 6 | `NOT CHECKED`, or `UNCHANGED only through` an entry | `agent.log.witness` is missing, belongs to another log, or ends before entries that you were given and that Witness signed for. The answer says which entries could not be compared: treat those as unproven. Ask the operator for the whole file. |
 | 3 | `NOT CHECKED` | Witness couldn't be reached. Try again later. |
 | 4 | A fault, named in the first lines | A file, a receipt or a key can't be used, a receipt is missing, or Witness left one out or contradicts itself. If `UNCHANGED` stands below that, it is only about what could be compared. Ask whoever the first lines name. |
 | 2 | `NOT CHECKED`, or no answer | Witness holds no receipt for that log ID, or the command wasn't given in the right form. Compare the ID with the message you were sent. If it is right, nothing vouches for the log. |
