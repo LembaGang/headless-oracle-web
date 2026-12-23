@@ -130,7 +130,7 @@ function visibleText(html) {
  */
 const FACTS = {
   free_per_log: /up to (\d[\d,]*) new checkpoints a UTC day for each log key/g,
-  free_together: /within (\d[\d,]*) a day for all free users together/g,
+  free_together: /(\d[\d,]*) for all free users together/g,
   quota: /up to (\d[\d,]*) new checkpoints a UTC day/g,
   dollars: /\$(\d[\d,]*(?:\.\d+)?)/g,
   monthly: /\$(\d[\d,]*(?:\.\d+)?)\/month/g,
