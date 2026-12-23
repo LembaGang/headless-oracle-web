@@ -14,7 +14,7 @@ Beside any log with one entry per line:
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. Over a limit, new entries wait for their receipt until 00:00 UTC. Paid plans get their own key and quota.
+Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. Over a limit, new entries wait for a later receipt, at the earliest after 00:00 UTC, and others can use up the shared limit. Paid plans get their own key and quota.
 
 - [Start free](https://headlessoracle.com/witness#start)
 - [Evidence Starter, $49/month](https://headlessoracle.com/pricing#witness)

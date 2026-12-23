@@ -6,6 +6,8 @@ Check a receipt in your browser. Two kinds of receipt: a Chirindo agent log with
 
 ## Chirindo log + Witness receipt
 
+This is for the log that the Chirindo gate writes. For a log with a log ID, made with `chirindo witness`, use [the one command for auditors](https://headlessoracle.com/auditors#log-id).
+
 The page takes a JSON bundle with four members:
 
 - `entries`: the log, in order
