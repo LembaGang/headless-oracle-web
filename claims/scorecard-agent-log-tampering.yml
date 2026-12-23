@@ -1481,7 +1481,7 @@ claims:
       - public/pricing.md
     external:
       - endpoint:https://headlessoracle.com/v5/pricing (headless-oracle-v5)
-    checked_on: 2026-12-22
+    checked_on: 2026-12-23
   - id: scorecard-155
     sentence: Both prices are introductory and held until 31 December 2026.
     status: SOURCED
@@ -1491,5 +1491,5 @@ claims:
       - public/pricing.md
     external:
       - endpoint:https://headlessoracle.com/v5/pricing (headless-oracle-v5)
-    checked_on: 2026-12-22
+    checked_on: 2026-12-23
     note: "The date passes on 2026-12-31: re-check this sentence then."
