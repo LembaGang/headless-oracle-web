@@ -2,7 +2,7 @@
 
 Headless Oracle · https://headlessoracle.com/auditors
 
-Compare the log with something that the operator doesn't control: receipts from an outside witness, or hashes of the log that you were sent at the time. On its own the file can't tell you whether it reads today as it did on the day, because the company that runs the agent keeps it. If you were given a log ID, [one command](https://headlessoracle.com/auditors#log-id) checks the log. If not, [this is what to ask for](https://headlessoracle.com/auditors#ask-for). Below that: how a check fits AIUC-1, SOC 2 and the EU AI Act, and what it doesn't show.
+Compare the log with something that the operator doesn't control: receipts from an outside witness, or hashes of the log that you were sent at the time. On its own the file can't tell you whether it reads today as it did on the day, because the company that runs the agent keeps it. If you were given a log ID, [one command](https://headlessoracle.com/auditors#log-id) checks the log. If not, [this is what to ask for](https://headlessoracle.com/auditors#ask-for). Below that: how a check fits AIUC-1, SOC 2 and the EU AI Act, and what it doesn't show. The most important limit first: no check of a log shows an action, or a whole run, that was never logged. [Compare the numbers with a second source](https://headlessoracle.com/auditors#never-logged).
 
 ## 1. If you were given a log ID: one command
 
@@ -23,7 +23,7 @@ That is what a test run on 23 December 2026 printed for a log of five entries. "
 
 The command gets the receipts from Witness itself. `agent.log.witness` is needed because the public receipts don't let anybody guess at the entries. A doctored one can't make a changed entry read as unchanged: what comes with the log can make the answer worse, not better. Give the ID that you were sent on the first day, not one that comes with the log.
 
-You don't have to compare numbers to notice a cut-off end. If Witness signed for more entries than you were given, the answer is `SHORTER`, with exit code 11, and says for how many. If the log was split into several files, name all of them, oldest first. With only the newer ones the answer is `SHORTER` too, and names the entries that are missing.
+You don't have to compare numbers to notice a cut-off end. If Witness signed for more entries than you were given, the answer is `SHORTER`, with exit code 11, and says for how many. If the log was split into several files, name all of them, oldest first. With only the newer ones the answer is `SHORTER` too, and names the entries that are missing. In the wrong order, the answer is `NOT CHECKED` and gives the right one.
 
 You can ask about a part: `--through 200` looks only at entries 1 to 200, `--from 501` only at those from 501 on, and what is missing outside of that doesn't count. If a command that the operator sent you has one of these in it, leave it out: that is for you to decide. If it has `--witness` in it, the receipts come from somebody that the operator named, and not from us.
 
@@ -31,29 +31,30 @@ You can ask about a part: `--through 200` looks only at entries 1 to 200, `--fro
 
 | Exit code | Answer | What it means for you |
 |---|---|---|
-| 0 | `UNCHANGED` | Every entry in the files is what Witness saw, and Witness signed for no more under that ID. The answer says by when. If you asked with `--from` or `--through`, this holds for that part only. |
-| 5 | `UNCHANGED through` an entry, or `NOT CONFIRMED` | Some entries have no receipt yet. Nothing vouches for those: treat them as the operator's word. Or the log says that it goes on from an earlier one, and nothing confirms that: see [below](https://headlessoracle.com/auditors#successor). |
+| 0 | `UNCHANGED` | Every entry in the files is what Witness saw, and Witness signed for no more under that ID. The answer says by when. If you asked with `--from` or `--through`, this holds for that part only. It doesn't say that everything was logged. |
+| 5 | `UNCHANGED through` an entry, or `NOT CONFIRMED` | Some entries have no receipt yet. Nothing vouches for those: treat them as the operator's word. Or the log says that it goes on from an earlier one, and nothing confirms that: see [below](https://headlessoracle.com/auditors#successor). Or you asked with `--from` or `--through` for entries that aren't in the files. |
 | 7 | `UNCHANGED`, Witness not asked | The check ran offline, on the receipts that the operator kept. It would not show that the newest ones were left out, or that our signing key was replaced since. |
 | 8 | `UNCHANGED`, Bitcoin proof overdue | The receipt for these entries is older than 48 hours and still has no Bitcoin proof. Ask us why. It isn't a finding against the log. |
-| 10 | `CHANGED` | An entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` doesn't belong to these entries. The answer names the first entry, or span, that no longer fits. The operator has to explain it. There is a third cause: [somebody else had the log's key](https://headlessoracle.com/auditors#key) and got ahead of them. If an entry was erased since your copy was made, the answer says so: ask for the log as it is now. An erased entry that no later entry announces counts as changed too, and so do entries added after the log was closed. |
-| 11 | `SHORTER` | Witness signed for entries that are not in the files you gave. The first line says which. Your copy may be older than the last receipt, its end may have been cut off, or older files are missing. Ask for the rest. If it doesn't come, the operator has to explain that, or [somebody else had the log's key](https://headlessoracle.com/auditors#key). |
-| 12 | `ERASED` | The operator took out what some entries said. The answer names them, the reason given if there is one, and the two receipts between which it came on record. The other entries were compared, and are what Witness saw as far as the answer says. Ask why, and see [below](https://headlessoracle.com/auditors#erased). |
-| 6 | `NOT CHECKED` | `agent.log.witness` is missing, belongs to another log, or ends before entries that you were given and that Witness signed for. The answer says which entries could not be compared: treat those as unproven. Ask the operator for the whole file. The same shows when you didn't name the newest file last. If they have no other file, [somebody else may have had the log's key](https://headlessoracle.com/auditors#key). |
+| 10 | `CHANGED` | An entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` doesn't belong to these entries. The answer names the first entry, or span, that no longer fits, and says nothing for the entries after it. The operator has to explain it. There is a third cause: [somebody else had the log's key](https://headlessoracle.com/auditors#key) and got ahead of them. If an entry was erased since your copy was made, the answer says so: ask for the log as it is now. An erased entry that no later entry announces counts as changed too, and so do entries added after the log was closed. |
+| 11 | `SHORTER` | Witness signed for entries that are not in the files you gave. The first line says for how many. Your copy may be older than the last receipt, entries may have been taken out, at the end or elsewhere, older files may be missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). Ask the operator for the rest. If they have no more than this, the answer says what to ask next. |
+| 12 | `ERASED` | The operator, or somebody else with the log's key, took out what some entries said. The answer names them, the reason they gave if there is one, and the two receipts between which it came on record. The other entries were compared, and are what Witness saw as far as the answer says. Ask why, and see [below](https://headlessoracle.com/auditors#erased). |
+| 6 | `NOT CHECKED` | `agent.log.witness` is missing, belongs to another log, or ends before entries that you were given and that Witness signed for. The answer says which entries could not be compared: treat those as unproven. Ask the operator for the file as it is now. If they have no more than this, [somebody else may have used the log's key](https://headlessoracle.com/auditors#key), and the answer says what to ask next. |
 | 9 | `QUIET` | Only when you ask with `--max-age`: no receipt came for longer than you allow, or Witness holds none for that log ID. An operator's program that stopped and an agent that had nothing to do look the same. See [below](https://headlessoracle.com/auditors#quiet). |
-| 3 | `NOT CHECKED` | Witness couldn't be reached, or didn't say whether its signing key was replaced. Try again later. |
-| 4 | `NOT CHECKED`, and the fault | A file, a receipt or a key can't be used, a receipt is missing, Witness left one out or contradicts itself, or what the log says of an earlier one is false. Ask whoever the first line names. A very large file ends here too, so that a stranger's file can't keep you busy: `--no-limits` reads it. |
-| 2 | `NOT CHECKED`, or no answer | Witness holds no receipt for that log ID, or the command wasn't given in the right form. Compare the ID with the message you were sent. If it is right, nothing vouches for the log. |
+| 3 | `NOT CHECKED` | Witness couldn't be reached, asked to wait too long, or didn't say whether its signing key was replaced. Try again later. |
+| 4 | `NOT CHECKED`, and the fault | A file, a receipt or a key can't be used, a receipt is missing, Witness left one out or contradicts itself, or what the log says of an earlier one is false. Or the log that you named with `--before` isn't one that this log goes on from. Or, with `--max-age`, the newest receipt is dated later than your computer's clock: set the clock. Ask whoever the first line names. A very large file ends here too, so that a stranger's file can't keep you busy: `--no-limits` reads it. |
+| 2 | `NOT CHECKED`, or no answer | You named the log's files in the wrong order: the answer gives the right one. Or Witness holds no receipt for that log ID: compare the ID with the message you were sent, and if it is right, nothing vouches for the log. Or the command wasn't given in the right form. |
 
 If several apply, the first of these counts, and the first line is about it: 10, 11, 12, 4, 6, 3, 9, 5, 8, 7, 0. The others follow after `Apart from that`. `NOT CHECKED` never says anything about the log.
 
 ### If entries were erased
 
-An operator can take out what an entry said, for example because a customer asked for their name to be erased. Every other entry can still be checked. A test log of 40 entries, whose entry 12 was erased, gave this answer. Entry 41 is the one that announces it. The third line of the answer is explained [further down](https://headlessoracle.com/auditors#limits), under "Before an entry's first receipt":
+An operator can take out what an entry said, for example because a customer asked for their name to be erased. Every other entry can still be checked. A test log of 40 entries, whose entry 12 was erased, gave this answer. Entry 41 is the one that announces it. The third and fourth lines of the answer are explained [further down](https://headlessoracle.com/auditors#limits), under "Before an entry's first receipt":
 
 ```
 ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
 Entries 1 to 41 were on record by 2026-12-23T14:30:28.335Z. 5 receipts.
 Entries 2 to 14 were first seen together on 2026-12-23T14:21:39.418Z, 2 minutes after the receipt before (2026-12-23T14:18:43.795Z). A change to them in between wouldn't show.
+Entries 15 to 27 were first seen together on 2026-12-23T14:24:35.102Z, 2 minutes after the receipt before (2026-12-23T14:21:39.418Z). A change to them in between wouldn't show.
 Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-23T14:30:28.335Z and not yet at 2026-12-23T14:27:30.740Z.
 What an erased entry said can't be checked any more; that some entry stood there by then can. Whoever holds a receipt for it with the entry in it, or an older copy of the log and its proof file, can still show what it said. An erasure is signed with the log's key: it is the word of whoever holds that key.
 One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
@@ -71,11 +72,11 @@ npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 ```
 
 ```
-QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-23T14:30:28.335Z. Either nothing was logged, or the program that gets the receipts stopped.
+QUIET: no new entry was put on record for 4 hours: the newest receipt is from 2026-12-23T14:30:28.335Z. Either nothing was logged, or the program that gets the receipts stopped.
 The newest receipt covers entries 1 to 41. No log was given, so nothing was compared.
 ```
 
-That is from a test log that had been left alone, with `15m` allowed in place of `24h`. Exit code 0 means that a receipt came within that time, 3 that Witness couldn't be asked. Agree with the operator that something writes an entry at least once a day. Otherwise a quiet day says nothing. We send no alerts.
+That is from a test log that had been left alone, with `15m` allowed in place of `24h`. Exit code 0 means that a receipt came within that time, 3 that Witness couldn't be asked. Agree with the operator that something writes an entry at least once a day. Otherwise a quiet day says nothing. How soon you notice depends on your numbers: asked every six hours, with 24 hours allowed, it can take 30. Where an agent handles money, agree on an entry every 15 minutes and ask with `--max-age 1h`. We send no alerts.
 
 ### If the log goes on in another one
 
@@ -85,7 +86,7 @@ A log can end and go on in a new one, for example because its key was lost. The 
 npx -y @headlessoracle/chirindo witness check agent-2.log --id <new log ID> --before agent.log
 ```
 
-What is wrong with the old log then counts in full. If the old log has several files, put `--before` in front of each, oldest first. Whether the new log really goes on from the old one is a question of its own, and the answer has a sentence for it:
+What is wrong with the old log then counts in full. The first line says which log it is about: `in the log before this one`, or `in a log further back`. A log that this one doesn't go on from ends in exit code 4. If the old log has several files, put `--before` in front of each, oldest first. Whether the new log really goes on from the old one is a question of its own, and the answer has a sentence for it:
 
 - `Confirmed by the old log's last entry`: whoever holds the old log's **recovery key** says so. That is a second key, made when the log began and meant to be kept where no agent can read it.
 - `NOT CONFIRMED`: the old log's recovery key didn't sign, or there is none, or you didn't get the old log. Whoever had a copy of the old log's key could have done this. Ask the operator, and not at an address that you have only from the log.
@@ -98,14 +99,14 @@ A log's key lies in a folder beside it, `.witness`. Whoever can read that folder
 - **The false entry is in the log you were given.** It reads `UNCHANGED`, because Witness did see it. In a log that several agents share, nothing shows who wrote an entry either.
 - **The operator's own log no longer fits.** Witness refuses their version from then on. A check under the old ID reads `CHANGED`, `SHORTER` or `NOT CHECKED`, with exit code 10, 11 or 6. The earlier entries still fit their receipts.
 
-The second case looks the same as a log that the operator changed. It is for them to show what happened: when they noticed it, whom they told, and what the bank's and the customer's records say. Their program stops and says `FORKED`, and they go on in a new log. Two things help, both before anything happens: the key where agents can't read it, and a [recovery key](https://headlessoracle.com/witness#recovery-key) from the first day.
+The second case looks the same as a log that the operator changed. It is for them to show what happened: when they noticed it, whom they told, and what the bank's and the customer's records say. Their program stops and says `FORKED`, and they go on in a new log, made with `chirindo witness successor --overtaken`. Ask for that one, and check it with the old one as `--before`: the old log still reads as above, and the answer says whether its recovery key confirms the new one. Two things help, both before anything happens: the key where agents can't read it, and a [recovery key](https://headlessoracle.com/witness#recovery-key) from the first day.
 
 ## 3. What to ask the operator for
 
 ### When the cover or the audit period starts
 
 - The log ID, in a message that leaves a date with you. Keep it yourself. A log started again under a new ID starts with no receipts, and only the old ID shows that there was another.
-- What the log is for: which agent, which actions, since when, and whether there was an earlier log.
+- What the log is for: which agent, which actions, since when, and whether there was an earlier log. And who else counts those actions or runs, so that you can compare later.
 - Whether several agents write to the same log. Its receipts don't show which of them wrote an entry. Each needs a log of its own if that matters.
 - Whether the agents can read the log's key, and whether there is a recovery key, kept elsewhere. It can only be made at the log's first use. [Why that matters](https://headlessoracle.com/auditors#key).
 - How often an entry is written at the least, so that you can [notice when the log goes quiet](https://headlessoracle.com/auditors#quiet).
@@ -115,6 +116,7 @@ The second case looks the same as a log that the operator changed. It is for the
 
 - All files of the log and `agent.log.witness`, as they are now.
 - For every entry that was erased: when, why, and who still holds a copy or a receipt of it.
+- **A count from a second source,** for the same period: the payment provider's list of refunds, or the scheduler's list of runs. Compare it with the entries. An action or a run that was never logged shows in no check of the log.
 - The records that others keep: the bank's or payment provider's statement, the customer's own messages. A log shows what the agent wrote down, not what happened.
 - For one action only: [that entry with its own receipt](https://headlessoracle.com/witness#one-entry), when the rest of the log is private.
 
@@ -138,9 +140,10 @@ We read these pages on 23 December 2026, some of them as copies stored in the we
 
 ## 5. What a receipt is, and what it is not
 
-A witness receipt is Headless Oracle's signed statement of what it was shown and when: at `received_at`, a checkpoint, which is a number of entries and one hash over them, signed with that log's key. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the log's key, or that the records were written at the times they carry.
+A witness receipt is Headless Oracle's signed statement of what it was shown and when: at `received_at`, a checkpoint, which is a number of entries and one hash over them, signed with that log's key. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the log's key, or that the records were written at the times they carry. Its field `checkpoint_ts` is the operator's own clock, which we don't check.
 
-- **Before an entry's first receipt.** Changes made before an entry was covered don't show. Compare the time in an entry with the time of its receipt: that gap is when it could have been changed. If one receipt was the first for many entries, also late in a log, the answer names the largest such group, as [above](https://headlessoracle.com/auditors#erased): entries 2 to 14, first seen together two minutes after the receipt before. That isn't a finding. A busy log gets a receipt only every three minutes, and the gap is longer when the operator's program stood still or a free limit was used up. It does mean that a change to those entries in between wouldn't show, so ask about a gap of hours or days. Smaller groups aren't named.
+- **What was never logged.** If an agent acted without writing an entry, or a whole run left no log, the log still reads `UNCHANGED`. Witness sees numbers and hashes, not agents. The only way to notice is a second count that the operator's agent didn't write: the payment provider's list of refunds, or the scheduler's list of runs.
+- **Before an entry's first receipt.** Changes made before an entry was covered don't show. The time in an entry is its writer's word, and the time of the receipt is ours: in the gap between the two it could have been changed. If one receipt was the first for many entries, also late in a log, the answer names the largest such group, and the one that came longest after the receipt before it. [Above](https://headlessoracle.com/auditors#erased) they are entries 2 to 14 and entries 15 to 27, each first seen together two minutes after the receipt before. That isn't a finding. A busy log gets a receipt only every three minutes, and the gap is longer when the operator's program stood still or a free limit was used up. It does mean that a change to those entries in between wouldn't show, so ask about a gap of hours or days. Other groups aren't named.
 - **After the last receipt.** Later entries can still be changed or cut off without a trace. A receipt is no sign that the log is still being written.
 - **One history, by our rule.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So an operator can't show you one version and somebody else another, each with receipts under the same ID. It is Witness that has to keep this rule. Two receipts that contradict each other prove that it didn't, so keep the ones you get.
 - **Another log.** A log that the operator never shows you, or one started again under a new ID, isn't covered by the ID you hold.
