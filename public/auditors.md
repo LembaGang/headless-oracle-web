@@ -50,9 +50,8 @@ An operator can take out what an entry said, for example because a customer aske
 
 ```
 ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
-Entries 1 to 41 were on record by 2026-12-23T09:04:34.396Z. 5 receipts.
-The first 11 entries were first seen on 2026-12-23T09:03:59.733Z; earlier changes wouldn't show.
-Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-23T09:04:34.396Z and not yet at 2026-12-23T09:04:14.726Z.
+Entries 1 to 41 were on record by 2026-12-23T09:23:48.417Z. 6 receipts.
+Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-23T09:23:48.417Z and not yet at 2026-12-23T09:23:36.320Z.
 What an erased entry said can't be checked any more; that some entry stood there by then can. Whoever holds a receipt for it with the entry in it, or an older copy of the log and its proof file, can still show what it said. An erasure is signed with the log's key: it is the word of whoever holds that key.
 One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
 Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
@@ -69,8 +68,8 @@ npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 ```
 
 ```
-QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-23T09:04:34.396Z. Either nothing was logged, or the program that gets the receipts stopped.
-The witness holds 5 receipts for entries 1 to 41, from 2026-12-23T09:03:59.733Z to 2026-12-23T09:04:34.396Z. No log was given, so nothing was compared.
+QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-23T09:23:48.417Z. Either nothing was logged, or the program that gets the receipts stopped.
+The newest receipt covers entries 1 to 41. No log was given, so nothing was compared.
 ```
 
 That is from a test log that had been left alone, with `15m` allowed in place of `24h`. Exit code 0 means that a receipt came within that time, 3 that Witness couldn't be asked. Agree with the operator that something writes an entry at least once a day. Otherwise a quiet day says nothing. We send no alerts.
