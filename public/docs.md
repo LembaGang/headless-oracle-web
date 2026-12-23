@@ -12,7 +12,7 @@ An operator sends signed chain checkpoints to the witness, which records each on
 
 What it adds: a cut-off tail, or a rewrite by the key holder (edit, delete or reorder, then re-sign and re-link), of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts. Records after the last witnessed checkpoint, and a history rewritten before it was first witnessed, are not. The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
-Free use needs no account. Each log key gets up to 600 new checkpoints per UTC day of its own, and only checkpoints signed with that key count against it. One checkpoint can cover any number of entries. A safety limit of 5,000 new checkpoints per UTC day covers all free users together. About ten very busy logs, or somebody using many keys, could use it up for the day. Then new free checkpoints are refused until 00:00 UTC; log entries are still written, and the next receipt covers them. Paid plans get their own key and quota.
+Free use needs no account. Each log key gets up to 600 new checkpoints per UTC day of its own, and only checkpoints signed with that key count against it. One checkpoint can cover any number of entries. One network address gets up to 1,200 a day over all its log keys, and may start 30 log keys a day that Witness hasn't seen before. A safety limit of 5,000 new checkpoints per UTC day covers all free users together, of which at most 2,500 are for log keys first seen that day. Over a limit, new free checkpoints are refused until 00:00 UTC, and the answer says which limit it was; log entries are still written, and the next receipt covers them. Paid plans get their own key and quota.
 
 ### Send your first checkpoint
 
@@ -51,7 +51,7 @@ With the Chirindo gate in front of your MCP server, checkpoints come from your r
 
 | Plan | Plan id | Price | Quota |
 |---|---|---|---|
-| Free | `witness_free` | $0 | No account: up to 600 new checkpoints per UTC day for each log key, within 5,000 a day for all free users together |
+| Free | `witness_free` | $0 | No account: up to 600 new checkpoints per UTC day for each log key, 1,200 for each network address and 5,000 for all free users together |
 | Evidence Starter | `custody_90d` | $49/month | Up to 1,000 new checkpoints per UTC day, your own key |
 | Evidence | `custody_1y` | $199/month | Up to 3,000 new checkpoints per UTC day, your own key |
 

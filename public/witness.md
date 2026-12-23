@@ -4,18 +4,18 @@ Headless Oracle · https://headlessoracle.com/witness
 
 Agent logs your auditor can check without trusting you.
 
-Every entry in your agent's log gets a receipt signed by us, an outside witness, within seconds, or within about three minutes when the log is busy. The receipt commits to what the entry says and to its number in the log, so if an entry is later changed, removed or moved, a check shows it.
+An independent third party for your AI agent's audit log. While one command runs beside the log, each new entry gets a signed receipt from us: normally within seconds, or within about three minutes when the log is busy. The receipts cover what each entry says and its number, so if one is later changed, removed or moved, a check of the whole log shows it.
 
 ```sh
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-- Your auditor can fetch the receipts straight from us, not from you.
+- A customer, an insurer or an auditor gets the receipts straight from us, not from you.
 - Receipts are tied to the Bitcoin blockchain some hours later, which shows that they existed by then.
-- The whole log can be checked on your own machine, even if our service is gone.
+- The whole log can be checked on the checker's own machine, even if our service is gone.
 - Only a hash, a count and what signs them are sent. The log stays with you.
 
-Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together. Paid plans get their own key and quota.
+Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint covers any number of entries. Paid plans get their own key and quota.
 
 - [Start free](https://headlessoracle.com/witness#start)
 - [Evidence Starter, $49/month](https://headlessoracle.com/pricing#witness)
@@ -24,25 +24,27 @@ Free, with no account, for any number of entries: up to 600 new checkpoints a UT
 
 1. **Your agent writes its log, as now.** Any file with one entry per line will do, as long as entries are only added. A Postgres table works through an export.
 2. **Each entry gets a receipt.** The command runs beside the log. It makes one hash over all entries so far, signs it and sends it to Witness, which signs a receipt with the time. One receipt covers every entry up to then, and each entry gets its own from it: this entry, with this number, in this log.
-3. **Anyone with the log ID checks it.** They compare a copy of the log with the receipts, which they fetch from Witness themselves. Checking is free and the tools are open source.
+3. **Anyone with the log ID checks it.** They compare the log with the receipts, which the command fetches from Witness itself. Checking is free and the tools are open source.
 
 ### What is sent
 
-Your entries never leave your machine. Witness gets a count, one hash, an ID, a time, a public key and a signature, and, as with any request, your network address.
+Your entries never leave your machine. Witness gets a count, one hash, an ID, a time, a public key and a signature, a few more hashes that show that the log only grew, and, as with any request, your network address.
 
 ### What a receipt shows, and what it doesn't
 
 A receipt is Headless Oracle's signed statement of what it was shown and when. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then.
 
-It does not show that an entry is true, or who holds the log's key. It does not show what was never written to the log, or changes made before an entry had its receipt.
+It does not show that an entry is true, or who holds the log's key. It does not show what was never written to the log, or changes made before an entry had its receipt. It is no sign that the log is still being written.
 
-- **A busy log waits.** One log asks for at most 40 receipts at once and then one every three minutes. Every entry still gets covered, but it can wait about three minutes, or longer if Witness can't be reached. The command says which entries are still waiting.
-- **The free allowance has a limit.** It is 600 new checkpoints a UTC day for each log key, more than the command asks for one log. All free users together have a safety limit of 5,000 a UTC day. About ten very busy logs, or somebody using many keys, could use it up for the day. Then new free checkpoints are refused until 00:00 UTC. Your entries are still written, and the next receipt covers them. A paid plan has its own quota.
+- **One history for each log.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So the owner can't have one version signed for a customer and another for an insurer. It is Witness that has to keep this rule. One receipt alone can't show that Witness broke it. Two receipts that contradict each other would. A check of the whole log compares it with every receipt that Witness lists, though not with one that it left out.
+- **A busy log waits.** One log asks for at most 40 receipts at once and then one every three minutes. Every entry still gets covered, but it can wait about three minutes, or longer if the command isn't running, Witness can't be reached or a daily limit is used up. The command says which entries are still waiting.
+- **Free use has daily limits.** They are 600 new checkpoints a UTC day for each log key, more than the command asks for one log, and 1,200 for each network address, with at most 30 logs a day that Witness hasn't seen before. All free users together have a safety limit of 5,000, of which at most 2,500 are for logs first seen that day. Over a limit, new free checkpoints are refused until 00:00 UTC. Your entries are still written, and the next receipt covers them. A paid plan has its own quota.
 - **Bitcoin follows later.** It usually takes some hours. Until then a receipt rests on our word.
 - **A log can be started again under a new ID.** Such a log starts with no receipts. So give the log ID to whoever may check the log on the first day.
-- **One entry's receipt covers that entry.** It can't show that Witness never signed another version of the log. Checking the whole log compares it with every receipt Witness lists. It can't show a receipt that Witness left out of its list.
-- **Whoever has the log ID** can read how many entries the log had and when, but not the entries.
-- **Witness is one company with one key,** and the same company makes the command. For a log that matters, use two keepers that have nothing to do with each other. Then neither can be leaned on, fail or disappear alone.
+- **It doesn't show which agent wrote an entry.** All programs that write one log share its key. If that matters, give each agent a log of its own.
+- **Personal data can't be taken out later.** Erase a name from an entry, and the log reads `CHANGED` for ever. [Keep such details out of the log](https://headlessoracle.com/witness#personal-data) from the start.
+- **The log ID opens the list of receipts.** Whoever has it can read how many entries the log had, when, and how often it got a receipt, and can go on watching. The ID is also in every receipt. They can't read an entry, or confirm a guess at one. Whoever has the file `agent.log.witness` can test guesses at the entries it covers, so treat it like the log.
+- **Witness is one company,** and the same company makes the command. For a log that matters, use two keepers that have nothing to do with each other. Then neither can be leaned on, fail or disappear alone.
 
 The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
@@ -54,17 +56,29 @@ You need Node 20 or later. There is no account and no key to set up.
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-It watches the log and gets a receipt for each new entry. It also prints a **log ID**. Give that ID, today, to whoever may need to check the log one day: a customer, an insurer, an auditor.
+```
+[[OUTPUT: the first lines of witness agent.log --follow, with the log ID]]
+```
+
+It watches the log and gets a receipt for each new entry. Beside the log it keeps a file, `agent.log.witness`, with the receipts and what a checker needs to compare them with the entries.
+
+### Give out the log ID on the first day
+
+The command prints the log's ID. To get it before the first entry is written, ask for it:
+
+```sh
+npx -y @headlessoracle/chirindo witness id agent.log
+```
+
+Send that ID, today, to whoever may need to check the log one day: a customer, an insurer, an auditor. An email will do, because it leaves a date on their side.
 
 ### If your agent calls tools (MCP)
 
-The command for a stdio MCP server:
-
 ```sh
-npx -y @headlessoracle/chirindo witness mcp agent.log
+npx -y @headlessoracle/chirindo witness mcp /full/path/to/agent.log
 ```
 
-The agent gets four tools: `record_action`, `check_log`, `get_receipt` and `get_log_id`.
+The agent gets these tools: [[OUTPUT: the names of the tools, from tools/list]].
 
 ### Before a step that must not go unrecorded
 
@@ -72,28 +86,80 @@ The agent gets four tools: `record_action`, `check_log`, `get_receipt` and `get_
 npx -y @headlessoracle/chirindo witness record agent.log '{"refund":"R-1042","amount":"49.00"}'
 ```
 
-Exit code 0 means that the entry has its receipt, so the refund can go out. Exit code 5 means that the entry is in the log but has no receipt yet, so don't record it again. From Node, and for a table in Postgres, see [the Chirindo README](https://github.com/LembaGang/chirindo#a-receipt-for-every-action).
+Exit code 0 means that the entry has its receipt, so the refund can go out. Exit code 5 means that the entry is in the log but has no receipt yet, so don't record it again. From Node, and for a table in Postgres, new or already there, see [the Chirindo README](https://github.com/LembaGang/chirindo#a-receipt-for-every-action).
 
-### What your auditor runs
+### Keep it running
+
+An agent that uses the MCP server, or code that uses the Node library, gets its receipts without `--follow`. For `--follow` there is [a ready systemd unit and a container recipe](https://github.com/LembaGang/chirindo/tree/main/examples/keep-running). A second `--follow` on the same log waits, and takes over when the first one stops.
+
+Keep three things on a disk that lasts: the log, `agent.log.witness`, and the folder `.witness`. The folder holds the log's private key. Back it up and never hand it over. Without it the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers.
+
+### If the log is split into several files
+
+Rotate by renaming the file, not by copying and emptying it, which can lose lines. While the command runs, it reads the renamed file to its end and goes on with the new one. A checker names all the files, oldest first. If the older ones are gone, the newer ones can still be checked by themselves:
+
+```
+[[OUTPUT: witness check of only the newest file of a rotated log, entries 501 to 900]]
+```
+
+### Personal data: keep it out of the log
+
+A customer may ask you to erase their name, and the log can't forget it without reading `CHANGED`. So keep the details in your own database, together with a random value, and put only a hash of the two into the log:
+
+```js
+import { createHash, randomBytes } from "node:crypto";
+const details = JSON.stringify({ name: "Jane Doe", street: "1 Example Road" });
+const salt = randomBytes(32).toString("hex");
+const details_sha256 = createHash("sha256").update(salt + details).digest("hex");
+console.log("in your database:", { id: "c-81", salt, details });
+console.log("in the log:", JSON.stringify({ step: "refund approved", amount: "49.00", details_sha256 }));
+```
+
+If there is a dispute, you show the details and the random value, and anybody can work out the hash and find it in the log. If the customer asks to be erased, delete both. What is left in the log says nothing about them, as long as nothing else in the entry does. Use a new random value for each entry. Without one, a name could be guessed from its hash. Whether this meets the law that applies to you is a question for whoever advises you on data protection.
+
+### What to hand over when there is a question
+
+Hand over the log and `agent.log.witness`, together. The checker puts them in one folder and runs this, with the ID they were given on the first day:
 
 ```sh
 npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>
 ```
 
-They need a copy of the log and its log ID. The command asks Witness for the receipts itself, so nothing in the check comes from you except the log. `UNCHANGED` means that every entry that has a receipt is what Witness saw. It also says how many later entries have none yet. `CHANGED` means that an entry was edited, removed, added or moved, or an older file of a rotated log is missing. Give the command every file, oldest first. `SHORTER` means that entries are missing, or that the copy is older than the last receipt. `NOT CHECKED` says nothing about the log.
+```
+[[OUTPUT: witness check, unchanged, with some later entries not covered yet]]
+```
 
-Add `--bitcoin` to compare them with the Bitcoin block as well. Entries from the last hours have no Bitcoin proof yet, so the Bitcoin line can read `NOT CHECKED`, or say that it confirms only the entries up to a number. That isn't a finding against the log.
+The command finds `agent.log.witness` by itself and asks Witness for the receipts. A doctored file can't make a changed log read as unchanged.
+
+- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it.
+- `SHORTER`: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.
+- `NOT CHECKED`: it says nothing about the log. Without `agent.log.witness`, for example, the entries can't be compared.
+
+Each answer has [an exit code of its own](https://headlessoracle.com/auditors#exit-codes). Add `--bitcoin` to compare the receipts with the Bitcoin block they are tied to. A receipt from the last hours has no Bitcoin proof yet, and the answer says so. That isn't a finding against the log.
+
+### To show one entry and not the others
+
+```sh
+npx -y @headlessoracle/chirindo witness receipt agent.log 2 --out entry-2.json
+npx -y @headlessoracle/chirindo witness verify entry-2.json
+```
+
+```
+[[OUTPUT: witness verify of a receipt that holds its entry]]
+```
+
+The file holds that one entry, its number and its receipt. The other entries stay with you. To leave out the entry's text as well: [[OUTPUT: the exact flag that seals a receipt]]. Whoever gets the file should compare the log ID in it with the one they were given on the first day.
 
 ### If our service is ever gone
 
-The whole log can still be checked, from a file you keep. While the command runs, it saves the Bitcoin proofs beside your log. Put the receipts and proofs in one file, and the whole log can be checked on your own machine without us.
+The log can still be checked, from `agent.log.witness`. While the command runs, it adds the receipts to that file and, some hours later, their Bitcoin proofs. Then this check needs only the log, that file and the ID:
 
 ```sh
-npx -y @headlessoracle/chirindo witness evidence agent.log --out agent.evidence
-npx -y @headlessoracle/chirindo witness check agent.log --id <log ID> --receipts agent.evidence --offline --bitcoin
+[[OUTPUT: the exact offline check command]]
 ```
 
-This is weaker in one way: a receipt that was left out of the file would not show. While Witness can be reached, check with it. Entries from the last hours have a receipt but no Bitcoin proof yet. The Bitcoin line then says up to which entry it confirms, or `NOT CHECKED` if the file holds no proof yet. `--bitcoin` asks two public block explorers about the block.
+This is weaker in one way: if the owner left out the newest receipts, that would not show. That is why it ends with an exit code of its own and never with 0. While Witness can be reached, check with it.
 
 ## The other way: a gate that writes the log
 
@@ -111,8 +177,8 @@ To send one checkpoint by hand, with nothing but Node and curl, see [the docs](h
 
 ## Read more, and test it
 
-- [How to prove an AI agent's log wasn't changed: the options and what each one gives you](https://headlessoracle.com/prove-agent-log)
-- [For auditors and insurers: checking a log without relying on the operator](https://headlessoracle.com/auditors)
+- [How to prove what an AI agent did, and that its log wasn't changed: seven ways compared, doing it yourself first](https://headlessoracle.com/prove-agent-log)
+- [For auditors and insurers: how to check that an AI agent's logs are intact](https://headlessoracle.com/auditors)
 - [The format, witness-log/1](https://github.com/LembaGang/chirindo/blob/main/docs/spec/witness-log-1.md): how a log becomes one hash, what an entry's receipt holds, and how receipts are tied to Bitcoin
 - [Test kit: five tampering cases and an untouched control, chain alone against witnessed](https://github.com/LembaGang/chirindo/tree/main/examples/e015-4-kit)
 - [Agent log tampering: what nine log tools' documents say, ours included](https://headlessoracle.com/scorecard/agent-log-tampering)
@@ -123,7 +189,7 @@ To send one checkpoint by hand, with nothing but Node and curl, see [the docs](h
 
 | Plan | Price | What you get |
 |---|---|---|
-| Free | $0 | No account, any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together |
+| Free | $0 | No account, any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together |
 | Evidence Starter | $49/month | Your own Witness key, up to 1,000 new checkpoints a UTC day |
 | Evidence | $199/month | Your own Witness key, up to 3,000 new checkpoints a UTC day |
 | Evidence pilot | $4,900 fixed | For a team in its audit window, scope agreed by conversation |
@@ -135,16 +201,16 @@ Evidence Starter and Evidence prices are introductory until 31 December 2026. Ch
 
 ### How does an auditor check my agent's log?
 
-They get a copy of the log from you and the receipts from Witness itself. One command compares the two. It says whether every entry that has a receipt is what Witness saw, and how many later entries have none yet.
+You hand over the log and the small file that the command keeps beside it. One command compares them with the receipts, which it gets from Witness itself. It says whether every entry that has a receipt is what Witness saw, and how many later entries have none yet.
 
 ### What is sent to Witness?
 
-Your entries never leave your machine. Witness gets a count, one hash, an ID, a time, a public key and a signature, and, as with any request, your network address.
+Your entries never leave your machine. Witness gets a count, one hash, an ID, a time, a public key and a signature, a few more hashes that show that the log only grew, and, as with any request, your network address.
 
 ### Can the log still be checked if the service is gone?
 
-Yes, from a file you keep. It holds the receipts and the Bitcoin proofs saved so far, and the whole log can be checked with it on your own machine. A receipt that was left out of the file would not show.
+Yes, from the file that the command keeps beside the log. It holds the receipts and the Bitcoin proofs saved so far, and the whole log can be checked with it on anybody's own machine. If the newest receipts were left out of the file, that would not show.
 
 ### What does it cost?
 
-Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, within 5,000 a day for all free users together. Paid plans get their own key and quota.
+Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint covers any number of entries. Paid plans get their own key and quota.

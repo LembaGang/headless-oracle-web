@@ -46,7 +46,7 @@ The test counts any outside witness, not only ours. Headless Oracle's witness is
 
 | Plan | Plan id | Price | What you get |
 |---|---|---|---|
-| Free | `witness_free` | $0 | No account, any number of entries: up to 600 new checkpoints per UTC day for each log key, within 5,000 a day for all free users together. One checkpoint can cover any number of entries. |
+| Free | `witness_free` | $0 | No account, any number of entries: up to 600 new checkpoints per UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint can cover any number of entries. From one address, at most 30 logs a day that Witness hasn't seen before. Over a limit, new free checkpoints are refused until 00:00 UTC; the entries are still written, and the next receipt covers them. |
 | Evidence Starter | `custody_90d` | $49/month | Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For one production agent or a pilot. |
 | Evidence | `custody_1y` | $199/month | Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents. |
 

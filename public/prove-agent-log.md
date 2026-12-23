@@ -1,105 +1,201 @@
-# How to prove an AI agent's log wasn't changed
+# How to prove what an AI agent did, and that its log wasn't changed
 
 Headless Oracle · https://headlessoracle.com/prove-agent-log
 
-Published 22 December 2026 by Headless Oracle, which makes and runs Witness, one of the options below.
+Published 22 December 2026, last changed 23 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.
 
-Have somebody outside your company sign a receipt for each entry as it is written, covering what the entry says and its number in the log, and give the log's ID to whoever may check it on the first day. Later they compare your log with those receipts themselves, and an entry that was changed, removed or moved after its receipt shows.
+Keep an audit log with one entry for each thing the agent does and, as it grows, give a third party outside your company its fingerprint: how many entries there are, and one hash over all of them. Anyone who gets the log later can work out the fingerprint again, and if an entry up to that number was changed, removed, added or moved since, it no longer matches.
 
-If nobody outside your company ever has to trust the log, you need less: locked storage in a separate account is enough.
+You can do this yourself with two commands and an email, and for many disputes that is enough. This page shows how, what the other ways add, when each is enough, and what none of them can show.
 
-## Why your own signature or a hash chain isn't enough
+## Why the log alone isn't enough
 
-In a hash chain, each entry carries a fingerprint of the one before it. If somebody without your key edits an entry, the chain breaks. That is worth having, and it is where most logs should start.
+Your agent's records are kept by you. A customer, an insurer or an auditor has only your word that they read today as they did on the day.
 
-But two changes leave a chain that still checks out:
+A signature on each entry, or a hash chain, in which each entry carries the hash of the one before, is a good start. It shows an edit by somebody who doesn't have your key. But two changes leave a log that still checks out:
 
-- **The key holder rewrites it.** Whoever holds the signing key can change an entry and sign the whole log again.
-- **The end is cut off.** The entries that are left are still a valid chain.
+- **The key holder rewrites it.** Whoever holds the key can change an entry and sign everything after it again.
+- **The end is cut off.** The entries that are left are still a complete chain.
 
-Both show only against something that the log's owner doesn't control: a receipt, a count or a copy held by somebody else.
+Both show only against something that you don't control. That is what "tamper-evident" has to mean for an outsider: the log can still be changed, but the change shows in a check that you can't influence.
 
-## The options, and what each one gives you
+## Do it yourself: two commands and an email
 
-| Option | What you get | What to know |
-|---|---|---|
-| **Locked storage in another account you control** | Copies of the log that can't be overwritten or deleted while the lock lasts. Amazon S3 Object Lock in compliance mode, for example, [stops every user, the root user included](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html). | Enough when nobody outside your company has to trust you. Somebody outside still takes your word for what was written and when, because the account is yours. AWS says that in this mode a locked object can go early only if the whole account is deleted. |
-| **A public transparency log, such as Rekor** | An append-only log that somebody else runs and anybody can check. The Sigstore project runs a public [Rekor](https://docs.sigstore.dev/logging/overview/). | What you add is public, and [can't be changed or removed later](https://docs.sigstore.dev/about/security/), so send only hashes. Rekor is built for software signing, so you work out yourself how your entries are numbered and found again. |
-| **An outside receipt service** | A signed receipt, with a time, for each entry you send. | Simple, and good for proving one entry. Ask whether the receipts are numbered: a receipt for one entry by itself doesn't show that another is missing. You rely on that company and its key. |
-| **An outside witness with numbered entries** | A signed receipt for the whole log so far: how many entries, and one hash over all of them. Each entry's receipt holds its number. | Shows missing and moved entries as well as changed ones. An entry is covered only once it has its receipt. You rely on that company and its key, and less so once its receipts are tied to something nobody controls, such as Bitcoin. |
-| **Two keepers that have nothing to do with each other** | Two of the outside options above, from separate companies, for the same log. | For a log that matters. Neither company can be leaned on, fail or disappear and take your evidence with it. It is two services to run and two checks to make. |
+1. **Write one entry per line, and only ever add.** Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider.
+2. **Take the fingerprint.** The first command counts the entries. Put that number in place of `3` in the second. On a Mac, use `shasum -a 256` for `sha256sum`.
 
-What this page says about S3 Object Lock and Rekor is from their own documentation, read on 22 December 2026.
+```sh
+wc -l < agent.log
+head -n 3 agent.log | sha256sum
+```
 
-Our own service, Witness, is of the fourth kind. It isn't the only outside check there is. [This comparison of nine log tools and services](https://headlessoracle.com/scorecard/agent-log-tampering), ours included, says what each one's own documents say about five ways of changing a log.
+3. **Send the number and the hash to whoever may need to check the log one day.** An email will do, because it leaves a date and a copy on their side. Do it again every day, or after every payment that matters.
+4. **If you want an independent date as well,** have a timestamp authority sign the fingerprint. [FreeTSA](https://freetsa.org/) does that free with the standard tool `openssl`, and [OpenTimestamps](https://petertodd.org/2016/opentimestamps-announcement) does it free through Bitcoin, some hours later.
+5. **When there is a question, hand over the whole log.** They run the second command with the number from your email and compare the two hashes. If the log was split into several files, join them first, oldest first.
 
-## Do it now
+Know its limits before you need it:
 
-Headless Oracle, which publishes this page, makes and runs Witness, the service used here. It is free for any number of entries, with no account. You need Node 20 or later and a log with one entry per line.
+- Entries after the last fingerprint you sent aren't covered.
+- It rests on the email. If they no longer have it, it is your copy against their memory.
+- A timestamp shows that one version of the log existed by that time. It doesn't show that it was the only version: two versions can both be stamped.
+- They need the whole log up to that number, other customers' entries included, even if the question is about one entry. A log for each customer avoids that.
+
+## The ways to keep proof, and when each is enough
+
+| The way | What it takes | Enough when | What it can't show by itself |
+|---|---|---|---|
+| **Locked storage in your own account** | A storage setting. Amazon S3 Object Lock in compliance mode, for example, [stops every user, the root user included](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html), from deleting or overwriting a locked copy. | Nobody outside your company has to rely on the log. | What was written, and when, to somebody who doesn't take your word for it. The account is yours. |
+| **Your own fingerprint, sent to the other side** | The two commands above and an email, every day or after each payment that matters. | You have a few customers or one insurer, and they keep what you send. | Entries after the last email, or anything at all once the email is lost. |
+| **A timestamp from an independent authority** | A command or two more. It follows a standard, RFC 3161, or uses Bitcoin (OpenTimestamps). Free ones need no account. | The question is whether this version existed by that day. | That there was no other version. You hold the stamps, so you choose which to show. |
+| **A public transparency log, such as Rekor** | Some code. The Sigstore project runs a public [Rekor](https://docs.sigstore.dev/logging/overview/). It is built for software signing, so you work out yourself how your entries are numbered and found again. | You have developers, and the other side can follow what they built. | That an entry is missing, unless you number them. What you add is public and [can't be changed or removed later](https://docs.sigstore.dev/about/security/), so send only hashes. |
+| **A receipt service for single entries** | Sending each entry, or its hash, to a company that signs it with a time. | You need to prove one entry, not the whole log. | That another entry was taken out. Ask whether the receipts are numbered. |
+| **An outside witness for the whole log** | One command beside the log. The witness signs the number of entries and one hash over all of them, again and again, and keeps the list. | Several customers, insurers or auditors may need to check, and nobody should depend on an old email. | Entries that have no receipt yet. You also rely on one company and its key. |
+| **Two keepers that have nothing to do with each other** | Two of the outside ways above, for the same log, and two checks. | The log really matters: large sums, a likely claim. | The same as each of them alone. But neither can fail, be leaned on or disappear and take your evidence with it. |
+
+None of them shows that an entry is true, or that everything the agent did was written down.
+
+What this page says about S3 Object Lock and Rekor is from their own documentation, read on 22 December 2026, about FreeTSA from its home page, read on 23 December 2026, and about OpenTimestamps from its author's announcement of 2016, read on 23 December 2026.
+
+## What an outside keeper adds to a record of your own
+
+A record that you build yourself can settle a dispute. What it can't have by itself is a history that somebody neutral has kept and dated from the first day, and in the same form for every company.
+
+That matters to the other side. A customer or insurer who deals with ten companies would otherwise have ten home-made methods to learn and ten sets of emails to keep. With a witness they keep one ID for each log and run one command, the same one every time, and the history comes from the witness and not from the company they are checking.
+
+## A worked example: a customer disputes a refund
+
+An AI agent handles refunds for a shop, which keeps a log for each customer. A customer says that it approved 98.00 and paid 49.00. This is that customer's log on 1 December, one entry per line:
+
+```
+{"at":"2026-12-01T09:14:02Z","order":"A-1042","step":"refund requested","text":"The lamp arrived broken"}
+{"at":"2026-12-01T09:14:09Z","order":"A-1042","step":"refund approved","amount":"98.00","currency":"USD","reason":"both items"}
+{"at":"2026-12-01T09:14:11Z","order":"A-1042","step":"refund sent","amount":"49.00","currency":"USD","reference":"re_7Q2"}
+```
+
+That evening the shop emails its fingerprint, as on every other day:
+
+```
+3 entries, 3e0b5db3791fef9b1704638bc21a52d0d70b09acfdb4c47476164e86257a23d9
+```
+
+Three weeks later, somebody at the shop edits the second entry so that it says 49.00 for one of two items. The log looks right. But the customer runs the command on the copy they are given, and gets another hash than the one in the email:
+
+```sh
+$ head -n 3 agent.log | sha256sum
+ccfb7c4f1e26f0d3adff7810260d6cbf414aa5e4d465c1c6576c2b112f9cbd08  -
+```
+
+So the log was changed after 1 December. If the shop had left it alone, the hashes would match, and its own log would show that 98.00 was approved and 49.00 was sent. The record helps whoever is right.
+
+With Witness running beside the log, the customer holds a log ID and no email is needed. The same check prints:
+
+```
+[[OUTPUT: witness check of the example log after the second entry was edited, the CHANGED lines]]
+```
+
+The log is one part of the evidence. This is what answers each question in the dispute:
+
+| The question | What answers it |
+|---|---|
+| Did the log say 98.00 on the day? | The fingerprint or the outside receipts. |
+| Was an entry taken out? | The number of entries in the fingerprint or the receipts. |
+| What did the agent tell the customer? | The message itself: the customer's copy, or an entry written at the time. |
+| Did the money arrive? | The bank's or payment provider's own record, not yours. |
+| Was 98.00 the right amount? | The shop's refund terms, and a person to apply them. |
+
+## With one command: Witness
+
+Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account. You need Node 20 or later and a log with one entry per line.
 
 ```sh
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-It prints a log ID and gives each new entry a receipt, within seconds, or within about three minutes when the log is busy. The log stays on your machine. For an agent that calls tools, a step that must wait for its receipt, or a table in Postgres, see [the ways to start](https://headlessoracle.com/witness#start).
+```
+[[OUTPUT: the first lines of witness agent.log --follow, with the log ID]]
+```
 
-## What to hand over on day one
+It prints the log's ID. While it runs, each new entry gets a signed receipt: normally within seconds, or within about three minutes when the log is busy. The entries stay on your machine. Beside the log it keeps a file, `agent.log.witness`, with the receipts and what a checker needs to compare them with the entries.
 
-- **The log ID.** Send it to the customer, insurer or auditor who may need to check the log one day, in a way that leaves a date on their side, such as an email. Without it, you could start the log again under a new ID and nobody would know.
-- **How to check it.** One line is enough: the command below.
-- **Which log it is.** Say what the agent writes to it, and when it started.
+Witness signs a new receipt only if the log extends the version it signed before. So nobody, the owner included, gets a second version of the same log signed. That is a rule that Witness has to keep. Each receipt names the one before it, so two that contradict each other would prove that it didn't. For an agent that calls tools, a step that must wait for its receipt, or a table in Postgres, see [the ways to start](https://headlessoracle.com/witness#start). To know what else there is, see [this comparison of nine log tools and services](https://headlessoracle.com/scorecard/agent-log-tampering), ours included.
 
-## How the auditor checks it
+## What to hand over, and when
 
-They get a copy of the log from you, and run this with the ID they were given on day one:
+**On the first day: the log ID.** Send it to the customer, insurer or auditor in a way that leaves a date on their side, such as an email. Say which log it is and when it started. Without the ID, you could start the log again under a new one and nobody would know.
+
+**When there is a question: the log and `agent.log.witness`, together.** If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked by themselves, and the answer says which entries it is about. If the question is about one entry and the rest is private, hand over [that entry with its own receipt](https://headlessoracle.com/witness#one-entry).
+
+## How the other side checks it
+
+They put the files in one folder and run this, with the ID they were given on the first day:
 
 ```sh
 npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>
 ```
 
-The command fetches the receipts from Witness itself, so the only thing that comes from you is the log. It answers with one of these:
+```
+[[OUTPUT: witness check of the example log, unchanged]]
+```
 
-- `UNCHANGED`: every entry that has a receipt is what Witness saw. It also says how many later entries have none yet.
-- `CHANGED`: an entry was edited, removed, added or moved, or an older file of a rotated log is missing. Give the command every file, oldest first.
-- `SHORTER`: entries are missing, or the copy is older than the last receipt. Check a fresh copy.
+The command asks Witness for the receipts itself. A wrong or doctored `agent.log.witness` can't make a changed log read as unchanged. The answer is one of these:
+
+- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it.
+- `SHORTER`: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.
 - `NOT CHECKED`: the check couldn't be made. It says nothing about the log.
 
-Witness ties its receipts to the Bitcoin blockchain some hours after it signs them. Add `--bitcoin` to compare them with the block. That shows that a receipt existed by then, whoever holds our key now. Entries from the last hours have no Bitcoin proof yet, so the Bitcoin line can read `NOT CHECKED`, or say that it confirms only the entries up to a number. That isn't a finding against the log. If our service is ever gone, the log can still be checked from [a file you keep](https://headlessoracle.com/witness#gone).
+Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-codes). Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from [the file you keep](https://headlessoracle.com/witness#gone).
 
-## What it doesn't prove
+## What none of this proves
 
-- That an entry is true.
-- That everything the agent did was written to the log.
-- That nothing changed before an entry had its receipt. With Witness, one log gets at most 40 receipts at once and then one every three minutes, so on a busy log an entry can wait about three minutes. It can be longer if Witness can't be reached or the day's free limit is used up.
-- That there is no second log. This is why the ID is handed over on day one.
-- That the outside party is honest. A witness is one company with one key, ours included. For a log that matters, use two keepers that have nothing to do with each other.
+- That an entry is true, or that everything the agent did was written to the log.
+- That nothing changed before an entry was covered, by your email or by a receipt.
+- That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.
+- Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters.
+- That the outside party is honest. A witness is one company with one key, ours included, and ours is small and new. For a log that matters, use two keepers that have nothing to do with each other.
 
-Receipts are evidence that may support an audit, a claim or a dispute. What they are worth there is for the auditor, the insurer or the court to say.
+Proof of this kind may support an audit, a claim or a dispute. What it is worth there is for the auditor, the insurer or the court to say.
 
 ## Questions
 
-### Does signing my agent's log prove that it wasn't changed?
+### How can I prove that my AI agent didn't change its records?
 
-Not to somebody who has to take your word for it. A signature shows that whoever holds the key signed this version. If you hold the key, you can change an entry and sign again, so the checker needs something you don't control, such as a receipt from an outside party.
+Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got it.
 
-### What if the last entries of the log are deleted?
+### A customer disputes a refund that our AI agent made. What do we need?
 
-The entries that are left still look like a complete log. The cut shows only against an outside record of how many entries there were. A receipt that holds the entry's number gives that.
+The log with the agent's decision and the refund, something outside your control that shows the log hasn't changed since that day, and the payment provider's own record of the money. The first two show what was decided. Only the third shows what was paid.
+
+### What should we give an insurer or auditor after a claim?
+
+All files of the log, the fingerprints or the log ID that they were given earlier, and the command to check it. Add the records that others keep, such as bank statements. Ask them what else they need, because which evidence they accept is for them to say.
+
+### Isn't it enough to sign the log or use a hash chain?
+
+Not for somebody who has to take your word for it. Whoever holds the key can change an entry and sign again, and a chain whose last entries were cut off still checks out. Both show only against something that you don't control.
+
+### Do I need a service for this?
+
+No. Two commands and an email are enough when the other side keeps the emails. A service saves both sides the keeping, covers each entry soon after it is written, and gives everyone the same way to check.
 
 ### Can I prove that a log I already have wasn't changed?
 
-Only from its first outside receipt on. A receipt taken today shows what the log said today. It says nothing about changes made before.
+Only from the first outside proof on. A fingerprint or receipt taken today shows what the log says today. It says nothing about changes made before.
 
-### Does the outside party get to read my agent's log?
+### Does the outside party get to read the log?
 
-It doesn't have to. A hash of the log is enough for a receipt. Witness gets a count, one hash, an ID, a time, a public key and a signature, and, as with any request, your network address.
+It doesn't have to, because a hash is enough. Witness gets a count, one hash, an ID, a time, a public key and a signature, a few more hashes that show that the log only grew, and, as with any request, your network address.
+
+### What about personal data in the log?
+
+Keep it out. A name in an entry can't be erased later without the log reading as changed. Keep the details elsewhere and put only a hash of them with a random value into the log, as [this recipe](https://headlessoracle.com/witness#personal-data) shows.
 
 ### Does an unchanged log prove that the agent did what it says?
 
-No. It shows that the entries are the ones that were there when they got their receipts. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log.
+No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log.
 
 ## Read more
 
 - [Witness: how it works, the commands and the limits](https://headlessoracle.com/witness)
-- [For auditors and insurers: checking a log without relying on the operator](https://headlessoracle.com/auditors)
+- [For auditors and insurers: how to check that an AI agent's logs are intact](https://headlessoracle.com/auditors)
 - [The format, witness-log/1](https://github.com/LembaGang/chirindo/blob/main/docs/spec/witness-log-1.md), if you want to build your own checker
