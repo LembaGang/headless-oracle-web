@@ -112,7 +112,7 @@
                             <p id="w-card-sub">Load the example or paste a bundle.</p>
                         </div>
                         <div class="card-sec">
-                            <p class="sec-label">Log entries</p>
+                            <p class="sec-label">Log entries, with the log's own times</p>
                             <ol class="entries" id="w-entries"></ol>
                         </div>
                         <div class="card-sec">
@@ -354,7 +354,7 @@ var HOV = (function () {
     if (!ok) {
       if (!checks[0].ok) reason = "An entry was changed after it was signed. The chain catches this on its own; no witness is needed.";
       else if (count > entries.length) reason = headDetail;
-      else if (!headOk) reason = "The log checks out on its own, because the key holder re-signed it. It no longer matches the head Witness saw at " + rc.received_at + ".";
+      else if (!headOk) reason = "The log's own signatures are in order: whoever holds its key signed it as it is here. It no longer matches the head Witness saw at " + rc.received_at + ".";
       else reason = checks.filter(function (c) { return !c.ok; })[0].detail;
     }
     return { checks: checks, ok: ok, reason: reason, entryHashes: hashes };

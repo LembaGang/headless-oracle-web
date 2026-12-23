@@ -145,7 +145,7 @@
       <div class="card-sec">
         <p class="sec-label">Log entries, each signed and linked to the one before</p>
         <ol class="entries" id="entries" aria-live="off"></ol>
-        <p class="sec-label" style="margin:8px 0 0">Arguments and results are stored as hashes. The summaries are for reading.</p>
+        <p class="sec-label" style="margin:8px 0 0">Arguments and results are stored as hashes. The summaries are for reading, and the times are the log's own.</p>
       </div>
       <div class="card-sec">
         <dl class="kv" id="kv"></dl>
@@ -291,6 +291,7 @@
         <h3>What a witness receipt is, and what it is not</h3>
         <p>A witness receipt is Headless Oracle's signed statement of what it was shown and when: at <code>received_at</code>, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.</p>
         <ul>
+          <li>An action, or a whole run, that was never logged doesn't show. Compare the numbers with a second source, such as your payment provider's list or your scheduler's.</li>
           <li>Entries after the last witnessed checkpoint can still be cut off or rewritten without detection.</li>
           <li>A history rewritten before it was first witnessed is not detected. The gap between an entry's time and <code>received_at</code> is that exposure window.</li>
           <li>A session the operator never presents, or one restarted under a new key or session ID, starts with no receipts.</li>
@@ -604,7 +605,7 @@ var HOV = (function () {
     if (!ok) {
       if (!checks[0].ok) reason = "An entry was changed after it was signed. The chain catches this on its own; no witness is needed.";
       else if (count > entries.length) reason = headDetail;
-      else if (!headOk) reason = "The log checks out on its own, because the key holder re-signed it. It no longer matches the head Witness saw at " + rc.received_at + ".";
+      else if (!headOk) reason = "The log's own signatures are in order: whoever holds its key signed it as it is here. It no longer matches the head Witness saw at " + rc.received_at + ".";
       else reason = checks.filter(function (c) { return !c.ok; })[0].detail;
     }
     return { checks: checks, ok: ok, reason: reason, entryHashes: hashes };

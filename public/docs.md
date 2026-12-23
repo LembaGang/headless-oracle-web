@@ -8,7 +8,7 @@ Two products: Chirindo Witness, signed receipts for the checkpoints of an agent'
 
 Any log with one entry per line can have an outside receipt for every entry with one command, `npx -y @headlessoracle/chirindo witness agent.log --follow`: see [/witness](https://headlessoracle.com/witness#start). The rest of this section is for the Chirindo gate and for clients that send checkpoints themselves.
 
-An operator sends signed chain checkpoints to the witness, which records each one and signs a receipt saying when it saw it. The witness attests only "at time T, I received this checkpoint, validly signed by the key with this thumbprint". It does not attest who owns the key, nor that the records are true.
+An operator sends signed chain checkpoints to the witness, which records each one and signs a receipt saying when it saw it. The witness attests only "at time T, I received this checkpoint, validly signed by the key with this thumbprint". It does not attest who owns the key, that the records are true, or that every action was recorded. The time in a checkpoint is the operator's; `received_at` is ours.
 
 What it adds: a cut-off tail, or a rewrite by the key holder (edit, delete or reorder, then re-sign and re-link), of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts. Records after the last witnessed checkpoint, and a history rewritten before it was first witnessed, are not. The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 

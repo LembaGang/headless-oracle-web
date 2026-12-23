@@ -38,6 +38,7 @@ This is the Chirindo gate, which writes a signed log of an agent's tool calls. F
 
 A witness receipt is Headless Oracle's signed statement of what it was shown and when: at `received_at`, a checkpoint signed by the key with that thumbprint. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the key, or that the records were written at the times they carry.
 
+- An action, or a whole run, that was never logged doesn't show. Compare the numbers with a second source, such as your payment provider's list or your scheduler's.
 - Entries after the last witnessed checkpoint can still be cut off or rewritten without detection.
 - A history rewritten before it was first witnessed is not detected. The gap between an entry's time and `received_at` is that exposure window.
 - A session the operator never presents, or one restarted under a new key or session ID, starts with no receipts.
