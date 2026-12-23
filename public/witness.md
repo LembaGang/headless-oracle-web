@@ -217,6 +217,7 @@ npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 
 ```
 QUIET: no new entry was put on record for 4 hours: the newest receipt is from 2026-12-23T14:30:28.335Z. Either nothing was logged, or the program that gets the receipts stopped.
+This is the witness's answer: if it had left out a newer receipt, it would look the same.
 The newest receipt covers entries 1 to 41. No log was given, so nothing was compared.
 ```
 
@@ -238,6 +239,7 @@ npx -y @headlessoracle/chirindo witness verify entry-2.json
 ```
 VALID: this entry was number 2 in log zEq9qzp-D7maE7CUcDUWonTHsIn73798x-CNX2yIig4/wl1-WsI8O_LkhDItQmHXd_FR4B3WsRfYF6Ek-2dMQlXLGbU. The witness signed for it on 2026-12-23T14:15:32.139Z.
 The entry, in its writer's words: '{"at":"2026-12-23T14:15:32Z","order":"A-1042","step":"refund approved","amount":"98.00","currency":"USD","reason":"both items"}'
+Compare the log ID with the one you were given: anybody can start a log.
 It holds no Bitcoin block yet, so it rests on the witness's signature.
 Before signing, the witness checked that these 2 entries extend the 1 it had signed for before: one history, for whoever trusts the witness. A second version signed against that rule would show when the whole log is checked: chirindo witness check <log> --id <log ID>.
 ```
