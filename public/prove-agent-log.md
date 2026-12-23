@@ -87,7 +87,7 @@ ccfb7c4f1e26f0d3adff7810260d6cbf414aa5e4d465c1c6576c2b112f9cbd08  -
 
 So the log was changed after 1 December. If the shop had left it alone, the hashes would match, and its own log would show that 98.00 was approved and 49.00 was sent. The record helps whoever is right.
 
-With Witness running beside the log, the customer holds a log ID and no email is needed. The same check prints:
+With Witness running beside the log, the customer was given the log's ID on the first day, and no daily email is needed. The same check prints:
 
 ```
 [[OUTPUT: witness check of the example log after the second entry was edited, the CHANGED lines]]
@@ -160,7 +160,7 @@ Proof of this kind may support an audit, a claim or a dispute. What it is worth 
 
 ### How can I prove that my AI agent didn't change its records?
 
-Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got it.
+Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got the hash.
 
 ### A customer disputes a refund that our AI agent made. What do we need?
 

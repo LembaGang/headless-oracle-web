@@ -64,7 +64,7 @@
       "name": "How can I prove that my AI agent didn't change its records?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got it."
+        "text": "Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got the hash."
       }
     },
     {
@@ -244,7 +244,7 @@ head -n 3 agent.log | sha256sum</code></pre>
 <pre><code>$ head -n 3 agent.log | sha256sum
 ccfb7c4f1e26f0d3adff7810260d6cbf414aa5e4d465c1c6576c2b112f9cbd08  -</code></pre>
         <p>So the log was changed after 1 December. If the shop had left it alone, the hashes would match, and its own log would show that 98.00 was approved and 49.00 was sent. The record helps whoever is right.</p>
-        <p>With Witness running beside the log, the customer holds a log ID and no email is needed. The same check prints:</p>
+        <p>With Witness running beside the log, the customer was given the log's ID on the first day, and no daily email is needed. The same check prints:</p>
 <pre><code>[[OUTPUT: witness check of the example log after the second entry was edited, the CHANGED lines]]</code></pre>
         <p>The log is one part of the evidence. This is what answers each question in the dispute:</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="What answers each question in the dispute">
@@ -302,7 +302,7 @@ ccfb7c4f1e26f0d3adff7810260d6cbf414aa5e4d465c1c6576c2b112f9cbd08  -</code></pre>
 
         <h2 id="questions">Questions</h2>
         <h3>How can I prove that my AI agent didn't change its records?</h3>
-        <p>Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got it.</p>
+        <p>Give somebody outside your company the number of entries and a hash of the log while it is being written, and keep doing so. When they later get the log, they work out the same hash. If it matches, nothing up to that number was changed, removed or moved since they got the hash.</p>
         <h3>A customer disputes a refund that our AI agent made. What do we need?</h3>
         <p>The log with the agent's decision and the refund, something outside your control that shows the log hasn't changed since that day, and the payment provider's own record of the money. The first two show what was decided. Only the third shows what was paid.</p>
         <h3>What should we give an insurer or auditor after a claim?</h3>

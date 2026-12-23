@@ -22,7 +22,7 @@ Free, with no account, for any number of entries: up to 600 new checkpoints a UT
 
 ## The problem
 
-An agent's log is kept by the team that runs the agent. Signing each entry and chaining the hashes catches an edit in the middle, but not the last entries being cut off, and not a history rewritten and re-signed by whoever holds the key. A customer, insurer or auditor who is handed the file can't tell what it looked like before, unless somebody outside the team kept something to compare it with. You can arrange that yourself with two commands and an email. Witness does it for every entry, and in the same way for everyone who has to check.
+An agent's log is kept by the team that runs the agent. Signing each entry and chaining the hashes catches an edit in the middle, but not the last entries being cut off, and not a history rewritten and re-signed by whoever holds the key. A customer, insurer or auditor who is handed the file can't tell what it looked like before, unless somebody outside the team kept something to compare it with. You can arrange that yourself with two commands and an email. Witness does it for each new entry while it runs, and in the same way for everyone who has to check.
 
 [How to prove what an AI agent did, and that its log wasn't changed: seven ways compared, doing it yourself first](https://headlessoracle.com/prove-agent-log)
 
