@@ -13,10 +13,15 @@ npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>
 ```
 
 ```
-[[OUTPUT: witness check, unchanged, with some later entries not covered yet]]
+UNCHANGED through entry 3 of 5. 2 entries NOT COVERED: nobody outside vouches for them.
+Entries 1 to 3 were on record by 2026-12-23T08:00:12.740Z. 3 receipts.
+One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
+Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
 ```
 
-The command gets the receipts from Witness itself. `agent.log.witness` is needed because the public receipts don't let anybody guess at the entries. A doctored one can't make a changed log read as unchanged. Give the ID that you were sent on the first day, not one that comes with the log.
+That is what a test run on 23 December 2026 printed for a log of five entries. "What the witness saw" is short for this: Witness got the number of entries and one hash over them, never the entries, and the hash of the entries you were given is the same.
+
+The command gets the receipts from Witness itself. `agent.log.witness` is needed because the public receipts don't let anybody guess at the entries. A doctored one can't make a changed entry read as unchanged. At most it keeps entries out of the comparison, and then the exit code is never 0. So compare the last entry number in the first lines with the end of the log. Give the ID that you were sent on the first day, not one that comes with the log.
 
 If the log was split into several files, name all of them, oldest first. If you were given only the newer ones, the answer is about those entries alone and says that the earlier ones were not compared.
 
@@ -25,15 +30,15 @@ If the log was split into several files, name all of them, oldest first. If you 
 | Exit code | Answer | What it means for you |
 |---|---|---|
 | 0 | `UNCHANGED` | Every entry in the files is what Witness saw. The answer says by when. |
-| 5 | `UNCHANGED` up to an entry | Some entries have no receipt yet, or weren't given to you. The first line says how many. Nothing vouches for those: treat them as the operator's word. |
-| 7 | `UNCHANGED`, Witness not asked | The check ran offline, on the receipts that the operator kept. If the newest ones were left out, that would not show. |
+| 5 | `UNCHANGED` up to an entry | Some entries have no receipt yet, or could not be compared. Nothing vouches for those: treat them as the operator's word. If the answer says that the record goes on to a later entry, Witness saw more than you could compare. Ask the operator for the log and `agent.log.witness` up to that entry. |
+| 7 | `UNCHANGED`, Witness not asked | The check ran offline, on the receipts that the operator kept. It would not show that the newest ones were left out, or that our signing key was replaced since. |
 | 8 | `UNCHANGED`, Bitcoin proof overdue | A receipt is older than 48 hours and still has no Bitcoin proof. Ask us why. It isn't a finding against the log. |
 | 10 | `CHANGED` | An entry was edited, removed, added or moved after Witness saw it, or the operator signed a wrong key for reading the log. The answer names the entry, or the span where it is. Both are for the operator to answer. |
 | 11 | `SHORTER` | Witness saw more entries than you were given. Either your copy is older than the last receipt, or the end was cut off, or the log went on elsewhere under the same ID. Ask for a fresh copy. If it is still shorter, ask where the missing entries are. |
 | 6 | `NOT CHECKED` | `agent.log.witness` is missing or belongs to another log, so the entries can't be compared. The number of receipts and their times can still be shown. Ask the operator for the file. |
 | 3 | `NOT CHECKED` | Witness couldn't be reached. Try again later. |
-| 4 | `NOT CHECKED` | A file, a receipt or a key can't be used. |
-| 2 | no answer | The command wasn't given in the right form. |
+| 4 | A fault, named in the first lines | A file, a receipt or a key can't be used, a receipt is missing, or Witness left one out or contradicts itself. If `UNCHANGED` stands below that, it is only about what could be compared. Ask whoever the first lines name. |
+| 2 | `NOT CHECKED`, or no answer | Witness holds no receipt for that log ID, or the command wasn't given in the right form. Compare the ID with the message you were sent. If it is right, nothing vouches for the log. |
 
 If several apply, the most serious one counts, in this order: 10, 11, 4, 6, 3, 5, 8, 7, 0. `NOT CHECKED` never says anything about the log.
 
@@ -68,7 +73,7 @@ We read these pages on 23 December 2026, some of them as copies stored in the we
 
 ### A sentence for your working papers
 
-"On [date] we compared log [log ID] with the receipts that Headless Oracle's Witness holds for it. Entries 1 to [N] are the ones that Witness was shown by [time]. [M] later entries had no receipt. The check doesn't show that the entries are true, or that every action was logged."
+"On [date] we compared log [log ID] with the receipts that Headless Oracle's Witness holds for it. The hash of entries 1 to [N] is the one that Witness signed for by [time]. [M] later entries had no receipt or could not be compared. The check doesn't show that the entries are true, or that every action was logged."
 
 ## 5. What a receipt is, and what it is not
 
@@ -76,10 +81,10 @@ A witness receipt is Headless Oracle's signed statement of what it was shown and
 
 - **Before the first receipt.** Changes made before an entry was covered don't show. Compare the time in an entry with the time of its receipt: that gap is when it could have been changed. If a log's first receipt covers many entries at once, the answer says so.
 - **After the last receipt.** Later entries can still be changed or cut off without a trace.
-- **One history, by our rule.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So an operator can't show you one version and somebody else another, each with receipts. It is Witness that has to keep this rule. Two receipts that contradict each other prove that it didn't, so keep the ones you get.
+- **One history, by our rule.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So an operator can't show you one version and somebody else another, each with receipts under the same ID. It is Witness that has to keep this rule. Two receipts that contradict each other prove that it didn't, so keep the ones you get.
 - **Another log.** A log that the operator never shows you, or one started again under a new ID, isn't covered by the ID you hold.
 - **Independent of the operator, not of us.** Headless Oracle runs Witness and also makes the command. For a log that matters, ask for two keepers that have nothing to do with each other.
-- **The list of receipts isn't signed as a whole.** If Witness left the newest receipt out of its list, that would not show. A missing earlier one would, because the next receipt names it.
+- **The list of receipts isn't signed as a whole.** If Witness left the newest receipt out of its list, that would show only if the operator's file holds it. A missing earlier one shows, because the next receipt names it.
 
 The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`, and in section 12 of [the format](https://github.com/LembaGang/chirindo/blob/main/docs/spec/witness-log-1.md).
 

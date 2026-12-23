@@ -43,7 +43,7 @@ With the Chirindo gate in front of your MCP server, checkpoints come from your r
 ### Verify a receipt
 
 1. **Fetch the receipts from Witness yourself.** Public, no auth: `GET https://api.headlessoracle.com/v1/witness/checkpoints?kid=<thumbprint>&session_id=<id>`. Verifying against a sidecar file trusts the operator who supplied it. Only querying the witness is independent of the operator.
-2. **Take the Witness public key.** Use `public_key` (hex, 32 raw bytes) of the `keys[]` entry in `GET https://api.headlessoracle.com/v5/keys` whose `key_id` equals the receipt's `public_key_id`, and pin it.
+2. **Take the Witness public key.** Use `public_key` (hex, 32 raw bytes) of the `keys[]` entry in `GET https://api.headlessoracle.com/v5/keys` whose `key_id` equals the receipt's `public_key_id`, and pin it. Receipts for logs made with `chirindo witness` (`session_id` starts with `wl1-`) have a key of their own, listed at `GET https://api.headlessoracle.com/v1/witness/keys`.
 3. **Check the signature.** The signed bytes are all receipt fields except `signature`, keys sorted, `JSON.stringify` with no whitespace, UTF-8; the signature is Ed25519, hex.
 4. **Compare the log with the receipts.** In your browser at [/verify](https://headlessoracle.com/verify), or offline with [@headlessoracle/receipt-verify](https://www.npmjs.com/package/@headlessoracle/receipt-verify) and `chirindo verify`. A log shorter than a witnessed count, or different from what Witness saw at that count, fails, and the check names the count where it fails.
 

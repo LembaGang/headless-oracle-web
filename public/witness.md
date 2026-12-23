@@ -12,10 +12,10 @@ npx -y @headlessoracle/chirindo witness agent.log --follow
 
 - A customer, an insurer or an auditor gets the receipts straight from us, not from you.
 - Receipts are tied to the Bitcoin blockchain some hours later, which shows that they existed by then.
-- The whole log can be checked on the checker's own machine, even if our service is gone.
-- Only a hash, a count and what signs them are sent. The log stays with you.
+- The whole log can be checked on the checker's own machine, and from the file you keep even if our service is gone.
+- Only hashes, a count and what signs them are sent. The log stays with you.
 
-Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint covers any number of entries. Paid plans get their own key and quota.
+Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint covers any number of entries. Over a limit, new entries wait for their receipt until 00:00 UTC. Paid plans get their own key and quota.
 
 - [Start free](https://headlessoracle.com/witness#start)
 - [Evidence Starter, $49/month](https://headlessoracle.com/pricing#witness)
@@ -36,7 +36,7 @@ A receipt is Headless Oracle's signed statement of what it was shown and when. I
 
 It does not show that an entry is true, or who holds the log's key. It does not show what was never written to the log, or changes made before an entry had its receipt. It is no sign that the log is still being written.
 
-- **One history for each log.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So the owner can't have one version signed for a customer and another for an insurer. It is Witness that has to keep this rule. One receipt alone can't show that Witness broke it. Two receipts that contradict each other would. A check of the whole log compares it with every receipt that Witness lists, though not with one that it left out.
+- **One history for each log.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So the owner can't have one version signed for a customer and another for an insurer under the same ID. It is Witness that has to keep this rule. One receipt alone can't show that Witness broke it. Two receipts that contradict each other would. A check of the whole log compares it with every receipt that Witness lists or `agent.log.witness` holds. If the newest one were left out of both, that would not show.
 - **A busy log waits.** One log asks for at most 40 receipts at once and then one every three minutes. Every entry still gets covered, but it can wait about three minutes, or longer if the command isn't running, Witness can't be reached or a daily limit is used up. The command says which entries are still waiting.
 - **Free use has daily limits.** They are 600 new checkpoints a UTC day for each log key, more than the command asks for one log, and 1,200 for each network address, with at most 30 logs a day that Witness hasn't seen before. All free users together have a safety limit of 5,000, of which at most 2,500 are for logs first seen that day. Over a limit, new free checkpoints are refused until 00:00 UTC. Your entries are still written, and the next receipt covers them. A paid plan has its own quota.
 - **Bitcoin follows later.** It usually takes some hours. Until then a receipt rests on our word.
@@ -57,8 +57,19 @@ npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
 ```
-[[OUTPUT: the first lines of witness agent.log --follow, with the log ID]]
+agent.log wasn't there, so it was made. Is that the right name?
+Log ID: 31VH8RgAaEd24sMZ093U7QAdUc2rwEDaQU6KnsFvmiA/wl1-aoe5kxdqQdSww0K5nuiIoec0Pj4kDar4s9BJFX52tmk
+Give this ID to whoever may need to check the log (customer, insurer, auditor) today.
+Keep agent.log.witness with the log, and hand both over together. Whoever has them checks with:
+  npx -y @headlessoracle/chirindo witness check agent.log --id 31VH8RgAaEd24sMZ093U7QAdUc2rwEDaQU6KnsFvmiA/wl1-aoe5kxdqQdSww0K5nuiIoec0Pj4kDar4s9BJFX52tmk
+Back up the folder .witness/agent.log: it holds the log's keys. Without it this record ends.
+Watching agent.log. Every new entry gets a receipt. Stop with Ctrl+C.
+entry 1: receipt signed 2026-12-23T08:00:03.773Z
+entry 2: receipt signed 2026-12-23T08:00:10.738Z
+entry 3: receipt signed 2026-12-23T08:00:12.740Z
 ```
+
+This is what release 0.8.0 printed on 23 December 2026 against a test copy of the service, so the live Witness doesn't know the log IDs on this page. The three entries are those of [this example](https://headlessoracle.com/prove-agent-log#example). If your log has entries already, it says first that nothing vouches for them so far.
 
 It watches the log and gets a receipt for each new entry. Beside the log it keeps a file, `agent.log.witness`, with the receipts and what a checker needs to compare them with the entries.
 
@@ -78,7 +89,7 @@ Send that ID, today, to whoever may need to check the log one day: a customer, a
 npx -y @headlessoracle/chirindo witness mcp /full/path/to/agent.log
 ```
 
-The agent gets these tools: [[OUTPUT: the names of the tools, from tools/list]].
+The agent gets five tools: `record_action`, `check_log`, `get_receipt`, `get_log_id` and `make_evidence`.
 
 ### Before a step that must not go unrecorded
 
@@ -92,14 +103,17 @@ Exit code 0 means that the entry has its receipt, so the refund can go out. Exit
 
 An agent that uses the MCP server, or code that uses the Node library, gets its receipts without `--follow`. For `--follow` there is [a ready systemd unit and a container recipe](https://github.com/LembaGang/chirindo/tree/main/examples/keep-running). A second `--follow` on the same log waits, and takes over when the first one stops.
 
-Keep three things on a disk that lasts: the log, `agent.log.witness`, and the folder `.witness`. The folder holds the log's private key. Back it up and never hand it over. Without it the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers.
+Keep three things on a disk that lasts: the log, `agent.log.witness`, and the folder `.witness`. The folder holds the log's private key. Back it up and never hand it over. Without it the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers. If it is lost, `npx -y @headlessoracle/chirindo witness successor --lost-key agent.log agent-2.log` goes on in a new log that names the old one, and a check says that nothing signed confirms that.
 
 ### If the log is split into several files
 
-Rotate by renaming the file, not by copying and emptying it, which can lose lines. While the command runs, it reads the renamed file to its end and goes on with the new one. A checker names all the files, oldest first. If the older ones are gone, the newer ones can still be checked by themselves:
+Rotate by renaming the file, not by copying and emptying it, which can lose lines. While the command runs, it reads the renamed file to its end and goes on with the new one. A checker names all the files, oldest first. If the older ones are gone, the newer ones can still be checked by themselves. For a log that was split after entry 500, with only the newer file given, the check prints:
 
 ```
-[[OUTPUT: witness check of only the newest file of a rotated log, entries 501 to 900]]
+UNCHANGED: entries 501 to 900. Entries 1 to 500 are not in the files you gave and were not compared.
+Entries 501 to 900 were on record by 2026-12-23T08:01:01.384Z. 2 receipts.
+One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
+Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
 ```
 
 ### Personal data: keep it out of the log
@@ -126,17 +140,20 @@ npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>
 ```
 
 ```
-[[OUTPUT: witness check, unchanged, with some later entries not covered yet]]
+UNCHANGED through entry 3 of 5. 2 entries NOT COVERED: nobody outside vouches for them.
+Entries 1 to 3 were on record by 2026-12-23T08:00:12.740Z. 3 receipts.
+One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
+Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
 ```
 
-The command finds `agent.log.witness` by itself and asks Witness for the receipts. A doctored file can't make a changed log read as unchanged.
+Here the command that gets the receipts was stopped after the third entry. The check finds `agent.log.witness` by itself and asks Witness for the receipts. A doctored file can't make a changed entry read as unchanged. At most it keeps entries out of the comparison, and then the exit code is never 0. So compare the last entry number in the first lines with the end of the log.
 
-- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered.
+- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered, or that the record goes on after what could be compared.
 - `CHANGED`: an entry was edited, removed, added or moved after Witness saw it.
 - `SHORTER`: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.
 - `NOT CHECKED`: it says nothing about the log. Without `agent.log.witness`, for example, the entries can't be compared.
 
-Each answer has [an exit code of its own](https://headlessoracle.com/auditors#exit-codes). Add `--bitcoin` to compare the receipts with the Bitcoin block they are tied to. A receipt from the last hours has no Bitcoin proof yet, and the answer says so. That isn't a finding against the log.
+Scripts can go by [the exit code](https://headlessoracle.com/auditors#exit-codes). Add `--bitcoin` to compare the receipts with the Bitcoin block they are tied to. A receipt from the last hours has no Bitcoin proof yet, and the answer says so. That isn't a finding against the log.
 
 ### To show one entry and not the others
 
@@ -146,20 +163,23 @@ npx -y @headlessoracle/chirindo witness verify entry-2.json
 ```
 
 ```
-[[OUTPUT: witness verify of a receipt that holds its entry]]
+VALID: this entry was number 2 in log 31VH8RgAaEd24sMZ093U7QAdUc2rwEDaQU6KnsFvmiA/wl1-aoe5kxdqQdSww0K5nuiIoec0Pj4kDar4s9BJFX52tmk. The witness signed for it on 2026-12-23T08:00:10.738Z.
+The entry: {"at":"2026-12-23T08:00:10Z","order":"A-1042","step":"refund approved","amount":"98.00","currency":"USD","reason":"both items"}
+It holds no Bitcoin block yet, so it rests on the witness's signature.
+Before signing, the witness checked that these 2 entries extend the 1 it had signed for before: one history, for whoever trusts the witness. A second version signed against that rule would show when the whole log is checked: chirindo witness check <log> --id <log ID>.
 ```
 
-The file holds that one entry, its number and its receipt. The other entries stay with you. To leave out the entry's text as well: [[OUTPUT: the exact flag that seals a receipt]]. Whoever gets the file should compare the log ID in it with the one they were given on the first day.
+The file holds that one entry, its number and its receipt. The other entries stay with you. To leave out the entry's text as well, add `--sealed` to the first command. Such a receipt shows that some entry had this number by then, and not what it says. Whoever gets the file should compare the log ID in it with the one they were given on the first day.
 
 ### If our service is ever gone
 
-The log can still be checked, from `agent.log.witness`. While the command runs, it adds the receipts to that file and, some hours later, their Bitcoin proofs. Then this check needs only the log, that file and the ID:
+The log can still be checked, from `agent.log.witness`. While the command runs, it adds the receipts to that file and, every few hours, a Bitcoin proof that covers every entry up to its number. `npx -y @headlessoracle/chirindo witness evidence agent.log` adds the newest one. This check needs only the log, that file and the ID, and with `--bitcoin` it asks two public block explorers:
 
 ```sh
-[[OUTPUT: the exact offline check command]]
+npx -y @headlessoracle/chirindo witness check agent.log --id <log ID> --offline --bitcoin
 ```
 
-This is weaker in one way: if the owner left out the newest receipts, that would not show. That is why it ends with an exit code of its own and never with 0. While Witness can be reached, check with it.
+This is weaker in two ways: it would not show that the owner left out the newest receipts, or that our signing key was replaced since. That is why it never ends with 0, and with 7 when it finds no fault. While Witness can be reached, check with it.
 
 ## The other way: a gate that writes the log
 
