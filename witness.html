@@ -106,6 +106,11 @@
     },
     {
       "@type": "Question",
+      "name": "Can I erase an entry later?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can take out what one entry said, and every other entry can still be checked. A check of the log then begins with ERASED and names the entry, so it never passes for an untouched log. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to keep personal details in a file of their own and to put only a hash of them, made with a random value, into the log. We don't say that this satisfies any law." }
+    },
+    {
+      "@type": "Question",
       "name": "What does it cost?",
       "acceptedAnswer": { "@type": "Answer", "text": "Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint covers any number of entries. Paid plans get their own key and quota." }
     }
@@ -152,7 +157,7 @@
   <p class="kicker">Chirindo Witness</p>
   <h1>Agent logs your auditor can check without trusting you.</h1>
   <div class="lede">
-    <p>An independent third party for your AI agent's audit log. While one command runs beside the log, each new entry gets a signed receipt from us: normally within seconds, or within about three minutes when the log is busy. The receipts cover what each entry says and its number, so if one is later changed, removed or moved, a check of the whole log shows it.</p>
+    <p>Witness is an independent third party for your AI agent's audit log. While one command runs beside the log, each new entry gets a signed receipt from us: normally within seconds, or within about three minutes when the log is busy. The receipts cover what each entry says and its number, so if one is later changed, removed or moved, a check of the whole log shows it.</p>
   </div>
   <div class="code-block" style="margin-top:24px">
         <div class="code-head"><span>shell, beside any log with one entry per line</span><button type="button" class="copy" data-copy="code-first">Copy</button></div>
@@ -260,7 +265,7 @@
       <div class="limits" id="limits">
         <h3>What a receipt shows, and what it doesn't</h3>
         <p>A receipt is Headless Oracle's signed statement of what it was shown and when. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then.</p>
-        <p>It does not show that an entry is true, or who holds the log's key. It does not show what was never written to the log, or changes made before an entry had its receipt. It is no sign that the log is still being written.</p>
+        <p>It does not show that an entry is true, or who holds the log's key. It does not show what was never written to the log, or changes made before an entry had its receipt. It is no sign that the log is still being written, but anyone with the log ID can <a href="/witness#quiet">ask how old the newest one is</a>.</p>
         <ul>
           <li><strong>One history for each log.</strong> Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So the owner can't have one version signed for a customer and another for an insurer under the same ID. It is Witness that has to keep this rule. One receipt alone can't show that Witness broke it. Two receipts that contradict each other would. A check of the whole log compares it with every receipt that Witness lists or <code>agent.log.witness</code> holds. If the newest one were left out of both, that would not show.</li>
           <li><strong>A busy log waits.</strong> One log asks for at most 40 receipts at once and then one every three minutes. Every entry still gets covered, but it can wait about three minutes, or longer if the command isn't running, Witness can't be reached or a daily limit is used up. The command says which entries are still waiting.</li>
@@ -268,7 +273,7 @@
           <li><strong>Bitcoin follows later.</strong> It usually takes some hours. Until then a receipt rests on our word.</li>
           <li><strong>A log can be started again under a new ID.</strong> Such a log starts with no receipts. So give the log ID to whoever may check the log on the first day.</li>
           <li><strong>It doesn't show which agent wrote an entry.</strong> All programs that write one log share its key. If that matters, give each agent a log of its own.</li>
-          <li><strong>Personal data can't be taken out later.</strong> Erase a name from an entry, and the log reads <code>CHANGED</code> for ever. <a href="/witness#personal-data">Keep such details out of the log</a> from the start.</li>
+          <li><strong>Erasing an entry always shows.</strong> You can <a href="/witness#erase">take out what an entry said</a>, and every other entry can still be checked. A check of the log then says <code>ERASED</code> and names the entry. It can't reach copies that somebody already has, so <a href="/witness#personal-data">keep personal details out of the log</a> from the start.</li>
           <li><strong>The log ID opens the list of receipts.</strong> Whoever has it can read how many entries the log had, when, and how often it got a receipt, and can go on watching. The ID is also in every receipt. They can't read an entry, or confirm a guess at one. Whoever has the file <code>agent.log.witness</code> can test guesses at the entries it covers, so treat it like the log.</li>
           <li><strong>Witness is one company,</strong> and the same company makes the command. For a log that matters, use two keepers that have nothing to do with each other. Then neither can be leaned on, fail or disappear alone.</li>
         </ul>
@@ -352,7 +357,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
       </div>
       <h3 class="step-title" id="personal-data" style="margin-top:32px">Personal data: keep it out of the log</h3>
       <div class="prose">
-        <p>A customer may ask you to erase their name, and the log can't forget it without reading <code>CHANGED</code>. So keep the details in your own database, together with a random value, and put only a hash of the two into the log:</p>
+        <p>A customer may ask you to erase their name. You can <a href="/witness#erase">erase an entry</a>, but every check says so from then on. If you plan ahead, you don't need that: keep the details in your own database, together with a random value, and put only a hash of the two into the log:</p>
       </div>
       <div class="code-block">
         <div class="code-head"><span>personal.mjs</span><button type="button" class="copy" data-copy="code-personal">Copy</button></div>
@@ -364,7 +369,39 @@ console.log("in your database:", { id: "c-81", salt, details });
 console.log("in the log:", JSON.stringify({ step: "refund approved", amount: "49.00", details_sha256 }));</code></pre>
       </div>
       <div class="prose">
-        <p>If there is a dispute, you show the details and the random value, and anybody can work out the hash and find it in the log. If the customer asks to be erased, delete both. What is left in the log says nothing about them, as long as nothing else in the entry does. Use a new random value for each entry. Without one, a name could be guessed from its hash. Whether this meets the law that applies to you is a question for whoever advises you on data protection.</p>
+        <p>If there is a dispute, you show the details and the random value, and anybody can work out the hash and find it in the log. If the customer asks to be erased, delete both. The log stays as it is and still reads <code>UNCHANGED</code>, and what is left in it says nothing about them, as long as nothing else in the entry does. Use a new random value for each entry. Without one, a name could be guessed from its hash. Backups and copies of the database keep what they have. We don't say that this satisfies any law: ask whoever advises you on data protection. <a href="https://github.com/LembaGang/chirindo/tree/main/examples/witness-details">A small script</a> does the same with a file in place of the database.</p>
+      </div>
+      <h3 class="step-title" id="erase" style="margin-top:32px">If an entry has to go: erasing it</h3>
+      <div class="prose">
+        <p>You can take the content of a single entry out of your log, for example a customer's name or a password that was logged by mistake. Every other entry can still be checked against the receipts. Stop the program that writes the log and <code>--follow</code>, and run:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-erase">Copy</button></div>
+<pre id="code-erase"><code>npx -y @headlessoracle/chirindo witness erase agent.log 12
+npx -y @headlessoracle/chirindo witness erase agent.log 12 --reason request --yes</code></pre>
+      </div>
+      <div class="prose">
+        <p>The first line only shows what would go. The second does it, also in older files of the log that stand beside it, and there is no way back. The reason is one of <code>request</code>, <code>retention</code>, <code>mistake</code> and <code>other</code>, and can be left out. In place of the entry there is then a line, signed with the log's key, that says that it was erased, and a new entry at the end of the log announces it. For a log of 40 entries whose entry 12 held a customer's name, a check printed this afterwards, with exit code 12, in a test on 23 December 2026 against a copy of the service:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>what it prints</span></div>
+<pre><code>ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
+Entries 1 to 41 were on record by 2026-12-23T09:04:34.396Z. 5 receipts.
+The first 11 entries were first seen on 2026-12-23T09:03:59.733Z; earlier changes wouldn't show.
+Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-23T09:04:34.396Z and not yet at 2026-12-23T09:04:14.726Z.
+What an erased entry said can't be checked any more; that some entry stood there by then can. Whoever holds a receipt for it with the entry in it, or an older copy of the log and its proof file, can still show what it said. An erasure is signed with the log's key: it is the word of whoever holds that key.
+One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
+Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.</code></pre>
+      </div>
+      <div class="prose">
+        <p>So the log never passes for an untouched one. If something else was changed as well, the answer is <code>CHANGED</code> and names the erased entry too. Know this before you count on it:</p>
+        <ul>
+          <li><strong>It can't reach copies.</strong> Whoever already has an older copy of the log with its <code>agent.log.witness</code>, or a receipt with that entry in it, can still show what it said. That includes your own backups. Whoever has only the older <code>agent.log.witness</code> can still test guesses at the entry.</li>
+          <li><strong>The reason is your word.</strong> A check shows that an entry was erased, and between which two receipts that came on record. It can't show what the entry said, or whether the reason is true.</li>
+          <li><strong>It needs the log's private folder,</strong> and the entry must have its receipt already. The lines that announce an erasure, or that end one log and open the next, can't be erased.</li>
+          <li><strong>If the log's keys come from a secret of your own,</strong> whoever has that secret can still test guesses. <a href="https://github.com/LembaGang/chirindo#taking-an-entrys-content-out">The README says what to do then</a>.</li>
+        </ul>
+        <p>We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.</p>
       </div>
       <h3 class="step-title" id="auditor" style="margin-top:32px">What to hand over when there is a question</h3>
       <div class="prose">
@@ -387,9 +424,33 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <li><code>UNCHANGED</code>: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered, or that the record goes on after what could be compared.</li>
           <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it.</li>
           <li><code>SHORTER</code>: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.</li>
+          <li><code>ERASED</code>: the log's owner took out what some entries said. The answer counts and names them, and the others were compared as usual.</li>
           <li><code>NOT CHECKED</code>: it says nothing about the log. Without <code>agent.log.witness</code>, for example, the entries can't be compared.</li>
         </ul>
         <p>Scripts can go by <a href="/auditors#exit-codes">the exit code</a>. Add <code>--bitcoin</code> to compare the receipts with the Bitcoin block they are tied to. A receipt from the last hours has no Bitcoin proof yet, and the answer says so. That isn't a finding against the log.</p>
+      </div>
+      <h3 class="step-title" id="quiet" style="margin-top:32px">To notice that the receipts stopped</h3>
+      <div class="prose">
+        <p>If a log simply stops, a check finds nothing wrong with it. So whoever relies on the log can ask how old the newest receipt is, with the log ID alone. Let a timer of your own run this, every six hours for example:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-quiet">Copy</button></div>
+<pre id="code-quiet"><code>npx -y @headlessoracle/chirindo witness check --id &lt;log ID&gt; --max-age 24h</code></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>what it prints</span></div>
+<pre><code>QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-23T09:04:34.396Z. Either nothing was logged, or the program that gets the receipts stopped.
+The witness holds 5 receipts for entries 1 to 41, from 2026-12-23T09:03:59.733Z to 2026-12-23T09:04:34.396Z. No log was given, so nothing was compared.</code></pre>
+      </div>
+      <div class="prose">
+        <p>That is from a test log that had been left alone, with <code>15m</code> allowed in place of <code>24h</code>. Exit code 9 means that no receipt came for longer than you allow, 0 that one did, and 3 that Witness couldn't be asked. A program that stopped and an agent that had nothing to do look the same here. So let something write an entry now and then, once a day for example:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-heartbeat">Copy</button></div>
+<pre id="code-heartbeat"><code>npx -y @headlessoracle/chirindo witness record agent.log '{"heartbeat":true}'</code></pre>
+      </div>
+      <div class="prose">
+        <p>We send no alerts. The README has <a href="https://github.com/LembaGang/chirindo#noticing-that-the-receipts-stopped">a line for cron that sends you a mail</a>.</p>
       </div>
       <h3 class="step-title" id="one-entry" style="margin-top:32px">To show one entry and not the others</h3>
       <div class="code-block">
@@ -494,6 +555,8 @@ npx -y @headlessoracle/chirindo verify .gate/sessions/&lt;session-id&gt;.jsonl -
         <p>Your entries never leave your machine. Witness gets a count, one hash, an ID, a time, a public key and a signature, a few more hashes that show that the log only grew, and, as with any request, your network address.</p>
         <h3 class="step-title" style="margin-top:28px">Can the log still be checked if the service is gone?</h3>
         <p>Yes, from the file that the command keeps beside the log. It holds the receipts and the Bitcoin proofs saved so far, and the whole log can be checked with it on anybody's own machine. If the newest receipts were left out of the file, that would not show.</p>
+        <h3 class="step-title" style="margin-top:28px">Can I erase an entry later?</h3>
+        <p>Yes. You can take out what one entry said, and every other entry can still be checked. A check of the log then begins with ERASED and names the entry, so it never passes for an untouched log. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to keep personal details in a file of their own and to put only a hash of them, made with a random value, into the log. We don't say that this satisfies any law.</p>
         <h3 class="step-title" style="margin-top:28px">What does it cost?</h3>
         <p>Free, with no account, for any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint covers any number of entries. Paid plans get their own key and quota.</p>
       </div>

@@ -57,7 +57,7 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Run the check yourself",
-          "text": "Run: npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>. The command gets the receipts from Witness itself and answers UNCHANGED, CHANGED, SHORTER or NOT CHECKED."
+          "text": "Run: npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>. The command gets the receipts from Witness itself and answers UNCHANGED, ERASED, CHANGED, SHORTER or NOT CHECKED."
         },
         {
           "@type": "HowToStep",
@@ -110,7 +110,7 @@
   <p class="kicker">For auditors and insurers</p>
   <h1>How to check that an AI agent's logs are intact: a guide for auditors and insurers</h1>
   <div class="lede">
-    <p>An AI agent's audit log is kept by the company that runs the agent. On its own, the file can't tell you whether it reads today as it did on the day. You need something to compare it with that the operator doesn't control. This page says what to ask for, how to check it yourself, how it fits AIUC-1, SOC 2 and the EU AI Act, and what the answer doesn't show.</p>
+    <p>Compare the log with something that the operator doesn't control: receipts from an outside witness, or hashes of the log that you were sent at the time. On its own the file can't tell you whether it reads today as it did on the day, because the company that runs the agent keeps it. If you were given a log ID, <a href="/auditors#log-id">one command</a> checks the log. If not, <a href="/auditors#ask-for">this is what to ask for</a>. Below that: how a check fits AIUC-1, SOC 2 and the EU AI Act, and what it doesn't show.</p>
   </div>
 </div>
 
@@ -155,9 +155,11 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
             <tr><td>5</td><td data-label="Answer"><code>UNCHANGED</code> up to an entry</td><td data-label="What it means for you">Some entries have no receipt yet, or were not in the files you gave. Nothing vouches for those: treat them as the operator's word. If the answer says that the record goes on to a later entry, Witness saw more than you could compare. Ask the operator for the log and <code>agent.log.witness</code> up to that entry.</td></tr>
             <tr><td>7</td><td data-label="Answer"><code>UNCHANGED</code>, Witness not asked</td><td data-label="What it means for you">The check ran offline, on the receipts that the operator kept. It would not show that the newest ones were left out, or that our signing key was replaced since.</td></tr>
             <tr><td>8</td><td data-label="Answer"><code>UNCHANGED</code>, Bitcoin proof overdue</td><td data-label="What it means for you">A receipt is older than 48 hours and still has no Bitcoin proof. Ask us why. It isn't a finding against the log.</td></tr>
-            <tr><td>10</td><td data-label="Answer"><code>CHANGED</code></td><td data-label="What it means for you">An entry was edited, removed, added or moved after Witness saw it, or the operator signed a wrong key for reading the log. The answer names the entry, or the span where it is. Both are for the operator to answer.</td></tr>
+            <tr><td>10</td><td data-label="Answer"><code>CHANGED</code></td><td data-label="What it means for you">An entry was edited, removed, added or moved after Witness saw it, or the operator signed a wrong key for reading the log. The answer names the entry, or the span where it is. Both are for the operator to answer. If an entry was erased since your copy was made, the answer says so: ask for the log as it is now. An entry that was erased without an entry that announces it counts as changed too.</td></tr>
             <tr><td>11</td><td data-label="Answer"><code>SHORTER</code></td><td data-label="What it means for you">Witness saw more entries than you were given. Either your copy is older than the last receipt, or the end was cut off, or the log went on elsewhere under the same ID. Ask for a fresh copy. If it is still shorter, ask where the missing entries are.</td></tr>
+            <tr><td>12</td><td data-label="Answer"><code>ERASED</code></td><td data-label="What it means for you">The operator took out what some entries said. The answer names them, the reason given if there is one, and the two receipts between which it came on record. The other entries were compared, and are what Witness saw as far as the answer says. Ask why, and see <a href="/auditors#erased">below</a>.</td></tr>
             <tr><td>6</td><td data-label="Answer"><code>NOT CHECKED</code>, or <code>UNCHANGED only through</code> an entry</td><td data-label="What it means for you"><code>agent.log.witness</code> is missing, belongs to another log, or ends before entries that you were given and that Witness signed for. The answer says which entries could not be compared: treat those as unproven. Ask the operator for the whole file.</td></tr>
+            <tr><td>9</td><td data-label="Answer"><code>QUIET</code></td><td data-label="What it means for you">Only when you ask with <code>--max-age</code>: no receipt came for longer than you allow, or Witness holds none for that log ID. An operator's program that stopped and an agent that had nothing to do look the same. See <a href="/auditors#quiet">below</a>.</td></tr>
             <tr><td>3</td><td data-label="Answer"><code>NOT CHECKED</code></td><td data-label="What it means for you">Witness couldn't be reached. Try again later.</td></tr>
             <tr><td>4</td><td data-label="Answer">A fault, named in the first lines</td><td data-label="What it means for you">A file, a receipt or a key can't be used, a receipt is missing, or Witness left one out or contradicts itself. If <code>UNCHANGED</code> stands below that, it is only about what could be compared. Ask whoever the first lines name.</td></tr>
             <tr><td>2</td><td data-label="Answer"><code>NOT CHECKED</code>, or no answer</td><td data-label="What it means for you">Witness holds no receipt for that log ID, or the command wasn't given in the right form. Compare the ID with the message you were sent. If it is right, nothing vouches for the log.</td></tr>
@@ -165,7 +167,40 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         </table>
       </div>
       <div class="prose">
-        <p>If several apply, the most serious one counts, in this order: 10, 11, 4, 6, 3, 5, 8, 7, 0. <code>NOT CHECKED</code> never says anything about the log.</p>
+        <p>If several apply, the most serious one counts, in this order: 10, 11, 12, 4, 6, 3, 9, 5, 8, 7, 0. <code>NOT CHECKED</code> never says anything about the log.</p>
+      </div>
+      <h3 class="step-title" id="erased" style="margin-top:32px">If entries were erased</h3>
+      <div class="prose">
+        <p>An operator can take out what an entry said, for example because a customer asked for their name to be erased. Every other entry can still be checked. A test log of 40 entries, whose entry 12 was erased, gave this answer. Entry 41 is the one that announces it:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>what it prints</span></div>
+<pre><code>ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
+Entries 1 to 41 were on record by 2026-12-23T09:04:34.396Z. 5 receipts.
+The first 11 entries were first seen on 2026-12-23T09:03:59.733Z; earlier changes wouldn't show.
+Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-23T09:04:34.396Z and not yet at 2026-12-23T09:04:14.726Z.
+What an erased entry said can't be checked any more; that some entry stood there by then can. Whoever holds a receipt for it with the entry in it, or an older copy of the log and its proof file, can still show what it said. An erasure is signed with the log's key: it is the word of whoever holds that key.
+One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
+Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.</code></pre>
+      </div>
+      <div class="prose">
+        <p>An operator could also erase what they would rather not show. The check can't tell, so ask for the reason in writing, and whether anybody still holds the entry. Whoever has a receipt with that entry in it, or an older copy of the log with its <code>agent.log.witness</code>, can still show what it said. So keep the copies that you were given. We don't say that erasing an entry this way satisfies any law.</p>
+      </div>
+      <h3 class="step-title" id="quiet" style="margin-top:32px">To notice that a log went quiet</h3>
+      <div class="prose">
+        <p>If the log simply stops, a check finds nothing wrong with it. While the cover or the audit period runs, let a timer of your own ask for the age of the newest receipt. The log ID is enough, and you don't need the log:</p>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-quiet">Copy</button></div>
+<pre id="code-quiet"><code>npx -y @headlessoracle/chirindo witness check --id &lt;log ID&gt; --max-age 24h</code></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><span>what it prints</span></div>
+<pre><code>QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-23T09:04:34.396Z. Either nothing was logged, or the program that gets the receipts stopped.
+The witness holds 5 receipts for entries 1 to 41, from 2026-12-23T09:03:59.733Z to 2026-12-23T09:04:34.396Z. No log was given, so nothing was compared.</code></pre>
+      </div>
+      <div class="prose">
+        <p>That is from a test log that had been left alone, with <code>15m</code> allowed in place of <code>24h</code>. Exit code 0 means that a receipt came within that time, 3 that Witness couldn't be asked. Agree with the operator that something writes an entry at least once a day. Otherwise a quiet day says nothing. We send no alerts.</p>
       </div>
     </div>
   </div>
@@ -182,13 +217,15 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <li>The log ID, in a message that leaves a date with you. Keep it yourself. A log started again under a new ID starts with no receipts, and only the old ID shows that there was another.</li>
           <li>What the log is for: which agent, which actions, since when, and whether there was an earlier log.</li>
           <li>Whether several agents write to the same log. Its receipts don't show which of them wrote an entry. Each needs a log of its own if that matters.</li>
-          <li>How personal data is kept out of it, since <a href="/witness#personal-data">an entry can't be erased later</a> without the log reading <code>CHANGED</code>.</li>
+          <li>How often an entry is written at the least, so that you can <a href="/auditors#quiet">notice when the log goes quiet</a>.</li>
+          <li>How <a href="/witness#personal-data">personal data is kept out of it</a>. An entry can be erased later, but then nobody can check any more what it said.</li>
         </ul>
       </div>
       <h3 class="step-title" style="margin-top:32px">After a claim or a dispute</h3>
       <div class="prose">
         <ul>
           <li>All files of the log and <code>agent.log.witness</code>, as they are now.</li>
+          <li>For every entry that was erased: when, why, and who still holds a copy or a receipt of it.</li>
           <li>The records that others keep: the bank's or payment provider's statement, the customer's own messages. A log shows what the agent wrote down, not what happened.</li>
           <li>For one action only: <a href="/witness#one-entry">that entry with its own receipt</a>, when the rest of the log is private.</li>
         </ul>
@@ -211,7 +248,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <thead><tr><th scope="col">Rule book</th><th scope="col">What it asks</th><th scope="col">What a check against outside receipts gives you</th></tr></thead>
           <tbody>
             <tr><td><strong>AIUC-1, control E015</strong> (log model activity)</td><td data-label="What it asks">The control is mandatory. Its item E015.4, log integrity protection, stands under "May include", so it is optional. The <a href="https://standard.aiuc-1.com/accountability/log-model-activity">standard's page</a> speaks of logs that are "tamper-evident and independently verifiable", in which "gaps, omissions, and reordering are detectable". As evidence it accepts, for example, write-once storage, hashes of the entries, append-only database settings or the features of a log platform.</td><td data-label="What a check against outside receipts gives you">Evidence that may support E015.4: changed, missing and moved entries show, and you verify it yourself. An outside witness is not required, and a customer can meet the item without one.</td></tr>
-            <tr><td><strong>SOC 2</strong></td><td data-label="What it asks">When an auditor relies on information that the client's own system produced, they need evidence that it is complete and accurate, as <a href="https://forvismazars.us/forsights/2026/04/ipe-readiness-in-soc-examinations">an audit firm's guide of April 2026</a> explains with reference to the AICPA's and PCAOB's standards.</td><td data-label="What a check against outside receipts gives you">Evidence on one part of that: the entries up to a number are the ones that were there at a time, and none was taken out since. It doesn't show that every action was logged. That guide doesn't name an outside witness, and we don't say that SOC 2 asks for one.</td></tr>
+            <tr><td><strong>SOC 2</strong></td><td data-label="What it asks">When an auditor relies on information that the client's own system produced, they need evidence that it is complete and accurate, as <a href="https://forvismazars.us/forsights/2026/04/ipe-readiness-in-soc-examinations">an audit firm's guide of April 2026</a> explains with reference to the AICPA's and PCAOB's standards.</td><td data-label="What a check against outside receipts gives you">Evidence on one part of that: the entries up to a number are the ones that were there at a time, and none was taken out since without the check showing it. It doesn't show that every action was logged. That guide doesn't name an outside witness, and we don't say that SOC 2 asks for one.</td></tr>
             <tr><td><strong>EU AI Act</strong></td><td data-label="What it asks"><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12">Article 12</a>: high-risk systems must be able to record events automatically. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26">Article 26(6)</a>: those who use them keep the logs for at least six months. For the systems in Annex III this applies <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113">from 2 December 2027</a>. Neither passage asks for tamper-evidence.</td><td data-label="What a check against outside receipts gives you">More than those two passages ask: a way to see that the logs which were kept are still the ones that were written.</td></tr>
           </tbody>
         </table>
@@ -221,7 +258,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
       </div>
       <h3 class="step-title" style="margin-top:32px">A sentence for your working papers</h3>
       <div class="prose">
-        <p>"On [date] we compared log [log ID] with the receipts that Headless Oracle's Witness holds for it. The hash of entries 1 to [N] is the one that Witness signed for by [time]. [M] later entries had no receipt or could not be compared. The check doesn't show that the entries are true, or that every action was logged."</p>
+        <p>"On [date] we compared log [log ID] with the receipts that Headless Oracle's Witness holds for it. The hash of entries 1 to [N] is the one that Witness signed for by [time]. [M] later entries had no receipt or could not be compared. [K] entries had been erased by the operator. The check doesn't show that the entries are true, or that every action was logged."</p>
       </div>
     </div>
   </div>
@@ -236,7 +273,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         <p>A witness receipt is Headless Oracle's signed statement of what it was shown and when: at <code>received_at</code>, a checkpoint, which is a number of entries and one hash over them, signed with that log's key. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the log's key, or that the records were written at the times they carry.</p>
         <ul>
           <li><strong>Before the first receipt.</strong> Changes made before an entry was covered don't show. Compare the time in an entry with the time of its receipt: that gap is when it could have been changed. If a log's first receipt covers many entries at once, the answer says so.</li>
-          <li><strong>After the last receipt.</strong> Later entries can still be changed or cut off without a trace.</li>
+          <li><strong>After the last receipt.</strong> Later entries can still be changed or cut off without a trace. A receipt is no sign that the log is still being written.</li>
           <li><strong>One history, by our rule.</strong> Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So an operator can't show you one version and somebody else another, each with receipts under the same ID. It is Witness that has to keep this rule. Two receipts that contradict each other prove that it didn't, so keep the ones you get.</li>
           <li><strong>Another log.</strong> A log that the operator never shows you, or one started again under a new ID, isn't covered by the ID you hold.</li>
           <li><strong>Independent of the operator, not of us.</strong> Headless Oracle runs Witness and also makes the command. For a log that matters, ask for two keepers that have nothing to do with each other.</li>

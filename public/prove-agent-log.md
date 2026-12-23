@@ -6,7 +6,7 @@ Published 22 December 2026, last changed 23 December 2026, by Headless Oracle, w
 
 Keep an audit log with one entry for each thing the agent does and, as it grows, give a third party outside your company its fingerprint: how many entries there are, and one hash over all of them. Anyone who gets the log later can work out the fingerprint again, and if an entry up to that number was changed, removed, added or moved since, it no longer matches.
 
-You can do this yourself with two commands and an email, and for many disputes that is enough. This page shows how, what the other ways add, when each is enough, and what none of them can show.
+You can do this yourself with [two commands and an email](https://headlessoracle.com/prove-agent-log#yourself), and for many disputes that is enough. A witness service does it with [one command](https://headlessoracle.com/prove-agent-log#now) that keeps running. This page shows both, what the other ways add, when each is enough, and what none of them can show.
 
 ## Why the log alone isn't enough
 
@@ -21,7 +21,7 @@ Both show only against something that you don't control. That is what "tamper-ev
 
 ## Do it yourself: two commands and an email
 
-1. **Write one entry per line, and only ever add.** Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider.
+1. **Write one entry per line, and only ever add.** Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider. Leave out names and addresses: [an entry is hard to take back](https://headlessoracle.com/prove-agent-log#erase).
 2. **Take the fingerprint.** The first command counts the entries. Put that number in place of `3` in the second. On a Mac, use `shasum -a 256` for `sha256sum`.
 
 ```sh
@@ -160,9 +160,28 @@ The command asks Witness for the receipts itself. A wrong or doctored `agent.log
 - `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet, or that the record goes on after what could be compared.
 - `CHANGED`: an entry was edited, removed, added or moved after Witness saw it.
 - `SHORTER`: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.
+- `ERASED`: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.
 - `NOT CHECKED`: the check couldn't be made. It says nothing about the log.
 
 Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-codes). Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from [the file you keep](https://headlessoracle.com/witness#gone).
+
+## If an entry has to be erased, or the log goes quiet
+
+**Erasing.** A customer may ask you to erase their name. With a fingerprint of your own, no earlier hash that covers the entry fits any more, and nothing shows whether that was the only change. With Witness you can [take out what one entry said](https://headlessoracle.com/witness#erase), and every other entry can still be checked. The check then begins like this, with exit code 12:
+
+```
+ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
+```
+
+It also says between which two receipts the erasure came on record. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to [keep personal details in a place of their own](https://headlessoracle.com/witness#personal-data) and only a hash of them in the log. Then you can delete them there, and the log still reads `UNCHANGED`. We don't say that this satisfies any law.
+
+**Noticing silence.** A log that simply stops still checks out. If you send fingerprints by email, the other side notices when the emails stop. With Witness they can let a timer ask how old the newest receipt is, with the log ID alone:
+
+```sh
+npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
+```
+
+Exit code 9 and the word `QUIET` mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something [write an entry once a day](https://headlessoracle.com/witness#quiet).
 
 ## What none of this proves
 
@@ -170,6 +189,7 @@ Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-code
 - That nothing changed before an entry was covered, by your email or by a receipt.
 - That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.
 - Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters.
+- Why an entry was erased, or what it said. That is the owner's word.
 - That the outside party is honest. A witness is one company with one key, ours included, and ours is small and new. For a log that matters, use two keepers that have nothing to do with each other.
 
 Proof of this kind may support an audit, a claim or a dispute. What it is worth there is for the auditor, the insurer or the court to say.
@@ -206,7 +226,7 @@ It doesn't have to, because a hash is enough. Witness gets a count, one hash, an
 
 ### What about personal data in the log?
 
-Keep it out. A name in an entry can't be erased later without the log reading as changed. Keep the details elsewhere and put only a hash of them with a random value into the log, as [this recipe](https://headlessoracle.com/witness#personal-data) shows.
+Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as [this recipe](https://headlessoracle.com/witness#personal-data) shows. Then you can delete them there and the log stays as it is. With Witness you can also erase an entry later. Every other entry can still be checked, and the check names the erased one, but copies that somebody already has aren't reached. We don't say that this satisfies any law.
 
 ### Does an unchanged log prove that the agent did what it says?
 

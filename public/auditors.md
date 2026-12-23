@@ -2,7 +2,7 @@
 
 Headless Oracle · https://headlessoracle.com/auditors
 
-An AI agent's audit log is kept by the company that runs the agent. On its own, the file can't tell you whether it reads today as it did on the day. You need something to compare it with that the operator doesn't control. This page says what to ask for, how to check it yourself, how it fits AIUC-1, SOC 2 and the EU AI Act, and what the answer doesn't show.
+Compare the log with something that the operator doesn't control: receipts from an outside witness, or hashes of the log that you were sent at the time. On its own the file can't tell you whether it reads today as it did on the day, because the company that runs the agent keeps it. If you were given a log ID, [one command](https://headlessoracle.com/auditors#log-id) checks the log. If not, [this is what to ask for](https://headlessoracle.com/auditors#ask-for). Below that: how a check fits AIUC-1, SOC 2 and the EU AI Act, and what it doesn't show.
 
 ## 1. If you were given a log ID: one command
 
@@ -33,14 +33,47 @@ If the log was split into several files, name all of them, oldest first. If you 
 | 5 | `UNCHANGED` up to an entry | Some entries have no receipt yet, or were not in the files you gave. Nothing vouches for those: treat them as the operator's word. If the answer says that the record goes on to a later entry, Witness saw more than you could compare. Ask the operator for the log and `agent.log.witness` up to that entry. |
 | 7 | `UNCHANGED`, Witness not asked | The check ran offline, on the receipts that the operator kept. It would not show that the newest ones were left out, or that our signing key was replaced since. |
 | 8 | `UNCHANGED`, Bitcoin proof overdue | A receipt is older than 48 hours and still has no Bitcoin proof. Ask us why. It isn't a finding against the log. |
-| 10 | `CHANGED` | An entry was edited, removed, added or moved after Witness saw it, or the operator signed a wrong key for reading the log. The answer names the entry, or the span where it is. Both are for the operator to answer. |
+| 10 | `CHANGED` | An entry was edited, removed, added or moved after Witness saw it, or the operator signed a wrong key for reading the log. The answer names the entry, or the span where it is. Both are for the operator to answer. If an entry was erased since your copy was made, the answer says so: ask for the log as it is now. An entry that was erased without an entry that announces it counts as changed too. |
 | 11 | `SHORTER` | Witness saw more entries than you were given. Either your copy is older than the last receipt, or the end was cut off, or the log went on elsewhere under the same ID. Ask for a fresh copy. If it is still shorter, ask where the missing entries are. |
+| 12 | `ERASED` | The operator took out what some entries said. The answer names them, the reason given if there is one, and the two receipts between which it came on record. The other entries were compared, and are what Witness saw as far as the answer says. Ask why, and see [below](https://headlessoracle.com/auditors#erased). |
 | 6 | `NOT CHECKED`, or `UNCHANGED only through` an entry | `agent.log.witness` is missing, belongs to another log, or ends before entries that you were given and that Witness signed for. The answer says which entries could not be compared: treat those as unproven. Ask the operator for the whole file. |
+| 9 | `QUIET` | Only when you ask with `--max-age`: no receipt came for longer than you allow, or Witness holds none for that log ID. An operator's program that stopped and an agent that had nothing to do look the same. See [below](https://headlessoracle.com/auditors#quiet). |
 | 3 | `NOT CHECKED` | Witness couldn't be reached. Try again later. |
 | 4 | A fault, named in the first lines | A file, a receipt or a key can't be used, a receipt is missing, or Witness left one out or contradicts itself. If `UNCHANGED` stands below that, it is only about what could be compared. Ask whoever the first lines name. |
 | 2 | `NOT CHECKED`, or no answer | Witness holds no receipt for that log ID, or the command wasn't given in the right form. Compare the ID with the message you were sent. If it is right, nothing vouches for the log. |
 
-If several apply, the most serious one counts, in this order: 10, 11, 4, 6, 3, 5, 8, 7, 0. `NOT CHECKED` never says anything about the log.
+If several apply, the most serious one counts, in this order: 10, 11, 12, 4, 6, 3, 9, 5, 8, 7, 0. `NOT CHECKED` never says anything about the log.
+
+### If entries were erased
+
+An operator can take out what an entry said, for example because a customer asked for their name to be erased. Every other entry can still be checked. A test log of 40 entries, whose entry 12 was erased, gave this answer. Entry 41 is the one that announces it:
+
+```
+ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
+Entries 1 to 41 were on record by 2026-12-23T09:04:34.396Z. 5 receipts.
+The first 11 entries were first seen on 2026-12-23T09:03:59.733Z; earlier changes wouldn't show.
+Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-23T09:04:34.396Z and not yet at 2026-12-23T09:04:14.726Z.
+What an erased entry said can't be checked any more; that some entry stood there by then can. Whoever holds a receipt for it with the entry in it, or an older copy of the log and its proof file, can still show what it said. An erasure is signed with the log's key: it is the word of whoever holds that key.
+One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
+Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
+```
+
+An operator could also erase what they would rather not show. The check can't tell, so ask for the reason in writing, and whether anybody still holds the entry. Whoever has a receipt with that entry in it, or an older copy of the log with its `agent.log.witness`, can still show what it said. So keep the copies that you were given. We don't say that erasing an entry this way satisfies any law.
+
+### To notice that a log went quiet
+
+If the log simply stops, a check finds nothing wrong with it. While the cover or the audit period runs, let a timer of your own ask for the age of the newest receipt. The log ID is enough, and you don't need the log:
+
+```sh
+npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
+```
+
+```
+QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-23T09:04:34.396Z. Either nothing was logged, or the program that gets the receipts stopped.
+The witness holds 5 receipts for entries 1 to 41, from 2026-12-23T09:03:59.733Z to 2026-12-23T09:04:34.396Z. No log was given, so nothing was compared.
+```
+
+That is from a test log that had been left alone, with `15m` allowed in place of `24h`. Exit code 0 means that a receipt came within that time, 3 that Witness couldn't be asked. Agree with the operator that something writes an entry at least once a day. Otherwise a quiet day says nothing. We send no alerts.
 
 ## 3. What to ask the operator for
 
@@ -49,11 +82,13 @@ If several apply, the most serious one counts, in this order: 10, 11, 4, 6, 3, 5
 - The log ID, in a message that leaves a date with you. Keep it yourself. A log started again under a new ID starts with no receipts, and only the old ID shows that there was another.
 - What the log is for: which agent, which actions, since when, and whether there was an earlier log.
 - Whether several agents write to the same log. Its receipts don't show which of them wrote an entry. Each needs a log of its own if that matters.
-- How personal data is kept out of it, since [an entry can't be erased later](https://headlessoracle.com/witness#personal-data) without the log reading `CHANGED`.
+- How often an entry is written at the least, so that you can [notice when the log goes quiet](https://headlessoracle.com/auditors#quiet).
+- How [personal data is kept out of it](https://headlessoracle.com/witness#personal-data). An entry can be erased later, but then nobody can check any more what it said.
 
 ### After a claim or a dispute
 
 - All files of the log and `agent.log.witness`, as they are now.
+- For every entry that was erased: when, why, and who still holds a copy or a receipt of it.
 - The records that others keep: the bank's or payment provider's statement, the customer's own messages. A log shows what the agent wrote down, not what happened.
 - For one action only: [that entry with its own receipt](https://headlessoracle.com/witness#one-entry), when the rest of the log is private.
 
@@ -66,21 +101,21 @@ You can still get most of this. Ask them to send you, every day or at least afte
 | Rule book | What it asks | What a check against outside receipts gives you |
 |---|---|---|
 | **AIUC-1, control E015** (log model activity) | The control is mandatory. Its item E015.4, log integrity protection, stands under "May include", so it is optional. The [standard's page](https://standard.aiuc-1.com/accountability/log-model-activity) speaks of logs that are "tamper-evident and independently verifiable", in which "gaps, omissions, and reordering are detectable". As evidence it accepts, for example, write-once storage, hashes of the entries, append-only database settings or the features of a log platform. | Evidence that may support E015.4: changed, missing and moved entries show, and you verify it yourself. An outside witness is not required, and a customer can meet the item without one. |
-| **SOC 2** | When an auditor relies on information that the client's own system produced, they need evidence that it is complete and accurate, as [an audit firm's guide of April 2026](https://forvismazars.us/forsights/2026/04/ipe-readiness-in-soc-examinations) explains with reference to the AICPA's and PCAOB's standards. | Evidence on one part of that: the entries up to a number are the ones that were there at a time, and none was taken out since. It doesn't show that every action was logged. That guide doesn't name an outside witness, and we don't say that SOC 2 asks for one. |
+| **SOC 2** | When an auditor relies on information that the client's own system produced, they need evidence that it is complete and accurate, as [an audit firm's guide of April 2026](https://forvismazars.us/forsights/2026/04/ipe-readiness-in-soc-examinations) explains with reference to the AICPA's and PCAOB's standards. | Evidence on one part of that: the entries up to a number are the ones that were there at a time, and none was taken out since without the check showing it. It doesn't show that every action was logged. That guide doesn't name an outside witness, and we don't say that SOC 2 asks for one. |
 | **EU AI Act** | [Article 12](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12): high-risk systems must be able to record events automatically. [Article 26(6)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26): those who use them keep the logs for at least six months. For the systems in Annex III this applies [from 2 December 2027](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113). Neither passage asks for tamper-evidence. | More than those two passages ask: a way to see that the logs which were kept are still the ones that were written. |
 
 We read these pages on 23 December 2026, some of them as copies stored in the weeks before. AIUC-1 is updated every quarter, with the next version announced for 15 January 2027, so check the version that applies. We don't claim that any of these bodies has reviewed or endorsed Witness, and a check makes nobody compliant or certified. For an insurance claim, your own policy wording decides what counts.
 
 ### A sentence for your working papers
 
-"On [date] we compared log [log ID] with the receipts that Headless Oracle's Witness holds for it. The hash of entries 1 to [N] is the one that Witness signed for by [time]. [M] later entries had no receipt or could not be compared. The check doesn't show that the entries are true, or that every action was logged."
+"On [date] we compared log [log ID] with the receipts that Headless Oracle's Witness holds for it. The hash of entries 1 to [N] is the one that Witness signed for by [time]. [M] later entries had no receipt or could not be compared. [K] entries had been erased by the operator. The check doesn't show that the entries are true, or that every action was logged."
 
 ## 5. What a receipt is, and what it is not
 
 A witness receipt is Headless Oracle's signed statement of what it was shown and when: at `received_at`, a checkpoint, which is a number of entries and one hash over them, signed with that log's key. It is only as reliable as Headless Oracle and its signing key, except that once it is tied to Bitcoin it is also shown to have existed by then. It does not prove that the records are true, who controls the log's key, or that the records were written at the times they carry.
 
 - **Before the first receipt.** Changes made before an entry was covered don't show. Compare the time in an entry with the time of its receipt: that gap is when it could have been changed. If a log's first receipt covers many entries at once, the answer says so.
-- **After the last receipt.** Later entries can still be changed or cut off without a trace.
+- **After the last receipt.** Later entries can still be changed or cut off without a trace. A receipt is no sign that the log is still being written.
 - **One history, by our rule.** Witness signs a new receipt for a log only if the log extends the last version it signed for that ID, and each receipt names the one before it. So an operator can't show you one version and somebody else another, each with receipts under the same ID. It is Witness that has to keep this rule. Two receipts that contradict each other prove that it didn't, so keep the ones you get.
 - **Another log.** A log that the operator never shows you, or one started again under a new ID, isn't covered by the ID you hold.
 - **Independent of the operator, not of us.** Headless Oracle runs Witness and also makes the command. For a log that matters, ask for two keepers that have nothing to do with each other.

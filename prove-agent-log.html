@@ -124,7 +124,7 @@
       "name": "What about personal data in the log?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Keep it out. A name in an entry can't be erased later without the log reading as changed. Keep the details elsewhere and put only a hash of them with a random value into the log, as this recipe shows."
+        "text": "Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as this recipe shows. Then you can delete them there and the log stays as it is. With Witness you can also erase an entry later. Every other entry can still be checked, and the check names the erased one, but copies that somebody already has aren't reached. We don't say that this satisfies any law."
       }
     },
     {
@@ -181,7 +181,7 @@
     <div class="wrap page-body">
       <div class="doc">
         <p>Keep an audit log with one entry for each thing the agent does and, as it grows, give a third party outside your company its fingerprint: how many entries there are, and one hash over all of them. Anyone who gets the log later can work out the fingerprint again, and if an entry up to that number was changed, removed, added or moved since, it no longer matches.</p>
-        <p>You can do this yourself with two commands and an email, and for many disputes that is enough. This page shows how, what the other ways add, when each is enough, and what none of them can show.</p>
+        <p>You can do this yourself with <a href="/prove-agent-log#yourself">two commands and an email</a>, and for many disputes that is enough. A witness service does it with <a href="/prove-agent-log#now">one command</a> that keeps running. This page shows both, what the other ways add, when each is enough, and what none of them can show.</p>
 
         <h2 id="why">Why the log alone isn't enough</h2>
         <p>Your agent's records are kept by you. A customer, an insurer or an auditor has only your word that they read today as they did on the day.</p>
@@ -194,7 +194,7 @@
 
         <h2 id="yourself">Do it yourself: two commands and an email</h2>
         <ol>
-          <li><strong>Write one entry per line, and only ever add.</strong> Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider.</li>
+          <li><strong>Write one entry per line, and only ever add.</strong> Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider. Leave out names and addresses: <a href="/prove-agent-log#erase">an entry is hard to take back</a>.</li>
           <li><strong>Take the fingerprint.</strong> The first command counts the entries. Put that number in place of <code>3</code> in the second. On a Mac, use <code>shasum -a 256</code> for <code>sha256sum</code>.</li>
         </ol>
         <div class="code-block">
@@ -306,9 +306,21 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <li><code>UNCHANGED</code>: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet, or that the record goes on after what could be compared.</li>
           <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it.</li>
           <li><code>SHORTER</code>: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.</li>
+          <li><code>ERASED</code>: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.</li>
           <li><code>NOT CHECKED</code>: the check couldn't be made. It says nothing about the log.</li>
         </ul>
         <p>Scripts can go by <a href="/auditors#exit-codes">the exit codes</a>. Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from <a href="/witness#gone">the file you keep</a>.</p>
+
+        <h2 id="erase">If an entry has to be erased, or the log goes quiet</h2>
+        <p><strong>Erasing.</strong> A customer may ask you to erase their name. With a fingerprint of your own, no earlier hash that covers the entry fits any more, and nothing shows whether that was the only change. With Witness you can <a href="/witness#erase">take out what one entry said</a>, and every other entry can still be checked. The check then begins like this, with exit code 12:</p>
+<pre><code>ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.</code></pre>
+        <p>It also says between which two receipts the erasure came on record. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to <a href="/witness#personal-data">keep personal details in a place of their own</a> and only a hash of them in the log. Then you can delete them there, and the log still reads <code>UNCHANGED</code>. We don't say that this satisfies any law.</p>
+        <p><strong>Noticing silence.</strong> A log that simply stops still checks out. If you send fingerprints by email, the other side notices when the emails stop. With Witness they can let a timer ask how old the newest receipt is, with the log ID alone:</p>
+        <div class="code-block">
+          <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-quiet">Copy</button></div>
+<pre id="code-quiet"><code>npx -y @headlessoracle/chirindo witness check --id &lt;log ID&gt; --max-age 24h</code></pre>
+        </div>
+        <p>Exit code 9 and the word <code>QUIET</code> mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something <a href="/witness#quiet">write an entry once a day</a>.</p>
 
         <h2 id="limits">What none of this proves</h2>
         <ul>
@@ -316,6 +328,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <li>That nothing changed before an entry was covered, by your email or by a receipt.</li>
           <li>That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.</li>
           <li>Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters.</li>
+          <li>Why an entry was erased, or what it said. That is the owner's word.</li>
           <li>That the outside party is honest. A witness is one company with one key, ours included, and ours is small and new. For a log that matters, use two keepers that have nothing to do with each other.</li>
         </ul>
         <p>Proof of this kind may support an audit, a claim or a dispute. What it is worth there is for the auditor, the insurer or the court to say.</p>
@@ -336,7 +349,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         <h3>Does the outside party get to read the log?</h3>
         <p>It doesn't have to, because a hash is enough. Witness gets a count, one hash, an ID, a time, a public key and a signature, a few more hashes that show that the log only grew, and, as with any request, your network address.</p>
         <h3>What about personal data in the log?</h3>
-        <p>Keep it out. A name in an entry can't be erased later without the log reading as changed. Keep the details elsewhere and put only a hash of them with a random value into the log, as <a href="/witness#personal-data">this recipe</a> shows.</p>
+        <p>Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as <a href="/witness#personal-data">this recipe</a> shows. Then you can delete them there and the log stays as it is. With Witness you can also erase an entry later. Every other entry can still be checked, and the check names the erased one, but copies that somebody already has aren't reached. We don't say that this satisfies any law.</p>
         <h3>Does an unchanged log prove that the agent did what it says?</h3>
         <p>No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log.</p>
 
