@@ -132,7 +132,7 @@
       "name": "Does an unchanged log prove that the agent did what it says?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log."
+        "text": "No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true needs other evidence, such as a bank record or the other party's own log. So does whether something was left out: compare the number of refunds, or of runs, with a list that the agent doesn't write."
       }
     }
   ]
@@ -182,6 +182,7 @@
       <div class="doc">
         <p>Keep an audit log with one entry for each thing the agent does and, as it grows, give a third party outside your company its fingerprint: how many entries there are, and one hash over all of them. Anyone who gets the log later can work out the fingerprint again, and if an entry up to that number was changed, removed, added or moved since, it no longer matches.</p>
         <p>You can do this yourself with <a href="/prove-agent-log#yourself">two commands and an email</a>, and for many disputes that is enough. A witness service does it with <a href="/prove-agent-log#now">one command</a> that keeps running. This page shows both, what the other ways add, when each is enough, and what none of them can show.</p>
+        <p>Know one limit first. All of this shows whether what was written has changed. An action, or a whole run, that was never written down shows in none of it. For that you need <a href="/prove-agent-log#never-logged">a second count</a> that the agent doesn't write, such as the payment provider's list.</p>
 
         <h2 id="why">Why the log alone isn't enough</h2>
         <p>Your agent's records are kept by you. A customer, an insurer or an auditor has only your word that they read today as they did on the day.</p>
@@ -261,6 +262,7 @@ Whoever holds a receipt for that entry, with the entry in it, can show what it s
               <tr><td>What did the entry say on the day?</td><td data-label="What answers it">An unchanged copy of the log, or the entry with its own receipt.</td></tr>
               <tr><td>Was an entry taken out?</td><td data-label="What answers it">The number of entries in the fingerprint or the receipts.</td></tr>
               <tr><td>What did the agent tell the customer?</td><td data-label="What answers it">The message itself: the customer's copy, or an entry written at the time.</td></tr>
+              <tr><td>Did the agent do something that it didn't log?</td><td data-label="What answers it">A second count: the payment provider's list of refunds, or the scheduler's list of runs, compared with the entries.</td></tr>
               <tr><td>Did the money arrive?</td><td data-label="What answers it">The bank's or payment provider's own record, not yours.</td></tr>
               <tr><td>Was 98.00 the right amount?</td><td data-label="What answers it">The shop's refund terms, and a person to apply them.</td></tr>
             </tbody>
@@ -305,10 +307,10 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         <p>The command asks Witness for the receipts itself. A wrong or doctored <code>agent.log.witness</code> can make the answer worse, not better: it can't make a changed entry read as unchanged. The answer begins with one of these:</p>
         <ul>
           <li><code>UNCHANGED</code>: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.</li>
-          <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it, or <code>agent.log.witness</code> belongs to other entries.</li>
-          <li><code>SHORTER</code>: Witness signed for entries that are not in the files, and the answer says which. The copy is older than the last receipt, or its end was cut off, or older files are missing. Ask for the rest.</li>
+          <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it, or <code>agent.log.witness</code> belongs to other entries. The answer names the first span that no longer fits, and says nothing for the entries after it.</li>
+          <li><code>SHORTER</code>: Witness signed for entries that are not in the files, and the answer says for how many. The copy is older than the last receipt, or entries were taken out, or older files are missing, or <a href="/auditors#key">somebody else used the log's key</a>. Ask the owner for the rest.</li>
           <li><code>ERASED</code>: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.</li>
-          <li><code>NOT CHECKED</code>: the check couldn't be made. It says nothing about the log.</li>
+          <li><code>NOT CHECKED</code>: the check couldn't be made, for example because the files were named in the wrong order. It says nothing about the log.</li>
         </ul>
         <p>Scripts can go by <a href="/auditors#exit-codes">the exit codes</a>. Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from <a href="/witness#gone">the file you keep</a>.</p>
 
@@ -321,11 +323,12 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-quiet">Copy</button></div>
 <pre id="code-quiet"><code>npx -y @headlessoracle/chirindo witness check --id &lt;log ID&gt; --max-age 24h</code></pre>
         </div>
-        <p>Exit code 9 and the word <code>QUIET</code> mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something <a href="/witness#quiet">write an entry once a day</a>.</p>
+        <p>Exit code 9 and the word <code>QUIET</code> mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something <a href="/witness#quiet">write an entry once a day</a>, or every 15 minutes with <code>--max-age 1h</code> where the agent handles money.</p>
 
         <h2 id="limits">What none of this proves</h2>
         <ul>
-          <li>That an entry is true, or that everything the agent did was written to the log.</li>
+          <li id="never-logged">That everything was logged. If the agent acted without writing an entry, or a whole run left no log, the log still checks out. Count in a second place and compare: the payment provider's list of refunds, or the scheduler's list of runs.</li>
+          <li>That an entry is true. The times and names in it are its writer's word.</li>
           <li>That nothing changed before an entry was covered, by your email or by a receipt.</li>
           <li>That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.</li>
           <li>Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters, and keep the log's key where they can't read it: whoever has it can <a href="/auditors#key">get a false entry on record</a>.</li>
@@ -352,7 +355,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         <h3>What about personal data in the log?</h3>
         <p>Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as <a href="/witness#personal-data">this recipe</a> shows. Then you can delete them there and the log stays as it is. With Witness you can also erase an entry later. Every other entry can still be checked, and the check names the erased one, but copies that somebody already has aren't reached. We don't say that this satisfies any law.</p>
         <h3>Does an unchanged log prove that the agent did what it says?</h3>
-        <p>No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log.</p>
+        <p>No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true needs other evidence, such as a bank record or the other party's own log. So does whether something was left out: compare the number of refunds, or of runs, with a list that the agent doesn't write.</p>
 
         <h2 id="more">Read more</h2>
         <ul>

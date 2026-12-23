@@ -8,6 +8,8 @@ Keep an audit log with one entry for each thing the agent does and, as it grows,
 
 You can do this yourself with [two commands and an email](https://headlessoracle.com/prove-agent-log#yourself), and for many disputes that is enough. A witness service does it with [one command](https://headlessoracle.com/prove-agent-log#now) that keeps running. This page shows both, what the other ways add, when each is enough, and what none of them can show.
 
+Know one limit first. All of this shows whether what was written has changed. An action, or a whole run, that was never written down shows in none of it. For that you need [a second count](https://headlessoracle.com/prove-agent-log#never-logged) that the agent doesn't write, such as the payment provider's list.
+
 ## Why the log alone isn't enough
 
 Your agent's records are kept by you. A customer, an insurer or an auditor has only your word that they read today as they did on the day.
@@ -104,6 +106,7 @@ The log is one part of the evidence. This is what answers each question in the d
 | What did the entry say on the day? | An unchanged copy of the log, or the entry with its own receipt. |
 | Was an entry taken out? | The number of entries in the fingerprint or the receipts. |
 | What did the agent tell the customer? | The message itself: the customer's copy, or an entry written at the time. |
+| Did the agent do something that it didn't log? | A second count: the payment provider's list of refunds, or the scheduler's list of runs, compared with the entries. |
 | Did the money arrive? | The bank's or payment provider's own record, not yours. |
 | Was 98.00 the right amount? | The shop's refund terms, and a person to apply them. |
 
@@ -159,10 +162,10 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
 The command asks Witness for the receipts itself. A wrong or doctored `agent.log.witness` can make the answer worse, not better: it can't make a changed entry read as unchanged. The answer begins with one of these:
 
 - `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.
-- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries.
-- `SHORTER`: Witness signed for entries that are not in the files, and the answer says which. The copy is older than the last receipt, or its end was cut off, or older files are missing. Ask for the rest.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The answer names the first span that no longer fits, and says nothing for the entries after it.
+- `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many. The copy is older than the last receipt, or entries were taken out, or older files are missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). Ask the owner for the rest.
 - `ERASED`: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.
-- `NOT CHECKED`: the check couldn't be made. It says nothing about the log.
+- `NOT CHECKED`: the check couldn't be made, for example because the files were named in the wrong order. It says nothing about the log.
 
 Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-codes). Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from [the file you keep](https://headlessoracle.com/witness#gone).
 
@@ -182,11 +185,12 @@ It also says between which two receipts the erasure came on record. Whoever alre
 npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 ```
 
-Exit code 9 and the word `QUIET` mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something [write an entry once a day](https://headlessoracle.com/witness#quiet).
+Exit code 9 and the word `QUIET` mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something [write an entry once a day](https://headlessoracle.com/witness#quiet), or every 15 minutes with `--max-age 1h` where the agent handles money.
 
 ## What none of this proves
 
-- That an entry is true, or that everything the agent did was written to the log.
+- That everything was logged. If the agent acted without writing an entry, or a whole run left no log, the log still checks out. Count in a second place and compare: the payment provider's list of refunds, or the scheduler's list of runs.
+- That an entry is true. The times and names in it are its writer's word.
 - That nothing changed before an entry was covered, by your email or by a receipt.
 - That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.
 - Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters, and keep the log's key where they can't read it: whoever has it can [get a false entry on record](https://headlessoracle.com/auditors#key).
@@ -231,7 +235,7 @@ Keep it out if you can. Keep the details elsewhere and put only a hash of them w
 
 ### Does an unchanged log prove that the agent did what it says?
 
-No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true, and whether something was left out, needs other evidence, such as a bank record or the other party's own log.
+No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true needs other evidence, such as a bank record or the other party's own log. So does whether something was left out: compare the number of refunds, or of runs, with a list that the agent doesn't write.
 
 ## Read more
 
