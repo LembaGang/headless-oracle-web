@@ -67,22 +67,22 @@ That matters to the other side. A customer or insurer who deals with ten compani
 An AI agent handles refunds for a shop, which keeps a log for each customer. A customer says that it approved 98.00 and paid 49.00. This is that customer's log on 23 December, one entry per line:
 
 ```
-{"at":"2026-12-23T08:00:03Z","order":"A-1042","step":"refund requested","text":"The lamp arrived broken"}
-{"at":"2026-12-23T08:00:10Z","order":"A-1042","step":"refund approved","amount":"98.00","currency":"USD","reason":"both items"}
-{"at":"2026-12-23T08:00:12Z","order":"A-1042","step":"refund sent","amount":"49.00","currency":"USD","reference":"re_7Q2"}
+{"at":"2026-12-23T14:15:25Z","order":"A-1042","step":"refund requested","text":"The lamp arrived broken"}
+{"at":"2026-12-23T14:15:32Z","order":"A-1042","step":"refund approved","amount":"98.00","currency":"USD","reason":"both items"}
+{"at":"2026-12-23T14:15:34Z","order":"A-1042","step":"refund sent","amount":"49.00","currency":"USD","reference":"re_7Q2"}
 ```
 
 That evening the shop emails its fingerprint, as on every other day:
 
 ```
-3 entries, dde77bbc2c518a58b43fcd7c7df9cf2c10225fedd7326c09eca3143ea7274c9e
+3 entries, eef20160bd908cbb971fb086eed3bab27c49f8efee1fec03919e29705579a5b7
 ```
 
 Later, somebody at the shop edits the second entry so that it says 49.00 and "one of two items". The log looks right. But the customer runs the command on the copy they are given, and gets another hash than the one in the email:
 
 ```sh
 $ head -n 3 agent.log | sha256sum
-d112486e5e0142604c998fc2c9d39a3f95ef622023dad9bb5ab66b4e6678cbb3  -
+f42d1871826402d45ee333584341ddf59c38d288c19fa3db29f453da0e0393ea  -
 ```
 
 So the log was changed after 23 December. If the shop had left it alone, the hashes would match, and its own log would show that 98.00 was approved and 49.00 was sent. The record helps whoever is right.
@@ -90,11 +90,11 @@ So the log was changed after 23 December. If the shop had left it alone, the has
 With Witness running beside the log, the customer was given the log's ID on the first day, and no daily email is needed. The same check prints:
 
 ```
-CHANGED: Entry 1 fits the receipt of 2026-12-23T08:00:03.773Z. Something in entry 2 was changed, removed, added or moved after 2026-12-23T08:00:10.738Z. Or the owner signed a wrong reading key. Both are for the owner to answer.
+CHANGED: Entry 1 fits the receipt of 2026-12-23T14:15:25.389Z. Something in entry 2 was changed, removed, added or moved after 2026-12-23T14:15:32.139Z. Or the proof file doesn't belong to these entries. Either way the owner has to explain it.
 Whoever holds a receipt for that entry, with the entry in it, can show what it said: chirindo witness verify <receipt>.
 ```
 
-So the customer knows which entry was changed, and after when. To show what it said before, they need the entry itself. The shop can send it on the day, [with its own receipt](https://headlessoracle.com/witness#one-entry), and then they can show it later.
+So the customer knows which entry it is about, and after when it no longer fits. To show what it said before, they need the entry itself. The shop can send it on the day, [with its own receipt](https://headlessoracle.com/witness#one-entry), and then they can show it later.
 
 The log is one part of the evidence. This is what answers each question in the dispute:
 
@@ -109,28 +109,29 @@ The log is one part of the evidence. This is what answers each question in the d
 
 ## With one command: Witness
 
-Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within [daily limits](https://headlessoracle.com/witness#limits) on the number of receipts. You need Node 20 or later and a log with one entry per line.
+Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within [daily limits](https://headlessoracle.com/witness#limits) on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line.
 
 ```sh
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
 ```
-agent.log wasn't there, so it was made. Is that the right name?
-Log ID: 31VH8RgAaEd24sMZ093U7QAdUc2rwEDaQU6KnsFvmiA/wl1-aoe5kxdqQdSww0K5nuiIoec0Pj4kDar4s9BJFX52tmk
+"agent.log" wasn't there, so it was made. Is that the right name?
+This log has no recovery key, and it can only get one at its first use, which is now: begin again under another name with --recovery-key <a file in another place>, before you give out the ID. Without one nobody can prove which log goes on from this one if its key is stolen or lost.
+Log ID: zEq9qzp-D7maE7CUcDUWonTHsIn73798x-CNX2yIig4/wl1-WsI8O_LkhDItQmHXd_FR4B3WsRfYF6Ek-2dMQlXLGbU
 Give this ID to whoever may need to check the log (customer, insurer, auditor) today.
-Keep agent.log.witness with the log, and hand both over together. Whoever has them checks with:
-  npx -y @headlessoracle/chirindo witness check agent.log --id 31VH8RgAaEd24sMZ093U7QAdUc2rwEDaQU6KnsFvmiA/wl1-aoe5kxdqQdSww0K5nuiIoec0Pj4kDar4s9BJFX52tmk
-Back up the folder .witness/agent.log: it holds the log's keys. Without it this record ends.
-Watching agent.log. Every new entry gets a receipt. Stop with Ctrl+C.
-entry 1: receipt signed 2026-12-23T08:00:03.773Z
-entry 2: receipt signed 2026-12-23T08:00:10.738Z
-entry 3: receipt signed 2026-12-23T08:00:12.740Z
+Keep "agent.log.witness" with the log, and hand both over together. Whoever has them checks with:
+  npx -y @headlessoracle/chirindo witness check agent.log --id zEq9qzp-D7maE7CUcDUWonTHsIn73798x-CNX2yIig4/wl1-WsI8O_LkhDItQmHXd_FR4B3WsRfYF6Ek-2dMQlXLGbU
+Back up the folder ".witness/agent.log": it holds the log's keys. Without it this record ends.
+Watching "agent.log". Every new entry gets a receipt. Stop with Ctrl+C.
+entry 1: receipt signed 2026-12-23T14:15:25.389Z
+entry 2: receipt signed 2026-12-23T14:15:32.139Z
+entry 3: receipt signed 2026-12-23T14:15:34.144Z
 ```
 
 That is what it printed for the example above, in a test on 23 December 2026 against a copy of the service. The live Witness doesn't know that log ID.
 
-It prints the log's ID first. While it runs, each new entry gets a signed receipt: normally within seconds, or within about three minutes when the log is busy. The entries stay on your machine. Beside the log it keeps a file, `agent.log.witness`, with the receipts and what a checker needs to compare them with the entries.
+It prints the log's ID. The second line is about a [recovery key](https://headlessoracle.com/witness#recovery-key), for the day when the log's own key is stolen or lost. It can only be made at the log's first use. While the command runs, each new entry gets a signed receipt: normally within seconds, or within about three minutes when the log is busy. The entries stay on your machine. Beside the log it keeps a file, `agent.log.witness`, with the receipts and what a checker needs to compare them with the entries.
 
 Witness signs a new receipt only if the log extends the version it signed before. So nobody, the owner included, gets a second version of the same log signed under the same ID. That is a rule that Witness has to keep. Each receipt names the one before it, so two that contradict each other would prove that it didn't. For an agent that calls tools, a step that must wait for its receipt, or a table in Postgres, see [the ways to start](https://headlessoracle.com/witness#start). To know what else there is, see [this comparison of nine log tools and services](https://headlessoracle.com/scorecard/agent-log-tampering), ours included.
 
@@ -138,7 +139,7 @@ Witness signs a new receipt only if the log extends the version it signed before
 
 **On the first day: the log ID.** Send it to the customer, insurer or auditor in a way that leaves a date on their side, such as an email. Say which log it is and when it started. Without the ID, you could start the log again under a new one and nobody would know.
 
-**When there is a question: the log and `agent.log.witness`, together.** If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked by themselves, and the answer says which entries it is about. If the question is about one entry and the rest is private, hand over [that entry with its own receipt](https://headlessoracle.com/witness#one-entry).
+**When there is a question: the log and `agent.log.witness`, together.** If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked, and the answer says which entries are missing. If the question is about one entry and the rest is private, hand over [that entry with its own receipt](https://headlessoracle.com/witness#one-entry).
 
 ## How the other side checks it
 
@@ -150,16 +151,16 @@ npx -y @headlessoracle/chirindo witness check agent.log --id <log ID>
 
 ```
 UNCHANGED: entries 1 to 3 are what the witness saw.
-Entries 1 to 3 were on record by 2026-12-23T08:00:12.740Z. 3 receipts.
+Entries 1 to 3 were on record by 2026-12-23T14:15:34.144Z. 3 receipts.
 One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
 Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
 ```
 
-The command asks Witness for the receipts itself. A wrong or doctored `agent.log.witness` can't make a changed entry read as unchanged. At most it keeps entries out of the comparison, and then the exit code is never 0. So compare the last entry number in the first lines with the end of the log. The answer is one of these:
+The command asks Witness for the receipts itself. A wrong or doctored `agent.log.witness` can make the answer worse, not better: it can't make a changed entry read as unchanged. The answer begins with one of these:
 
-- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet, or that the record goes on after what could be compared.
-- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it.
-- `SHORTER`: Witness saw more entries than are in this copy. The end was cut off, or the copy is older than the last receipt, or the log went on somewhere else under the same ID. Ask for a fresh copy first.
+- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries.
+- `SHORTER`: Witness signed for entries that are not in the files, and the answer says which. The copy is older than the last receipt, or its end was cut off, or older files are missing. Ask for the rest.
 - `ERASED`: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.
 - `NOT CHECKED`: the check couldn't be made. It says nothing about the log.
 
@@ -188,7 +189,7 @@ Exit code 9 and the word `QUIET` mean that no receipt came for longer than that.
 - That an entry is true, or that everything the agent did was written to the log.
 - That nothing changed before an entry was covered, by your email or by a receipt.
 - That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.
-- Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters.
+- Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters, and keep the log's key where they can't read it: whoever has it can [get a false entry on record](https://headlessoracle.com/auditors#key).
 - Why an entry was erased, or what it said. That is the owner's word.
 - That the outside party is honest. A witness is one company with one key, ours included, and ours is small and new. For a log that matters, use two keepers that have nothing to do with each other.
 
