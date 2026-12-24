@@ -103,7 +103,7 @@ The agent gets five tools: `record_action`, `check_log`, `get_receipt`, `get_log
 npx -y @headlessoracle/chirindo witness record agent.log '{"refund":"R-1042","amount":"49.00"}'
 ```
 
-Exit code 0 means that the entry has its receipt, so the refund can go out. Exit code 5 means that the entry is in the log but has no receipt yet, so don't record it again. The next `record` covers it, or a `--follow` that runs beside it. If neither comes, run `npx -y @headlessoracle/chirindo witness agent.log` a few minutes later, because `record` leaves nothing running. After 40 receipts in a short time exit code 5 is the usual answer, and it comes at once. From Node, and for a table in Postgres, new or already there, see [the Chirindo README](https://github.com/LembaGang/chirindo#a-receipt-for-every-action). To check a table, export it again: the file from an earlier export wouldn't show an edit in the table.
+Exit code 0 means that the entry has its receipt, so the refund can go out. Exit code 5 means that the entry is in the log but has no receipt yet, so don't record it again. `NOT RECORDED` in an answer means that it isn't in the log, for example because the log has ended: then the answer begins with `CLOSED` and names the new one. After exit code 5 the next `record` covers the entry, or a `--follow` that runs beside it. If neither comes, run `npx -y @headlessoracle/chirindo witness agent.log` a few minutes later, because `record` leaves nothing running. After 40 receipts in a short time exit code 5 is the usual answer, and it comes at once. From Node, and for a table in Postgres, new or already there, see [the Chirindo README](https://github.com/LembaGang/chirindo#a-receipt-for-every-action). To check a table, export it again: the file from an earlier export wouldn't show an edit in the table.
 
 ### Keep it running
 
@@ -119,13 +119,13 @@ ln -s /var/log/agent/agent.log agent.log
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-The key and `agent.log.witness` are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, name the older file: `--rotated /var/log/agent/agent.log.1`. In this set-up older files aren't found by themselves: name them with `--rotated` for [`erase`](https://headlessoracle.com/witness#erase) too, and add them by hand to the command for the checker. And that user can't erase an entry: do it as root in that folder, and give the folder back to the user afterwards with `chown -R`. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.
+The key and `agent.log.witness` are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, name the older file: `--rotated /var/log/agent/agent.log.1`. In this set-up older files aren't found by themselves: name them with `--rotated` for [`erase`](https://headlessoracle.com/witness#erase) too, and add them by hand to the command for the checker. And only root can use `erase`, `record` and `successor` there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.
 
 Without the folder the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers. If it is lost, this goes on in a new log that names the old one: `npx -y @headlessoracle/chirindo witness successor --lost-key agent.log agent-2.log --recovery-key <its file>`. If the old log has no recovery key, give the option all the same, with a new file in another place. A check still says that nothing confirms the new log, but the new log then has a key for its own end.
 
 ### If the log is split into several files
 
-Rotate by renaming the file, not by copying and emptying it. Copying and emptying can lose lines without a word, and a check of all the files can then read `CHANGED` though nobody changed anything. While the command runs, it reads the renamed file to its end and goes on with the new one. If the log was rotated while it wasn't running, and it isn't certain which files belong to it, the command stops, sends nothing and asks. It prints a command for each way it can have been: run the one that is true, because a wrong answer can't be taken back. A checker names all the files, oldest first, and `npx -y @headlessoracle/chirindo witness evidence agent.log` prints the command with all of them. Named in the wrong order, the check says so and gives the right one, as far as the entries have receipts. For a log that was split after entry 500 and got a receipt about every three minutes, a check with only the newer file printed this on 24 December 2026, with exit code 11:
+Rotate by renaming the file, not by copying and emptying it. Copying and emptying can lose lines without a word, and a check of all the files can then read `CHANGED` though nobody changed anything. While the command runs, it reads the renamed file to its end and goes on with the new one. If the log was rotated while it wasn't running, and it isn't certain which files belong to it, the command stops, sends nothing and asks. It prints a command for each way it can have been: run the one that is true, because a wrong answer can't be taken back. A checker names all the files, oldest first, and `npx -y @headlessoracle/chirindo witness evidence agent.log` prints the command with all of them. Named in the wrong order, the check says so and gives the right one, as far as the entries have receipts. If a file is missing, it says which entries aren't there, as far as it can tell. For a log that was split after entry 500 and got a receipt about every three minutes, a check with only the newer file printed this on 24 December 2026, with exit code 11:
 
 ```
 SHORTER: entries 501 to 900 are unchanged. Entries 1 to 500 are not in the files you gave.
@@ -153,14 +153,14 @@ If there is a dispute, you show the details and the random value, and anybody ca
 
 ### If an entry has to go: erasing it
 
-You can take the content of a single entry out of your log, for example a customer's name or a password that was logged by mistake. Every other entry can still be checked against the receipts. Stop the program that writes the log and `--follow`, and run:
+You can take the content of a single entry out of your log, for example a customer's name or a password that was logged by mistake. Every other entry can still be checked against the receipts. Stop `--follow`, or whatever else gets this log's receipts. The program that writes the log can go on. Then run:
 
 ```sh
 npx -y @headlessoracle/chirindo witness erase agent.log 12
 npx -y @headlessoracle/chirindo witness erase agent.log 12 --reason request --yes
 ```
 
-The first line only shows what would go, and ends with exit code 2. The second does it, also in older files of the log that stand beside it, and there is no way back. The reason is one of `request`, `retention`, `mistake` and `other`, and can be left out. In place of the entry there is then a line, signed with the log's key, that says that it was erased, and a new entry at the end of the log announces it. For a log of 40 entries whose entry 12 held a customer's name, and which got a receipt about every three minutes, a check printed this afterwards, with exit code 12, in a test on 24 December 2026 against a copy of the service:
+The first line only shows what would go, and ends with exit code 2. The second does it, also in older files of the log that stand beside it, and there is no way back. The reason is one of `request`, `retention`, `mistake` and `other`, and can be left out. First a new entry at the end of the log, signed with the log's key, announces it. Then the entry is written over where it stands, with `{"erased":true}` and spaces, so how long it was stays visible. If this is stopped halfway, run the same command again. For a log of 40 entries whose entry 12 held a customer's name, and which got a receipt about every three minutes, a check printed this afterwards, with exit code 12, in a test on 24 December 2026 against a copy of the service:
 
 ```
 ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
@@ -177,7 +177,7 @@ So the log never passes for an untouched one. If something else was changed as w
 
 - **It can't reach copies.** Whoever already has an older copy of the log with its `agent.log.witness`, or a receipt with that entry in it, can still show what it said. That includes your own backups. Whoever has only the older `agent.log.witness` can still test guesses at the entry.
 - **The reason is your word.** A check shows that an entry was erased, and between which two receipts the announcement came on record. The content can have gone at any time after that. While it is announced and still there, a check says `NOT ERASED AS ANNOUNCED`, with exit code 5. A check can't show what the entry said, or whether the reason is true.
-- **It needs the log's private folder,** and the entry must have its receipt already. The lines that announce an erasure, or that end one log and open the next, can't be erased.
+- **It needs the log's private folder** and a user who may write the log's files, and the entry must have its receipt already. The lines that announce an erasure, or that end one log and open the next, can't be erased.
 - **If the log's keys come from a secret of your own,** whoever has that secret can still test guesses. [The README says what to do then](https://github.com/LembaGang/chirindo#taking-an-entrys-content-out).
 
 We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.
@@ -200,8 +200,8 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
 Here the command that gets the receipts was stopped after the third entry. The check finds `agent.log.witness` by itself and asks Witness for the receipts. What is handed over with a log can make the answer worse, not better: a doctored file can't make a changed entry read as unchanged. The answer begins with one of these:
 
 - `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered. If a `but` follows, read on: nothing confirms where the log comes from, or an entry was announced as erased and is still there.
-- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The same shows when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.
-- `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many. The copy is older than the last receipt, or entries were taken out, or older files are missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). Ask the owner for the rest.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The same can show when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.
+- `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many, or which. The copy is older than the last receipt, or entries were taken out, or a file of the log is missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). It is also the answer when nothing certain shows where the entries given begin. Ask the owner for the rest.
 - `ERASED`: the log's owner took out what some entries said. The answer counts and names them, and the others were compared as usual.
 - `NOT CHECKED`: something couldn't be read, asked or compared, and the answer says what. Without `agent.log.witness`, for example, the entries can't be compared. That is no verdict on those entries. Read the line all the same: `A FALSE CLAIM` in it is something the owner has to explain.
 
@@ -310,7 +310,7 @@ Yes, from the file that the command keeps beside the log. It holds the receipts 
 
 ### Can I erase an entry later?
 
-Yes. You can take out what one entry said, and every other entry can still be checked. A check of the log then begins with ERASED and names the entry, so it never passes for an untouched log. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to keep personal details in a file of their own and to put only a hash of them, made with a random value, into the log. We don't say that this satisfies any law.
+Yes. You can take out what one entry said, and every other entry can still be checked. A check of the log then begins with ERASED and names the entry, so it never passes for an untouched log. How long the entry was stays visible. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to keep personal details in a file of their own and to put only a hash of them, made with a random value, into the log. We don't say that this satisfies any law.
 
 ### What does it cost?
 
