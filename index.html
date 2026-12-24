@@ -40,9 +40,9 @@
       "@id": "https://headlessoracle.com/#chirindo-witness",
       "name": "Chirindo Witness",
       "url": "https://headlessoracle.com/",
-      "description": "Every entry in an AI agent's log gets a receipt signed by an outside witness, within seconds, or within about three minutes when the log is busy. The receipt commits to what the entry says and to its number in the log, so an entry that is changed, removed or moved after its receipt shows when the log is checked. Receipts are tied to the Bitcoin blockchain some hours later. The log itself is never sent. A receipt does not prove that an entry is true or who holds the log's key.",
+      "description": "An outside witness for an AI agent's audit log. While the command runs, each new entry gets a signed receipt, normally within seconds, or within about three minutes when the log is busy. The receipts cover what each entry says and its number, so an entry that is changed, removed or moved after its receipt shows when the whole log is checked. Receipts are tied to the Bitcoin blockchain some hours later. The log itself is never sent. A receipt does not prove that an entry is true, that every action was logged, or who holds the log's key.",
       "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Any",
+      "operatingSystem": "Tested on Linux",
       "provider": { "@id": "https://headlessoracle.com/#org" },
       "softwareHelp": "https://api.headlessoracle.com/v1/witness/spec",
       "offers": [
@@ -278,7 +278,7 @@
           </li>
           <li>
             <h3>Checkpoints go to Witness</h3>
-            <p>Every so often the gate signs a checkpoint, the entry count and the hash at the head of the log, and sends it to Witness. Witness keeps it and signs a receipt with the time it received it. Only the checkpoint is sent: never arguments, results or records.</p>
+            <p>Every so often the gate signs a checkpoint, the entry count and the hash at the head of the log, and sends it to Witness. Witness keeps it and signs a receipt with the time it received it. Only the checkpoint is sent, with your public key and, as with any request, your network address: never arguments, results or records.</p>
           </li>
           <li>
             <h3>Anyone compares, offline</h3>
@@ -339,11 +339,11 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
       <div class="code-block">
         <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-npm">Copy</button></div>
 <pre id="code-npm"><code>npx -y @headlessoracle/chirindo init
-npx -y @headlessoracle/chirindo proxy --policy policy.json --server-label my-server -- &lt;your MCP server command&gt;
+npx -y @headlessoracle/chirindo proxy --policy policy.json --server-label my-server --checkpoint-every 50 --witness https://api.headlessoracle.com -- &lt;your MCP server command&gt;
 npx -y @headlessoracle/chirindo verify .gate/sessions/&lt;session-id&gt;.jsonl --key .gate/identity.json</code></pre>
       </div>
       <div class="prose small">
-        <p><code>init</code> makes the signing key. The second line is the command your MCP client launches in place of your server; <code>policy.json</code> lists the tools to deny, and <code>{"deny": []}</code> records everything and blocks nothing. <code>verify</code> checks every signature and link offline.</p>
+        <p><code>init</code> makes the signing key. The second line is the command your MCP client launches in place of your server; <code>policy.json</code> lists the tools to deny, and <code>{"deny": []}</code> records everything and blocks nothing. A checkpoint goes to Witness after every 50 entries, and one more when the gate ends normally. <code>verify</code> checks every signature and link offline.</p>
         <p>The <code>chirindo witness</code> command needs Chirindo's npm release 0.8.0 or later. <code>npx -y @headlessoracle/chirindo --version</code> shows which one you get. The gate commands that send checkpoints to Witness (<code>chirindo checkpoint</code>, <code>proxy --checkpoint-every</code>) have been on npm since release 0.5.0 of 2026-10-08. The source is in the <a href="https://github.com/LembaGang/chirindo">Chirindo repository</a>. (Updated on 2026-12-23. First published 2026-10-04, this line said that the gate commands were not yet in the npm release of that day, 0.4.0, which was accurate then.)</p>
       </div>
     </div>

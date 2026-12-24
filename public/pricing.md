@@ -52,7 +52,7 @@ The test counts any outside witness, not only ours. Headless Oracle's witness is
 
 Evidence Starter and Evidence are introductory until 31 December 2026.
 
-Buying without the page: `POST /v5/checkout {"plan":"custody_90d"}` returns a `transaction_id` for Paddle checkout and a `claim_token`; after payment, `POST /v5/claim {"claim_token":"…"}` answers `{"state":"ready","key":"…"}` once the payment is recorded. Details in the [Witness quickstart](https://headlessoracle.com/docs#witness-plans).
+Buying without the page: `POST /v5/checkout {"plan":"custody_90d"}` returns a `transaction_id` for Paddle checkout and a `claim_token`; after payment, `POST /v5/claim {"claim_token":"…"}` answers `{"state":"ready","key":"…"}` once the payment is recorded. The key goes into the environment of the command, as `CHIRINDO_WITNESS_ACCOUNT_KEY`. Details in the [Witness quickstart](https://headlessoracle.com/docs#witness-plans).
 
 Evidence that may support AIUC-1 E015.4. It does not make anyone compliant or certified; the honest limits are in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec).
 

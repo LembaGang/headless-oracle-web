@@ -31,7 +31,7 @@ An agent's log is kept by the team that runs the agent. Signing each entry and c
 This is the Chirindo gate, which writes a signed log of an agent's tool calls. For a log you already have, one command gets receipts that cover each new entry: [how that works](https://headlessoracle.com/witness#how).
 
 1. **Every tool call becomes a signed entry.** The Chirindo gate sits in front of your MCP server. Each call it allows or denies is written as an entry signed with your key, carrying the hash of the entry before it. Change one in the middle and the signature and the next link no longer match.
-2. **Checkpoints go to Witness.** Every so often the gate signs a checkpoint, the entry count and the hash at the head of the log, and sends it to Witness. Witness keeps it and signs a receipt with the time it received it. Only the checkpoint is sent: never arguments, results or records.
+2. **Checkpoints go to Witness.** Every so often the gate signs a checkpoint, the entry count and the hash at the head of the log, and sends it to Witness. Witness keeps it and signs a receipt with the time it received it. Only the checkpoint is sent, with your public key and, as with any request, your network address: never arguments, results or records.
 3. **Anyone compares, offline.** An auditor checks the log against the witness receipts with open-source tools. A log shorter than a witnessed count, or different from what Witness saw at that count, fails, and the check names the count where it fails.
 
 ### What a witness receipt is, and what it is not
@@ -78,11 +78,11 @@ Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's
 
 ```sh
 npx -y @headlessoracle/chirindo init
-npx -y @headlessoracle/chirindo proxy --policy policy.json --server-label my-server -- <your MCP server command>
+npx -y @headlessoracle/chirindo proxy --policy policy.json --server-label my-server --checkpoint-every 50 --witness https://api.headlessoracle.com -- <your MCP server command>
 npx -y @headlessoracle/chirindo verify .gate/sessions/<session-id>.jsonl --key .gate/identity.json
 ```
 
-`init` makes the signing key. The second line is the command your MCP client launches in place of your server; `policy.json` lists the tools to deny, and `{"deny": []}` records everything and blocks nothing. `verify` checks every signature and link offline.
+`init` makes the signing key. The second line is the command your MCP client launches in place of your server; `policy.json` lists the tools to deny, and `{"deny": []}` records everything and blocks nothing. A checkpoint goes to Witness after every 50 entries, and one more when the gate ends normally. `verify` checks every signature and link offline.
 
 The `chirindo witness` command needs Chirindo's npm release 0.8.0 or later. `npx -y @headlessoracle/chirindo --version` shows which one you get. The gate commands that send checkpoints to Witness (`chirindo checkpoint`, `proxy --checkpoint-every`) have been on npm since release 0.5.0 of 2026-10-08. The source is in the [Chirindo repository](https://github.com/LembaGang/chirindo). (Updated on 2026-12-23. First published 2026-10-04, this line said that the gate commands were not yet in the npm release of that day, 0.4.0, which was accurate then.)
 
