@@ -45,7 +45,7 @@
       "url": "https://headlessoracle.com/prove-agent-log",
       "mainEntityOfPage": "https://headlessoracle.com/prove-agent-log",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "image": "https://headlessoracle.com/og-witness.png",
       "author": {
         "@id": "https://headlessoracle.com/#org"
@@ -176,7 +176,7 @@
 
     <div class="wrap page-head">
         <h1>How to prove what an AI agent did, and that its log wasn't changed</h1>
-        <p class="legal-meta">Published 22 December 2026, last changed 23 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.</p>
+        <p class="legal-meta">Published 22 December 2026, last changed 24 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.</p>
     </div>
     <div class="wrap page-body">
       <div class="doc">
@@ -270,7 +270,7 @@ Whoever holds a receipt for that entry, with the entry in it, can show what it s
         </div>
 
         <h2 id="now">With one command: Witness</h2>
-        <p>Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within <a href="/witness#limits">daily limits</a> on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line.</p>
+        <p>Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within <a href="/witness#limits">daily limits</a> on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line. We have tested it on Linux, and not yet on Windows or a Mac.</p>
         <div class="code-block">
           <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-follow">Copy</button></div>
 <pre id="code-follow"><code>npx -y @headlessoracle/chirindo witness agent.log --follow</code></pre>
@@ -292,7 +292,7 @@ entry 3: receipt signed 2026-12-23T14:15:34.144Z</code></pre>
 
         <h2 id="day-one">What to hand over, and when</h2>
         <p><strong>On the first day: the log ID.</strong> Send it to the customer, insurer or auditor in a way that leaves a date on their side, such as an email. Say which log it is and when it started. Without the ID, you could start the log again under a new one and nobody would know.</p>
-        <p><strong>When there is a question: the log and <code>agent.log.witness</code>, together.</strong> If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked, and the answer says which entries are missing. If the question is about one entry and the rest is private, hand over <a href="/witness#one-entry">that entry with its own receipt</a>.</p>
+        <p><strong>When there is a question: the log and <code>agent.log.witness</code>, together.</strong> If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked once the newest has its receipt, and the answer says which entries are missing. If the question is about one entry and the rest is private, hand over <a href="/witness#one-entry">that entry with its own receipt</a>.</p>
 
         <h2 id="check">How the other side checks it</h2>
         <p>They put the files in one folder and run this, with the ID they were given on the first day:</p>
@@ -307,23 +307,23 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         <p>The command asks Witness for the receipts itself. A wrong or doctored <code>agent.log.witness</code> can make the answer worse, not better: it can't make a changed entry read as unchanged. The answer begins with one of these:</p>
         <ul>
           <li><code>UNCHANGED</code>: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.</li>
-          <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it, or <code>agent.log.witness</code> belongs to other entries. The answer names the first span that no longer fits, and says nothing for the entries after it.</li>
+          <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it, or <code>agent.log.witness</code> belongs to other entries. The same shows when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.</li>
           <li><code>SHORTER</code>: Witness signed for entries that are not in the files, and the answer says for how many. The copy is older than the last receipt, or entries were taken out, or older files are missing, or <a href="/auditors#key">somebody else used the log's key</a>. Ask the owner for the rest.</li>
           <li><code>ERASED</code>: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.</li>
-          <li><code>NOT CHECKED</code>: the check couldn't be made, for example because the files were named in the wrong order. It says nothing about the log.</li>
+          <li><code>NOT CHECKED</code>: something couldn't be read, asked or compared, for example because the files were named in the wrong order. That is no verdict on those entries. Read the line all the same: <code>A FALSE CLAIM</code> in it is something the owner has to explain.</li>
         </ul>
         <p>Scripts can go by <a href="/auditors#exit-codes">the exit codes</a>. Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from <a href="/witness#gone">the file you keep</a>.</p>
 
         <h2 id="erase">If an entry has to be erased, or the log goes quiet</h2>
         <p><strong>Erasing.</strong> A customer may ask you to erase their name. With a fingerprint of your own, no earlier hash that covers the entry fits any more, and nothing shows whether that was the only change. With Witness you can <a href="/witness#erase">take out what one entry said</a>, and every other entry can still be checked. The check then begins like this, with exit code 12:</p>
 <pre><code>ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.</code></pre>
-        <p>It also says between which two receipts the erasure came on record. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to <a href="/witness#personal-data">keep personal details in a place of their own</a> and only a hash of them in the log. Then you can delete them there, and the log still reads <code>UNCHANGED</code>. We don't say that this satisfies any law.</p>
+        <p>It also says between which two receipts the announcement of it came on record. The content can have gone at any time after that. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to <a href="/witness#personal-data">keep personal details in a place of their own</a> and only a hash of them in the log. Then you can delete them there, and the log still reads <code>UNCHANGED</code>. We don't say that this satisfies any law.</p>
         <p><strong>Noticing silence.</strong> A log that simply stops still checks out. If you send fingerprints by email, the other side notices when the emails stop. With Witness they can let a timer ask how old the newest receipt is, with the log ID alone:</p>
         <div class="code-block">
           <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-quiet">Copy</button></div>
 <pre id="code-quiet"><code>npx -y @headlessoracle/chirindo witness check --id &lt;log ID&gt; --max-age 24h</code></pre>
         </div>
-        <p>Exit code 9 and the word <code>QUIET</code> mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something <a href="/witness#quiet">write an entry once a day</a>, or every 15 minutes with <code>--max-age 1h</code> where the agent handles money.</p>
+        <p>Exit code 9 and the word <code>QUIET</code> mean that no receipt came for longer than that. A program that stopped, one that got no receipt because a free limit was used up, and an agent that had nothing to do look the same. So let something <a href="/witness#quiet">write an entry once a day</a>, or every 15 minutes with <code>--max-age 1h</code> where the agent handles money.</p>
 
         <h2 id="limits">What none of this proves</h2>
         <ul>

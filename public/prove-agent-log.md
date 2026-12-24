@@ -2,7 +2,7 @@
 
 Headless Oracle · https://headlessoracle.com/prove-agent-log
 
-Published 22 December 2026, last changed 23 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.
+Published 22 December 2026, last changed 24 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.
 
 Keep an audit log with one entry for each thing the agent does and, as it grows, give a third party outside your company its fingerprint: how many entries there are, and one hash over all of them. Anyone who gets the log later can work out the fingerprint again, and if an entry up to that number was changed, removed, added or moved since, it no longer matches.
 
@@ -112,7 +112,7 @@ The log is one part of the evidence. This is what answers each question in the d
 
 ## With one command: Witness
 
-Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within [daily limits](https://headlessoracle.com/witness#limits) on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line.
+Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within [daily limits](https://headlessoracle.com/witness#limits) on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line. We have tested it on Linux, and not yet on Windows or a Mac.
 
 ```sh
 npx -y @headlessoracle/chirindo witness agent.log --follow
@@ -142,7 +142,7 @@ Witness signs a new receipt only if the log extends the version it signed before
 
 **On the first day: the log ID.** Send it to the customer, insurer or auditor in a way that leaves a date on their side, such as an email. Say which log it is and when it started. Without the ID, you could start the log again under a new one and nobody would know.
 
-**When there is a question: the log and `agent.log.witness`, together.** If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked, and the answer says which entries are missing. If the question is about one entry and the rest is private, hand over [that entry with its own receipt](https://headlessoracle.com/witness#one-entry).
+**When there is a question: the log and `agent.log.witness`, together.** If the log was split into several files, hand over all of them. If the older ones are gone, the newer ones can still be checked once the newest has its receipt, and the answer says which entries are missing. If the question is about one entry and the rest is private, hand over [that entry with its own receipt](https://headlessoracle.com/witness#one-entry).
 
 ## How the other side checks it
 
@@ -162,10 +162,10 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
 The command asks Witness for the receipts itself. A wrong or doctored `agent.log.witness` can make the answer worse, not better: it can't make a changed entry read as unchanged. The answer begins with one of these:
 
 - `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.
-- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The answer names the first span that no longer fits, and says nothing for the entries after it.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The same shows when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.
 - `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many. The copy is older than the last receipt, or entries were taken out, or older files are missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). Ask the owner for the rest.
 - `ERASED`: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.
-- `NOT CHECKED`: the check couldn't be made, for example because the files were named in the wrong order. It says nothing about the log.
+- `NOT CHECKED`: something couldn't be read, asked or compared, for example because the files were named in the wrong order. That is no verdict on those entries. Read the line all the same: `A FALSE CLAIM` in it is something the owner has to explain.
 
 Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-codes). Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from [the file you keep](https://headlessoracle.com/witness#gone).
 
@@ -177,7 +177,7 @@ Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-code
 ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
 ```
 
-It also says between which two receipts the erasure came on record. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to [keep personal details in a place of their own](https://headlessoracle.com/witness#personal-data) and only a hash of them in the log. Then you can delete them there, and the log still reads `UNCHANGED`. We don't say that this satisfies any law.
+It also says between which two receipts the announcement of it came on record. The content can have gone at any time after that. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to [keep personal details in a place of their own](https://headlessoracle.com/witness#personal-data) and only a hash of them in the log. Then you can delete them there, and the log still reads `UNCHANGED`. We don't say that this satisfies any law.
 
 **Noticing silence.** A log that simply stops still checks out. If you send fingerprints by email, the other side notices when the emails stop. With Witness they can let a timer ask how old the newest receipt is, with the log ID alone:
 
@@ -185,7 +185,7 @@ It also says between which two receipts the erasure came on record. Whoever alre
 npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 ```
 
-Exit code 9 and the word `QUIET` mean that no receipt came for longer than that. A program that stopped and an agent that had nothing to do look the same, so let something [write an entry once a day](https://headlessoracle.com/witness#quiet), or every 15 minutes with `--max-age 1h` where the agent handles money.
+Exit code 9 and the word `QUIET` mean that no receipt came for longer than that. A program that stopped, one that got no receipt because a free limit was used up, and an agent that had nothing to do look the same. So let something [write an entry once a day](https://headlessoracle.com/witness#quiet), or every 15 minutes with `--max-age 1h` where the agent handles money.
 
 ## What none of this proves
 
