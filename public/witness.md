@@ -216,7 +216,7 @@ npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 ```
 
 ```
-QUIET: no new entry was put on record for 4 hours: the newest receipt is from 2026-12-23T14:30:28.335Z. Either nothing was logged, or the program that gets the receipts stopped.
+QUIET: no new entry was put on record for 19 minutes: the newest receipt is from 2026-12-24T06:59:47.651Z. Either nothing was logged, or the program that gets the receipts stopped, or it got none: a free limit was used up, or the witness couldn't be reached.
 This is the witness's answer: if it had left out a newer receipt, it would look the same.
 The newest receipt covers entries 1 to 41. No log was given, so nothing was compared.
 ```
