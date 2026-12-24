@@ -162,8 +162,8 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
 The command asks Witness for the receipts itself. A wrong or doctored `agent.log.witness` can make the answer worse, not better: it can't make a changed entry read as unchanged. The answer begins with one of these:
 
 - `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.
-- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The same shows when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.
-- `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many. The copy is older than the last receipt, or entries were taken out, or older files are missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). Ask the owner for the rest.
+- `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The same can show when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.
+- `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many, or which. The copy is older than the last receipt, or entries were taken out, or a file of the log is missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). It is also the answer when nothing certain shows where the entries given begin. Ask the owner for the rest.
 - `ERASED`: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.
 - `NOT CHECKED`: something couldn't be read, asked or compared, for example because the files were named in the wrong order. That is no verdict on those entries. Read the line all the same: `A FALSE CLAIM` in it is something the owner has to explain.
 
@@ -177,7 +177,7 @@ Scripts can go by [the exit codes](https://headlessoracle.com/auditors#exit-code
 ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
 ```
 
-It also says between which two receipts the announcement of it came on record. The content can have gone at any time after that. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to [keep personal details in a place of their own](https://headlessoracle.com/witness#personal-data) and only a hash of them in the log. Then you can delete them there, and the log still reads `UNCHANGED`. We don't say that this satisfies any law.
+It also says between which two receipts the announcement of it came on record. The content can have gone at any time after that. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said, and how long the entry was stays visible. It is better to [keep personal details in a place of their own](https://headlessoracle.com/witness#personal-data) and only a hash of them in the log. Then you can delete them there, and the log still reads `UNCHANGED`. We don't say that this satisfies any law.
 
 **Noticing silence.** A log that simply stops still checks out. If you send fingerprints by email, the other side notices when the emails stop. With Witness they can let a timer ask how old the newest receipt is, with the log ID alone:
 
