@@ -125,13 +125,14 @@ Without the folder the log can't go on under the same ID, unless you let the key
 
 ### If the log is split into several files
 
-Rotate by renaming the file, not by copying and emptying it. Copying and emptying can lose lines without a word, and a check of all the files can then read `CHANGED` though nobody changed anything. While the command runs, it reads the renamed file to its end and goes on with the new one. If the log was rotated while it wasn't running, and it isn't certain which files belong to it, the command stops, sends nothing and asks. It prints a command for each way it can have been: run the one that is true, because a wrong answer can't be taken back. A checker names all the files, oldest first, and `npx -y @headlessoracle/chirindo witness evidence agent.log` prints the command with all of them. Named in the wrong order, the check says so and gives the right one, as far as the entries have receipts. If a file is missing, it says which entries aren't there, as far as it can tell. For a log that was split after entry 500 and got a receipt about every three minutes, a check with only the newer file printed this on 24 December 2026, with exit code 11:
+Rotate by renaming the file, not by copying and emptying it. Copying and emptying can lose lines without a word, and a check of all the files can then read `CHANGED` though nobody changed anything. While the command runs, it reads the renamed file to its end and goes on with the new one. If the log was rotated while it wasn't running, and it isn't certain which files belong to it, the command stops, sends nothing and asks. It prints a command for each way it can have been: run the one that is true, because a wrong answer can't be taken back. A checker names all the files, oldest first, and `npx -y @headlessoracle/chirindo witness evidence agent.log` prints the command with all of them. Named in the wrong order, the check says so and gives the right one, as far as the entries have receipts. If a file is missing, it says which entries aren't there, as far as it can tell. For a log that was split after entry 500 and got a receipt about every three minutes, a check with only the newer file printed this on 25 December 2026, with exit code 11:
 
 ```
 SHORTER: entries 501 to 900 are unchanged. Entries 1 to 500 are not in the files you gave.
 Ask for the older files too, and name all of them, oldest first.
-Entries 501 to 900 were on record by 2026-12-24T06:59:45.153Z. 5 receipts.
-Entries 501 to 700 were first seen together on 2026-12-24T06:56:48.319Z, 2 minutes after the receipt before (2026-12-24T06:53:51.313Z). A change to them in between wouldn't show.
+Entries 501 to 900 were on record by 2026-12-25T12:04:45.793Z. 5 receipts.
+Entries 501 to 700 were first seen together on 2026-12-25T11:58:49.821Z, 2 minutes after the receipt before (2026-12-25T11:55:51.820Z). A change to them in between wouldn't show.
+Entries 701 to 800 were first seen together on 2026-12-25T12:01:48.934Z, 2 minutes after the receipt before (2026-12-25T11:58:49.821Z). A change to them in between wouldn't show.
 One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
 Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
 ```
@@ -151,7 +152,7 @@ console.log("in the log:", JSON.stringify({ step: "refund approved", amount: "49
 
 If there is a dispute, you show the details and the random value, and anybody can work out the hash and find it in the log. If the customer asks to be erased, delete both. The log stays as it is and still reads `UNCHANGED`, and what is left in it says nothing about them, as long as nothing else in the entry does. Use a new random value for each entry. Without one, a name could be guessed from its hash. Backups and copies of the database keep what they have. We don't say that this satisfies any law: ask whoever advises you on data protection. [A small script](https://github.com/LembaGang/chirindo/tree/main/examples/witness-details) does the same with a file in place of the database.
 
-### If something has to go all the same
+### If something has to go from the log all the same
 
 No command takes a single entry out, not even a password that was logged by mistake. What you can do is end the log, go on in a new one, and delete the old one whole. Know this before you do it:
 
@@ -207,9 +208,9 @@ npx -y @headlessoracle/chirindo witness check --id <log ID> --max-age 24h
 ```
 
 ```
-QUIET: no new entry was put on record for 19 minutes: the newest receipt is from 2026-12-24T06:59:47.651Z. Either nothing was logged, or the program that gets the receipts stopped, or it got none: a free limit was used up, or the witness couldn't be reached.
+QUIET: no new entry was put on record for 16 minutes: the newest receipt is from 2026-12-25T12:01:49.237Z. Either nothing was logged, or the program that gets the receipts stopped, or it got none: a free limit was used up, or the witness couldn't be reached.
 This is the witness's answer: if it had left out a newer receipt, it would look the same.
-The newest receipt covers entries 1 to 41. No log was given, so nothing was compared.
+The newest receipt covers entries 1 to 40. No log was given, so nothing was compared.
 ```
 
 That is from a test log that had been left alone, with `15m` allowed in place of `24h`. Exit code 9 means that no receipt came for longer than you allow, 0 that one did, and 3 that Witness couldn't be asked. A program that stopped and an agent that had nothing to do look the same here. So does a program that got no receipt, because a free limit was used up until 00:00 UTC or Witness couldn't be reached. So let something write an entry now and then, once a day for example. How soon silence shows is up to you: with these numbers it can take 30 hours. If an agent handles money, let it write an entry every 15 minutes, and ask every 15 minutes with `--max-age 1h`:
