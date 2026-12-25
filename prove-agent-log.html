@@ -45,7 +45,7 @@
       "url": "https://headlessoracle.com/prove-agent-log",
       "mainEntityOfPage": "https://headlessoracle.com/prove-agent-log",
       "datePublished": "2026-12-22",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "image": "https://headlessoracle.com/og-witness.png",
       "author": {
         "@id": "https://headlessoracle.com/#org"
@@ -124,7 +124,7 @@
       "name": "What about personal data in the log?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as this recipe shows. Then you can delete them there and the log stays as it is. With Witness you can also erase an entry later. Every other entry can still be checked, and the check names the erased one, but copies that somebody already has aren't reached. We don't say that this satisfies any law."
+        "text": "Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as this recipe shows. Then you can delete them there and the log stays as it is. An entry can't be taken out later without the check showing it. If something has to go all the same, you end the log, go on in a new one and delete the old one, whose entries then can't be checked any more. We don't say that this satisfies any law."
       }
     },
     {
@@ -176,7 +176,7 @@
 
     <div class="wrap page-head">
         <h1>How to prove what an AI agent did, and that its log wasn't changed</h1>
-        <p class="legal-meta">Published 22 December 2026, last changed 24 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.</p>
+        <p class="legal-meta">Published 22 December 2026, last changed 25 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.</p>
     </div>
     <div class="wrap page-body">
       <div class="doc">
@@ -195,7 +195,7 @@
 
         <h2 id="yourself">Do it yourself: two commands and an email</h2>
         <ol>
-          <li><strong>Write one entry per line, and only ever add.</strong> Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider. Leave out names and addresses: <a href="/prove-agent-log#erase">an entry is hard to take back</a>.</li>
+          <li><strong>Write one entry per line, and only ever add.</strong> Write what the agent decided before it acts, and the result after: which agent, the amount, the reason, who approved it, and the reference from the bank or payment provider. Leave out names and addresses: <a href="/prove-agent-log#erase">an entry can't be taken back</a>.</li>
           <li><strong>Take the fingerprint.</strong> The first command counts the entries. Put that number in place of <code>3</code> in the second. On a Mac, use <code>shasum -a 256</code> for <code>sha256sum</code>.</li>
         </ol>
         <div class="code-block">
@@ -309,15 +309,12 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <li><code>UNCHANGED</code>: the entries up to the number it gives are what Witness saw. It says how many later ones have no receipt yet.</li>
           <li><code>CHANGED</code>: an entry was edited, removed, added or moved after Witness saw it, or <code>agent.log.witness</code> belongs to other entries. The same can show when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.</li>
           <li><code>SHORTER</code>: Witness signed for entries that are not in the files, and the answer says for how many, or which. The copy is older than the last receipt, or entries were taken out, or a file of the log is missing, or <a href="/auditors#key">somebody else used the log's key</a>. It is also the answer when nothing certain shows where the entries given begin. Ask the owner for the rest.</li>
-          <li><code>ERASED</code>: the log's owner took out what some entries said. The answer names them, and the others were compared as usual.</li>
           <li><code>NOT CHECKED</code>: something couldn't be read, asked or compared, for example because the files were named in the wrong order. That is no verdict on those entries. Read the line all the same: <code>A FALSE CLAIM</code> in it is something the owner has to explain.</li>
         </ul>
         <p>Scripts can go by <a href="/auditors#exit-codes">the exit codes</a>. Witness also ties its receipts to the Bitcoin blockchain some hours later, which shows that they existed by then, whoever holds our key now. If our service is ever gone, the log can still be checked from <a href="/witness#gone">the file you keep</a>.</p>
 
-        <h2 id="erase">If an entry has to be erased, or the log goes quiet</h2>
-        <p><strong>Erasing.</strong> A customer may ask you to erase their name. With a fingerprint of your own, no earlier hash that covers the entry fits any more, and nothing shows whether that was the only change. With Witness you can <a href="/witness#erase">take out what one entry said</a>, and every other entry can still be checked. The check then begins like this, with exit code 12:</p>
-<pre><code>ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.</code></pre>
-        <p>It also says between which two receipts the announcement of it came on record. The content can have gone at any time after that. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said, and how long the entry was stays visible. It is better to <a href="/witness#personal-data">keep personal details in a place of their own</a> and only a hash of them in the log. Then you can delete them there, and the log still reads <code>UNCHANGED</code>. We don't say that this satisfies any law.</p>
+        <h2 id="erase">If something has to go from the log, or the log goes quiet</h2>
+        <p><strong>Personal details.</strong> A customer may ask you to erase their name. A single entry can't be taken out without it showing. With a fingerprint of your own, no earlier hash that covers the entry fits any more, and nothing shows whether that was the only change. With Witness the check reads <code>CHANGED</code>. So <a href="/witness#personal-data">keep personal details in a place of their own</a> from the start, and only a hash of them in the log. Then you can delete them there, and the log still reads <code>UNCHANGED</code>. If something has to go from the log all the same, <a href="/witness#erase">end the log, go on in a new one and delete the old one</a>: its entries can't be checked any more after that. We don't say that this satisfies any law.</p>
         <p><strong>Noticing silence.</strong> A log that simply stops still checks out. If you send fingerprints by email, the other side notices when the emails stop. With Witness they can let a timer ask how old the newest receipt is, with the log ID alone:</p>
         <div class="code-block">
           <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-quiet">Copy</button></div>
@@ -332,7 +329,6 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
           <li>That nothing changed before an entry was covered, by your email or by a receipt.</li>
           <li>That there is no second log. This is why the ID, or the first fingerprint, goes out on the first day.</li>
           <li>Which of several agents wrote an entry, if they share a log. Give each agent a log of its own when that matters, and keep the log's key where they can't read it: whoever has it can <a href="/auditors#key">get a false entry on record</a>.</li>
-          <li>Why an entry was erased, or what it said. That is the owner's word.</li>
           <li>That the outside party is honest. A witness is one company with one key, ours included, and ours is small and new. For a log that matters, use two keepers that have nothing to do with each other.</li>
         </ul>
         <p>Proof of this kind may support an audit, a claim or a dispute. What it is worth there is for the auditor, the insurer or the court to say.</p>
@@ -353,7 +349,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
         <h3>Does the outside party get to read the log?</h3>
         <p>It doesn't have to, because a hash is enough. Witness gets a count, one hash, an ID, a time, a public key and a signature, a few more hashes that show that the log only grew, and, as with any request, your network address.</p>
         <h3>What about personal data in the log?</h3>
-        <p>Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as <a href="/witness#personal-data">this recipe</a> shows. Then you can delete them there and the log stays as it is. With Witness you can also erase an entry later. Every other entry can still be checked, and the check names the erased one, but copies that somebody already has aren't reached. We don't say that this satisfies any law.</p>
+        <p>Keep it out if you can. Keep the details elsewhere and put only a hash of them with a random value into the log, as <a href="/witness#personal-data">this recipe</a> shows. Then you can delete them there and the log stays as it is. An entry can't be taken out later without the check showing it. If something has to go all the same, you end the log, go on in a new one and delete the old one, whose entries then can't be checked any more. We don't say that this satisfies any law.</p>
         <h3>Does an unchanged log prove that the agent did what it says?</h3>
         <p>No. It shows that the entries are the ones that were there when they were covered. Whether an entry is true needs other evidence, such as a bank record or the other party's own log. So does whether something was left out: compare the number of refunds, or of runs, with a list that the agent doesn't write.</p>
 
