@@ -359,7 +359,7 @@ ln -s /var/log/agent/agent.log agent.log
 npx -y @headlessoracle/chirindo witness agent.log --follow</code></pre>
       </div>
       <div class="prose">
-        <p>The key and <code>agent.log.witness</code> are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, name the older file: <code>--rotated /var/log/agent/agent.log.1</code>. In this set-up older files aren't found by themselves, so add them by hand to the command for the checker too. And only root can use <code>record</code> and <code>successor</code> there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.</p>
+        <p>The key and <code>agent.log.witness</code> are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, it finds the older files beside the log, asks when it isn't certain which belong to it, and <code>evidence</code> names them all for the checker. Files from before the first run count only if you name them then, oldest first: <code>--rotated /var/log/agent/agent.log.1</code>. Only root can use <code>record</code> and <code>successor</code> there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.</p>
         <p>Without the folder the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers. If it is lost, this goes on in a new log that names the old one: <code>npx -y @headlessoracle/chirindo witness successor --lost-key agent.log agent-2.log --recovery-key &lt;its file&gt;</code>. If the old log has no recovery key, give the option all the same, with a new file in another place. A check still says that nothing confirms the new log, but the new log then has a key for its own end.</p>
       </div>
       <h3 class="step-title" id="rotation" style="margin-top:32px">If the log is split into several files</h3>
@@ -407,7 +407,7 @@ console.log("in the log:", JSON.stringify({ step: "refund approved", amount: "49
 <pre id="code-end"><code>npx -y @headlessoracle/chirindo witness successor agent.log agent-2.log --recovery-key &lt;its file&gt;</code></pre>
       </div>
       <div class="prose">
-        <p>The file is the one with the log's recovery key. If the log has none, name a new file in another place, and the new log gets one. The answer gives the new log's ID: send it, today, to whoever has the old one, and tell them why. The answer also says to keep both logs, which is right unless something has to go. Once it says <code>CLOSED</code>, delete the old log, its proof file and its private folder, and its older files if it was split, such as <code>agent.log.1</code>. There is no way back:</p>
+        <p>The file is the one with the log's recovery key. If the log has none, name a new file in another place, and the new log gets one. The answer gives the new log's ID: send it, today, to whoever has the old one, and tell them why. The answer also says to keep both logs and, if the old one has to go, what to delete. Once it says <code>CLOSED</code>, delete all of that: the old log, its proof file and its private folder, and its older files if it was split, such as <code>agent.log.1</code>. There is no way back:</p>
       </div>
       <div class="code-block">
         <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-delete">Copy</button></div>
@@ -415,7 +415,7 @@ console.log("in the log:", JSON.stringify({ step: "refund approved", amount: "49
 rm -r .witness/agent.log</code></pre>
       </div>
       <div class="prose">
-        <p>Then let your programs write <code>agent-2.log</code>, and run <code>--follow</code> on it. We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.</p>
+        <p>Then let your programs write <code>agent-2.log</code>, and run <code>--follow</code> on it. If a program can only write <code>agent.log</code>, first rename <code>agent-2.log</code>, <code>agent-2.log.witness</code> and <code>.witness/agent-2.log</code> to <code>agent.log</code>, <code>agent.log.witness</code> and <code>.witness/agent.log</code>, while nothing writes to them. The new log keeps its own ID. We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.</p>
       </div>
       <h3 class="step-title" id="auditor" style="margin-top:32px">What to hand over when there is a question</h3>
       <div class="prose">

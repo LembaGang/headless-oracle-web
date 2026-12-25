@@ -119,7 +119,7 @@ ln -s /var/log/agent/agent.log agent.log
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-The key and `agent.log.witness` are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, name the older file: `--rotated /var/log/agent/agent.log.1`. In this set-up older files aren't found by themselves, so add them by hand to the command for the checker too. And only root can use `record` and `successor` there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.
+The key and `agent.log.witness` are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, it finds the older files beside the log, asks when it isn't certain which belong to it, and `evidence` names them all for the checker. Files from before the first run count only if you name them then, oldest first: `--rotated /var/log/agent/agent.log.1`. Only root can use `record` and `successor` there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.
 
 Without the folder the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers. If it is lost, this goes on in a new log that names the old one: `npx -y @headlessoracle/chirindo witness successor --lost-key agent.log agent-2.log --recovery-key <its file>`. If the old log has no recovery key, give the option all the same, with a new file in another place. A check still says that nothing confirms the new log, but the new log then has a key for its own end.
 
@@ -166,14 +166,14 @@ First stop every program that writes the log, and `--follow`. If you may still n
 npx -y @headlessoracle/chirindo witness successor agent.log agent-2.log --recovery-key <its file>
 ```
 
-The file is the one with the log's recovery key. If the log has none, name a new file in another place, and the new log gets one. The answer gives the new log's ID: send it, today, to whoever has the old one, and tell them why. The answer also says to keep both logs, which is right unless something has to go. Once it says `CLOSED`, delete the old log, its proof file and its private folder, and its older files if it was split, such as `agent.log.1`. There is no way back:
+The file is the one with the log's recovery key. If the log has none, name a new file in another place, and the new log gets one. The answer gives the new log's ID: send it, today, to whoever has the old one, and tell them why. The answer also says to keep both logs and, if the old one has to go, what to delete. Once it says `CLOSED`, delete all of that: the old log, its proof file and its private folder, and its older files if it was split, such as `agent.log.1`. There is no way back:
 
 ```sh
 rm agent.log agent.log.witness
 rm -r .witness/agent.log
 ```
 
-Then let your programs write `agent-2.log`, and run `--follow` on it. We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.
+Then let your programs write `agent-2.log`, and run `--follow` on it. If a program can only write `agent.log`, first rename `agent-2.log`, `agent-2.log.witness` and `.witness/agent-2.log` to `agent.log`, `agent.log.witness` and `.witness/agent.log`, while nothing writes to them. The new log keeps its own ID. We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.
 
 ### What to hand over when there is a question
 
