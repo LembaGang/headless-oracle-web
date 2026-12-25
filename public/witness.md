@@ -45,7 +45,7 @@ It does not show that an entry is true, or who holds the log's key. Times and na
 - **A log can be started again under a new ID.** Such a log starts with no receipts. So give the log ID to whoever may check the log on the first day.
 - **It doesn't show which agent wrote an entry.** All programs that write one log share its key. If that matters, give each agent a log of its own.
 - **Whoever has the log's key can get ahead of you.** They can't change an entry that has its receipt without a check showing it. But they can have Witness sign for a false next entry before you do. Witness can't tell them from you, and refuses your version from then on. You then go on [in a new log](https://headlessoracle.com/auditors#key). So keep the folder `.witness` where agents can't read it, and make a [recovery key](https://headlessoracle.com/witness#recovery-key) at the start.
-- **Erasing an entry always shows.** You can [take out what an entry said](https://headlessoracle.com/witness#erase), and every other entry can still be checked. A check of the log then says `ERASED` and names the entry. It can't reach copies that somebody already has, so [keep personal details out of the log](https://headlessoracle.com/witness#personal-data) from the start.
+- **An entry can't be taken out again.** Once it has its receipt, a check shows that it was changed or removed, whatever the reason was. So [keep personal details out of the log](https://headlessoracle.com/witness#personal-data) from the start. If something has to go all the same, you [end the log and delete it whole](https://headlessoracle.com/witness#erase).
 - **The log ID opens the list of receipts.** Whoever has it can read how many entries the log had, when, and how often it got a receipt, and can go on watching. The ID is also in every receipt. They can't read an entry, or confirm a guess at one. Whoever has the file `agent.log.witness` can test guesses at the entries it covers, so treat it like the log.
 - **Witness is one company,** and the same company makes the command. For a log that matters, use two keepers that have nothing to do with each other. Then neither can be leaned on, fail or disappear alone.
 
@@ -119,7 +119,7 @@ ln -s /var/log/agent/agent.log agent.log
 npx -y @headlessoracle/chirindo witness agent.log --follow
 ```
 
-The key and `agent.log.witness` are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, name the older file: `--rotated /var/log/agent/agent.log.1`. In this set-up older files aren't found by themselves: name them with `--rotated` for [`erase`](https://headlessoracle.com/witness#erase) too, and add them by hand to the command for the checker. And only root can use `erase`, `record` and `successor` there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.
+The key and `agent.log.witness` are then in that folder, and the log stays where it was. If the log was rotated while the command wasn't running, name the older file: `--rotated /var/log/agent/agent.log.1`. In this set-up older files aren't found by themselves, so add them by hand to the command for the checker too. And only root can use `record` and `successor` there, because that user may not write the log. Every file stays with the user it belongs to. A copy on another machine works too, if each line is sent there as it is written: followed there, it gets its receipts there. An agent can still write what it likes into its log, or stop writing.
 
 Without the folder the log can't go on under the same ID, unless you let the keys come from a secret of your own, as the README explains for containers. If it is lost, this goes on in a new log that names the old one: `npx -y @headlessoracle/chirindo witness successor --lost-key agent.log agent-2.log --recovery-key <its file>`. If the old log has no recovery key, give the option all the same, with a new file in another place. A check still says that nothing confirms the new log, but the new log then has a key for its own end.
 
@@ -138,7 +138,7 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
 
 ### Personal data: keep it out of the log
 
-A customer may ask you to erase their name. You can [erase an entry](https://headlessoracle.com/witness#erase), but every check says so from then on. If you plan ahead, you don't need that: keep the details in your own database, together with a random value, and put only a hash of the two into the log:
+A customer may ask you to erase their name. But a single entry can't be taken out of a log without a check showing it. So plan ahead: keep the details in your own database, together with a random value, and put only a hash of the two into the log:
 
 ```js
 import { createHash, randomBytes } from "node:crypto";
@@ -151,36 +151,28 @@ console.log("in the log:", JSON.stringify({ step: "refund approved", amount: "49
 
 If there is a dispute, you show the details and the random value, and anybody can work out the hash and find it in the log. If the customer asks to be erased, delete both. The log stays as it is and still reads `UNCHANGED`, and what is left in it says nothing about them, as long as nothing else in the entry does. Use a new random value for each entry. Without one, a name could be guessed from its hash. Backups and copies of the database keep what they have. We don't say that this satisfies any law: ask whoever advises you on data protection. [A small script](https://github.com/LembaGang/chirindo/tree/main/examples/witness-details) does the same with a file in place of the database.
 
-### If an entry has to go: erasing it
+### If something has to go all the same
 
-You can take the content of a single entry out of your log, for example a customer's name or a password that was logged by mistake. Every other entry can still be checked against the receipts. Stop `--follow`, or whatever else gets this log's receipts. The program that writes the log can go on. Then run:
+No command takes a single entry out, not even a password that was logged by mistake. What you can do is end the log, go on in a new one, and delete the old one whole. Know this before you do it:
+
+- **You lose the proof for the whole old log,** not only for the entry that had to go. Its entries can't be compared any more. Witness keeps its receipts, and they still show how many entries it had, and by when.
+- **Nothing confirms any more where the new log comes from.** A check of it begins with `UNCHANGED, but where it comes from is NOT CONFIRMED` from then on, with exit code 5, also with a recovery key: what could confirm it was in the old log.
+- **It doesn't reach copies.** Backups, copies of the log, and receipts that you gave out with the entry in them still show what it said.
+
+First stop every program that writes the log, and `--follow`. If you may still need to prove some of the other entries, save [their own receipts](https://headlessoracle.com/witness#one-entry). Then end the log:
 
 ```sh
-npx -y @headlessoracle/chirindo witness erase agent.log 12
-npx -y @headlessoracle/chirindo witness erase agent.log 12 --reason request --yes
+npx -y @headlessoracle/chirindo witness successor agent.log agent-2.log --recovery-key <its file>
 ```
 
-The first line only shows what would go, and ends with exit code 2. The second does it, also in older files of the log that stand beside it, and there is no way back. The reason is one of `request`, `retention`, `mistake` and `other`, and can be left out. First a new entry at the end of the log, signed with the log's key, announces it. Then the entry is written over where it stands, with `{"erased":true}` and spaces, so how long it was stays visible. If this is stopped halfway, run the same command again. For a log of 40 entries whose entry 12 held a customer's name, and which got a receipt about every three minutes, a check printed this afterwards, with exit code 12, in a test on 24 December 2026 against a copy of the service:
+The file is the one with the log's recovery key. If the log has none, name a new file in another place, and the new log gets one. The answer gives the new log's ID: send it, today, to whoever has the old one, and tell them why. The answer also says to keep both logs, which is right unless something has to go. Once it says `CLOSED`, delete the old log, its proof file and its private folder, and its older files if it was split, such as `agent.log.1`. There is no way back:
 
-```
-ERASED: the log's owner removed what entry 12 said. The other entries, 1 to 41, are what the witness saw.
-Entries 1 to 41 were on record by 2026-12-24T06:59:47.651Z. 5 receipts.
-Entries 2 to 14 were first seen together on 2026-12-24T06:50:53.962Z, 2 minutes after the receipt before (2026-12-24T06:47:56.515Z). A change to them in between wouldn't show.
-Entries 28 to 40 were first seen together on 2026-12-24T06:56:48.760Z, 2 minutes after the receipt before (2026-12-24T06:53:50.390Z). A change to them in between wouldn't show.
-Entry 12 erased (request): announced in entry 41, which was on record by 2026-12-24T06:59:47.651Z and not yet at 2026-12-24T06:56:48.760Z. That dates the announcement: the content can have gone at any time after it.
-What an erased entry said can't be checked any more; that some entry stood there by then can. Whoever holds a receipt for it with the entry in it, or an older copy of the log and its proof file, can still show what it said. An erasure is signed with the log's key: it is the word of whoever holds that key.
-One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
-Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
+```sh
+rm agent.log agent.log.witness
+rm -r .witness/agent.log
 ```
 
-So the log never passes for an untouched one. If something else was changed as well, the answer is `CHANGED` and names the erased entry too. Know this before you count on it:
-
-- **It can't reach copies.** Whoever already has an older copy of the log with its `agent.log.witness`, or a receipt with that entry in it, can still show what it said. That includes your own backups. Whoever has only the older `agent.log.witness` can still test guesses at the entry.
-- **The reason is your word.** A check shows that an entry was erased, and between which two receipts the announcement came on record. The content can have gone at any time after that. While it is announced and still there, a check says `NOT ERASED AS ANNOUNCED`, with exit code 5. A check can't show what the entry said, or whether the reason is true.
-- **It needs the log's private folder** and a user who may write the log's files, and the entry must have its receipt already. The lines that announce an erasure, or that end one log and open the next, can't be erased.
-- **If the log's keys come from a secret of your own,** whoever has that secret can still test guesses. [The README says what to do then](https://github.com/LembaGang/chirindo#taking-an-entrys-content-out).
-
-We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.
+Then let your programs write `agent-2.log`, and run `--follow` on it. We don't say that this satisfies any law. It is better to keep such details out of the log from the start, as above.
 
 ### What to hand over when there is a question
 
@@ -199,10 +191,9 @@ Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and
 
 Here the command that gets the receipts was stopped after the third entry. The check finds `agent.log.witness` by itself and asks Witness for the receipts. What is handed over with a log can make the answer worse, not better: a doctored file can't make a changed entry read as unchanged. The answer begins with one of these:
 
-- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered. If a `but` follows, read on: nothing confirms where the log comes from, or an entry was announced as erased and is still there.
+- `UNCHANGED`: the entries up to the number it gives are what Witness saw. It says how many later ones are not covered. If a `but` follows, read on: nothing confirms where the log comes from.
 - `CHANGED`: an entry was edited, removed, added or moved after Witness saw it, or `agent.log.witness` belongs to other entries. The same can show when a file of a log in several files is missing or in the wrong place, so first ask whether you have all of them. The answer names the first span that no longer fits, and says nothing for the entries after it.
 - `SHORTER`: Witness signed for entries that are not in the files, and the answer says for how many, or which. The copy is older than the last receipt, or entries were taken out, or a file of the log is missing, or [somebody else used the log's key](https://headlessoracle.com/auditors#key). It is also the answer when nothing certain shows where the entries given begin. Ask the owner for the rest.
-- `ERASED`: the log's owner took out what some entries said. The answer counts and names them, and the others were compared as usual.
 - `NOT CHECKED`: something couldn't be read, asked or compared, and the answer says what. Without `agent.log.witness`, for example, the entries can't be compared. That is no verdict on those entries. Read the line all the same: `A FALSE CLAIM` in it is something the owner has to explain.
 
 Scripts can go by [the exit code](https://headlessoracle.com/auditors#exit-codes). `--through 200` looks only at entries 1 to 200. `--from 501` is for whoever has only the newer files: it doesn't count then that entries 1 to 500 aren't given. The page for auditors also says what it means when [a log goes on in another](https://headlessoracle.com/auditors#successor). Add `--bitcoin` to compare the receipts with the Bitcoin block they are tied to. A receipt from the last hours has no Bitcoin proof yet, and the answer says so. That isn't a finding against the log.
@@ -308,9 +299,9 @@ Your entries never leave your machine. Witness gets a count, one hash, an ID, a 
 
 Yes, from the file that the command keeps beside the log. It holds the receipts and the Bitcoin proofs saved so far, and the whole log can be checked with it on anybody's own machine. If the newest receipts were left out of the file, that would not show.
 
-### Can I erase an entry later?
+### Can I take an entry out later?
 
-Yes. You can take out what one entry said, and every other entry can still be checked. A check of the log then begins with ERASED and names the entry, so it never passes for an untouched log. How long the entry was stays visible. Whoever already has an older copy of the log, or a receipt with that entry in it, can still show what it said. It is better to keep personal details in a file of their own and to put only a hash of them, made with a random value, into the log. We don't say that this satisfies any law.
+No. Once an entry has its receipt, a check shows that it was changed or removed. So keep personal details in a file of their own from the start, and put only a hash of them, made with a random value, into the log. If something has to go all the same, you end the log, go on in a new one, and delete the old log, its proof file and its private folder. The old log's entries then can't be compared any more, and its receipts still show how many there were, and by when. We don't say that this satisfies any law.
 
 ### What does it cost?
 
