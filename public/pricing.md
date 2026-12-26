@@ -40,17 +40,17 @@ Ask to be graded: `POST https://headlessoracle.com/v5/referee/intake` with `impl
 
 ## The outside checkpoint: Chirindo Witness
 
-A signed hash chain catches edits to an agent's log, but not the last records being cut off, or a history rewritten by whoever holds the signing key. Witness records checkpoints of your log outside your control and signs a receipt for each one. When the log is compared with those receipts, a cut-off tail, or a rewrite by the key holder, of any history up to the last witnessed checkpoint and made after that checkpoint was witnessed, shows up. Records after the last witnessed checkpoint are not covered. Verification is free and open source: anyone can run the check themselves.
+A signed hash chain catches edits to an agent's log, but not the last records being cut off, or a history rewritten by whoever holds the signing key. Witness records checkpoints of your log outside your control and signs a receipt for each one. When the log is compared with those receipts, a cut-off tail, or a rewrite by the key holder, of any history up to the last witnessed checkpoint and made after that checkpoint was witnessed, shows up. Records after the last witnessed checkpoint are not covered, and an action that was never logged doesn't show. Verification is free and open source: anyone can run the check themselves.
 
 The test counts any outside witness, not only ours. Headless Oracle's witness is run by Headless Oracle alone today: it is one outside party, not several. When the operator being tested is Headless Oracle itself, that witness is not an outside party.
 
 | Plan | Plan id | Price | What you get |
 |---|---|---|---|
-| Free | `witness_free` | $0 | Anonymous checkpoints from a shared pool, currently 2,000 new checkpoints per UTC day |
-| Evidence Starter | `custody_90d` | $49/month | Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free pool. For one production agent or a pilot. |
-| Evidence | `custody_1y` | $199/month | Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free pool. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents. |
+| Free | `witness_free` | $0 | No account, any number of entries: up to 600 new checkpoints per UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint can cover any number of entries. From one address, at most 30 logs a day that Witness hasn't seen before. Over a limit, new free checkpoints are refused until 00:00 UTC; the entries are still written, and the next receipt covers them. Others can use up the shared limit. |
+| Evidence Starter | `custody_90d` | $49/month | Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For one production agent or a pilot. |
+| Evidence | `custody_1y` | $199/month | Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents. |
 
-Buying without the page: `POST /v5/checkout {"plan":"custody_90d"}` returns a `transaction_id` for Paddle checkout and a `claim_token`; after payment, `POST /v5/claim {"claim_token":"…"}` answers `{"state":"ready","key":"…"}` once the payment is recorded. Details in the [Witness quickstart](https://headlessoracle.com/docs#witness-plans).
+Buying without the page: `POST /v5/checkout {"plan":"custody_90d"}` returns a `transaction_id` for Paddle checkout and a `claim_token`; after payment, `POST /v5/claim {"claim_token":"…"}` answers `{"state":"ready","key":"…"}` once the payment is recorded. The key goes into the environment of the command, as `CHIRINDO_WITNESS_ACCOUNT_KEY`. Details in the [Witness quickstart](https://headlessoracle.com/docs#witness-plans).
 
 Evidence that may support AIUC-1 E015.4. It does not make anyone compliant or certified; the honest limits are in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec).
 

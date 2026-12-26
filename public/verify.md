@@ -6,6 +6,8 @@ Check a receipt in your browser. Two kinds of receipt: a Chirindo agent log with
 
 ## Chirindo log + Witness receipt
 
+This is for the log that the Chirindo gate writes. For a log with a log ID, made with `chirindo witness`, use [the one command for auditors](https://headlessoracle.com/auditors#log-id).
+
 The page takes a JSON bundle with four members:
 
 - `entries`: the log, in order
@@ -22,7 +24,7 @@ Checks run by the page, in order:
 3. Receipt signed by Witness, naming this checkpoint
 4. Log at the witnessed count matches what Witness saw
 
-A witness receipt is Headless Oracle's signed statement that at `received_at` it was shown a checkpoint signed by the key with that thumbprint; it is only as reliable as Headless Oracle and its signing key. It does not prove who controls the key, that the records are true, or that they were written at the times they carry. The full list of limits is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
+A witness receipt is Headless Oracle's signed statement that at `received_at` it was shown a checkpoint signed by the key with that thumbprint; it is only as reliable as Headless Oracle and its signing key. It does not prove who controls the key, that the records are true, that every action was recorded, or that they were written at the times they carry. The full list of limits is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
 Verifying against a receipt file supplied by the operator trusts that operator. Only querying the witness is independent of the operator:
 

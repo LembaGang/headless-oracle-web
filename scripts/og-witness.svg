@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source of public/og-witness.png, the share picture of /witness and /prove-agent-log. Colours and fonts from public/css/site.css. Rendered in Chromium at 1200 x 630, with IBM Plex Serif and IBM Plex Mono installed. -->
+  <rect width="1200" height="630" fill="#F3F4F0"/>
+  <text x="80" y="104" font-family="IBM Plex Mono" font-size="28" fill="#14171B">Headless Oracle</text>
+  <line x1="80" y1="142" x2="1120" y2="142" stroke="#D5D8D0" stroke-width="2"/>
+  <g font-family="IBM Plex Serif" font-size="76" letter-spacing="-0.8" fill="#14171B">
+    <text x="80" y="266">Witness: a dated, outside</text>
+    <text x="80" y="358">record of what your AI</text>
+    <text x="80" y="450">agent did</text>
+  </g>
+  <rect x="80" y="528" width="14" height="14" fill="#0B6B4A"/>
+  <text x="110" y="545" font-family="IBM Plex Mono" font-size="28" fill="#5A6068">headlessoracle.com/witness</text>
+</svg>

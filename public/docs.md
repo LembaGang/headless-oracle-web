@@ -6,11 +6,13 @@ Two products: Chirindo Witness, signed receipts for the checkpoints of an agent'
 
 ## Chirindo Witness quickstart
 
-An operator sends signed chain checkpoints to the witness, which records each one and signs a receipt saying when it saw it. The witness attests only "at time T, I received this checkpoint, validly signed by the key with this thumbprint". It does not attest who owns the key, nor that the records are true.
+Any log with one entry per line can have an outside receipt for every entry with one command, `npx -y @headlessoracle/chirindo witness agent.log --follow`: see [/witness](https://headlessoracle.com/witness#start). The rest of this section is for the Chirindo gate and for clients that send checkpoints themselves.
+
+An operator sends signed chain checkpoints to the witness, which records each one and signs a receipt saying when it saw it. The witness attests only "at time T, I received this checkpoint, validly signed by the key with this thumbprint". It does not attest who owns the key, that the records are true, or that every action was recorded. The time in a checkpoint is the operator's; `received_at` is ours.
 
 What it adds: a cut-off tail, or a rewrite by the key holder (edit, delete or reorder, then re-sign and re-link), of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts. Records after the last witnessed checkpoint, and a history rewritten before it was first witnessed, are not. The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
-The free pool needs no account and no key: anonymous checkpoints share one daily pool (figure in the plan table below). Because anyone can submit without an account, anyone can use up the rate limit or the daily cap until it resets; paid plans get their own key and quota.
+Free use needs no account. Each log key gets up to 600 new checkpoints per UTC day of its own, and only checkpoints signed with that key count against it. One checkpoint can cover any number of entries. One network address (IPv4, or an IPv6 /64) gets up to 1,200 a day over all its log keys, and may start 30 log keys a day that Witness hasn't seen before. An IPv6 /56 gets up to 1,500, and a /48 up to 1,800 with 60 such log keys. A safety limit of 5,000 new checkpoints per UTC day covers all free users together, of which at most 2,500 are for log keys first seen that day, and at most 3,500 for those first seen within 7 days, that day included. Others can use up these shared limits. Over a limit, new free checkpoints are refused until 00:00 UTC, and the answer says which limit it was; log entries are still written, and the next receipt covers them. One address may also send only about 60 requests a minute. Paid plans get their own key and quota.
 
 ### Send your first checkpoint
 
@@ -36,12 +38,12 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
 
 Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so `JSON.stringify` gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry.
 
-With the Chirindo gate in front of your MCP server, checkpoints come from your real log: see [/witness](https://headlessoracle.com/witness#start) for `npx -y @headlessoracle/chirindo init`, `proxy` and `verify`.
+With the Chirindo gate in front of your MCP server, checkpoints come from your real log: see [/witness](https://headlessoracle.com/witness#gate) for `npx -y @headlessoracle/chirindo init`, `proxy` and `verify`.
 
 ### Verify a receipt
 
 1. **Fetch the receipts from Witness yourself.** Public, no auth: `GET https://api.headlessoracle.com/v1/witness/checkpoints?kid=<thumbprint>&session_id=<id>`. Verifying against a sidecar file trusts the operator who supplied it. Only querying the witness is independent of the operator.
-2. **Take the Witness public key.** Use `public_key` (hex, 32 raw bytes) of the `keys[]` entry in `GET https://api.headlessoracle.com/v5/keys` whose `key_id` equals the receipt's `public_key_id`, and pin it.
+2. **Take the Witness public key.** Use `public_key` (hex, 32 raw bytes) of the `keys[]` entry in `GET https://api.headlessoracle.com/v5/keys` whose `key_id` equals the receipt's `public_key_id`, and pin it. Receipts for logs made with `chirindo witness` (`session_id` starts with `wl1-`) have a key of their own, listed at `GET https://api.headlessoracle.com/v1/witness/keys`.
 3. **Check the signature.** The signed bytes are all receipt fields except `signature`, keys sorted, `JSON.stringify` with no whitespace, UTF-8; the signature is Ed25519, hex.
 4. **Compare the log with the receipts.** In your browser at [/verify](https://headlessoracle.com/verify), or offline with [@headlessoracle/receipt-verify](https://www.npmjs.com/package/@headlessoracle/receipt-verify) and `chirindo verify`. A log shorter than a witnessed count, or different from what Witness saw at that count, fails, and the check names the count where it fails.
 
@@ -49,7 +51,7 @@ With the Chirindo gate in front of your MCP server, checkpoints come from your r
 
 | Plan | Plan id | Price | Quota |
 |---|---|---|---|
-| Free pool | `witness_free` | $0 | 2,000 new checkpoints per UTC day, shared by every anonymous caller |
+| Free | `witness_free` | $0 | No account: up to 600 new checkpoints per UTC day for each log key, 1,200 for each network address and 5,000 for all free users together |
 | Evidence Starter | `custody_90d` | $49/month | Up to 1,000 new checkpoints per UTC day, your own key |
 | Evidence | `custody_1y` | $199/month | Up to 3,000 new checkpoints per UTC day, your own key |
 
@@ -64,6 +66,8 @@ curl -sS -X POST https://headlessoracle.com/v5/claim \
   -H 'Content-Type: application/json' \
   -d '{"claim_token":"<claim_token from the checkout response>"}'
 ```
+
+The key goes into the environment of whatever asks for the receipts: `CHIRINDO_WITNESS_ACCOUNT_KEY=ho_live_...`. `chirindo witness` and the gate both read it there, and without it the free limits apply. The gate also takes it from a file, with `--witness-account-key-file`. A client of your own sends it as `Authorization: Bearer ho_live_...` with each `POST /v1/witness/checkpoints`.
 
 ## Market-state receipts
 

@@ -40,7 +40,7 @@
           "name": "Chirindo Witness",
           "url": "https://headlessoracle.com/pricing#witness",
           "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "Any",
+          "operatingSystem": "Tested on Linux",
           "provider": { "@id": "https://headlessoracle.com/#org" },
           "offers": [
             {
@@ -49,7 +49,7 @@
               "name": "Free",
               "price": "0",
               "priceCurrency": "USD",
-              "description": "Anonymous checkpoints from a shared pool of 2,000 new ones a UTC day",
+              "description": "No account, any number of entries: up to 600 new checkpoints a UTC day for each log key, 1,200 for each network address and 5,000 for all free users together",
               "url": "https://headlessoracle.com/pricing#witness"
             },
             {
@@ -241,9 +241,9 @@
             <div class="sec-body">
                 <h2 id="h-witness">The outside checkpoint: Chirindo Witness</h2>
                 <div class="prose">
-                    <p>A signed hash chain catches edits to an agent's log, but not the last records being cut off, or a history rewritten by whoever holds the signing key. Witness records checkpoints of your log outside your control and signs a receipt for each one. When the log is compared with those receipts, a cut-off tail, or a rewrite by the key holder, of any history up to the last witnessed checkpoint and made after that checkpoint was witnessed, shows up. Records after the last witnessed checkpoint are not covered. Verification is free and open source: anyone can run the check themselves.</p>
+                    <p>A signed hash chain catches edits to an agent's log, but not the last records being cut off, or a history rewritten by whoever holds the signing key. Witness records checkpoints of your log outside your control and signs a receipt for each one. When the log is compared with those receipts, a cut-off tail, or a rewrite by the key holder, of any history up to the last witnessed checkpoint and made after that checkpoint was witnessed, shows up. Records after the last witnessed checkpoint are not covered, and an action that was never logged doesn't show. Verification is free and open source: anyone can run the check themselves.</p>
                     <p><a href="https://github.com/LembaGang/chirindo/tree/main/examples/e015-4-kit" target="_blank" rel="noopener">See the test kit: five tampering cases and an untouched control, chain alone vs witnessed</a> &middot; <a href="https://api.headlessoracle.com/v1/witness/spec" target="_blank" rel="noopener">Read the Witness spec</a></p>
-                    <p class="muted small">Free: anonymous checkpoints from a shared pool, currently 2,000 new checkpoints per UTC day. Paid plans get their own key and quota.</p>
+                    <p class="muted small">Free, with no account, for any number of entries: up to 600 new checkpoints per UTC day for each log key, 1,200 for each network address and 5,000 for all free users together. One checkpoint can cover any number of entries. From one address, at most 30 logs a day that Witness hasn't seen before. Over a limit, new free checkpoints are refused until 00:00 UTC; the entries are still written, and the next receipt covers them. Others can use up the shared limit. Paid plans get their own key and quota.</p>
                     <p class="small">The test counts any outside witness, not only ours. Headless Oracle's witness is run by Headless Oracle alone today: it is one outside party, not several. When the operator being tested is Headless Oracle itself, that witness is not an outside party.</p>
                 </div>
 
@@ -255,7 +255,7 @@
                         <h3>Evidence Starter</h3>
                         <p class="plan-price">$49</p>
                         <p class="plan-cycle">/month</p>
-                        <p class="plan-desc grow">Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free pool. For one production agent or a pilot.</p>
+                        <p class="plan-desc grow">Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For one production agent or a pilot.</p>
                         <button onclick="openPaddleCheckout('custody_90d')" id="custody_90d-btn" class="btn btn--block">Subscribe: $49/mo</button>
                         <div id="custody_90d-fallback" class="hidden plan-fallback"></div>
                     </div>
@@ -266,7 +266,7 @@
                         <h3>Evidence</h3>
                         <p class="plan-price">$199</p>
                         <p class="plan-cycle">/month</p>
-                        <p class="plan-desc grow">Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free pool. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents.</p>
+                        <p class="plan-desc grow">Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents.</p>
                         <button onclick="openPaddleCheckout('custody_1y')" id="custody_1y-btn" class="btn btn--block">Subscribe: $199/mo</button>
                         <div id="custody_1y-fallback" class="hidden plan-fallback"></div>
                     </div>
@@ -274,6 +274,7 @@
                 </div>
 
                 <div class="prose">
+                    <p class="muted small">The key goes into the environment of the command, as <code>CHIRINDO_WITNESS_ACCOUNT_KEY</code>. <a href="/docs#witness-plans">More in the docs</a>.</p>
                     <p class="muted small">Evidence that may support AIUC-1 E015.4. It does not make anyone compliant or certified; the honest limits are in the spec.</p>
                 </div>
             </div>

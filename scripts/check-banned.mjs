@@ -63,6 +63,8 @@ const BANNED = [
   ['sent by email after payment', 'paid keys are shown on screen after payment, not emailed (W4b)'],
   ['appear by email', 'paid keys are shown on screen after payment, not emailed (W4b)'],
   ['also sent by email', 'paid keys are shown on screen after payment, not emailed (W4b)'],
+  // Command output is written as [[OUTPUT: ...]] until the finished build has printed it.
+  ['[[OUTPUT', 'unfilled placeholder for real command output'],
   // Not banned: "Mastercard's Verifiable Intent". Removed from the human pages in W3 (#23),
   // but two published essays under public/essays/ still use it and are not edited here.
 ];
