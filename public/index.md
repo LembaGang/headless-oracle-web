@@ -44,11 +44,11 @@ A witness receipt is Headless Oracle's signed statement of what it was shown and
 - A session the operator never presents, or one restarted under a new key or session ID, starts with no receipts.
 - Witness is independent of the operator, not of Headless Oracle, which also publishes the gate.
 
-The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
+What applies to Witness itself is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`. What applies to logs, their files and rotation is in [the README](https://github.com/LembaGang/chirindo#running-it).
 
 ## Start in a minute
 
-For any log with one entry per line, run `npx -y @headlessoracle/chirindo witness agent.log --follow`. It prints a log ID: give it, today, to whoever may need to check the log one day. If there is ever a question, hand over the log together with the file `agent.log.witness` that the command keeps beside it. [More ways to start, and what your auditor runs](https://headlessoracle.com/witness#start).
+For any log with one entry per line, each with a time or a number, run `npx -y @headlessoracle/chirindo witness agent.log --follow`. It prints a log ID: give it, today, to whoever may need to check the log one day. If there is ever a question, hand over the log together with the file `agent.log.witness` that the command keeps beside it. [More ways to start, and what your auditor runs](https://headlessoracle.com/witness#start).
 
 ### Or send one checkpoint by hand
 
