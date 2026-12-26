@@ -272,17 +272,14 @@ async function main() {
   }
 
   // --- Introductory window ------------------------------------------------------------
-  // The page prints "Introductory until 31 December 2026" beside every referee price.
-  // If the worker moves the window and the page does not, the page is selling on a date
-  // that has passed.
+  // The introductory window was dropped at the end of 2026; the prices stayed. The worker
+  // sends introductory_until: null and the page carries no date. If either side ever gives
+  // a date again, the other must give the same one.
 
   if (refereeBlock) {
-    const apiUntil = refereeBlock.introductory_until;
-    if (!apiUntil) {
-      fail(EXIT_MISMATCH, 'MISMATCH introductory_until page=<present> api=<referee.introductory_until missing>');
-    }
+    const apiUntil = refereeBlock.introductory_until ?? null;
     for (const item of pageItems.filter((i) => REFEREE_PLANS.includes(i.plan))) {
-      if (item.introductoryUntil !== apiUntil) {
+      if ((item.introductoryUntil ?? null) !== apiUntil) {
         fail(
           EXIT_MISMATCH,
           `MISMATCH introductory_until page=${item.introductoryUntil || '<missing>'} api=${apiUntil} (plan ${item.plan})`,

@@ -82,4 +82,4 @@ Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --ch
 | Evidence pilot | $4,900 fixed | For a team in its audit window, scope agreed by conversation |
 | Annual programmes | $60,000 or $150,000 a year | By invoice, after a conversation |
 
-Evidence Starter and Evidence prices are introductory until 31 December 2026. Checking receipts is always free. [All plans and terms](https://headlessoracle.com/pricing#witness)
+Checking receipts is always free. [All plans and terms](https://headlessoracle.com/pricing#witness)

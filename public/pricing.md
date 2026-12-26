@@ -25,7 +25,7 @@ Headless Oracle wrote this test. Headless Oracle also makes Chirindo, the tool i
 
 ## Get your tool graded
 
-We run the five-alteration test on one version of your tool and publish the result: what your tool's own verification printed for each copy, whether the last two alterations were checked against an outside party, and how many records came after the last outside checkpoint. A published pass carries the limits listed above. If your tool changes, a re-grade publishes the new result beside the original. Headless Oracle wrote the test, makes Chirindo and runs a witness service, so run the test yourself rather than take our grade on trust. Introductory prices, held until 31 December 2026.
+We run the five-alteration test on one version of your tool and publish the result: what your tool's own verification printed for each copy, whether the last two alterations were checked against an outside party, and how many records came after the last outside checkpoint. A published pass carries the limits listed above. If your tool changes, a re-grade publishes the new result beside the original. Headless Oracle wrote the test, makes Chirindo and runs a witness service, so run the test yourself rather than take our grade on trust.
 
 ### The neutrality rule
 
@@ -49,8 +49,6 @@ The test counts any outside witness, not only ours. Headless Oracle's witness is
 | Free | `witness_free` | $0 | Anonymous checkpoints from a shared pool, currently 2,000 new checkpoints per UTC day |
 | Evidence Starter | `custody_90d` | $49/month | Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free pool. For one production agent or a pilot. |
 | Evidence | `custody_1y` | $199/month | Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free pool. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents. |
-
-Evidence Starter and Evidence are introductory until 31 December 2026.
 
 Buying without the page: `POST /v5/checkout {"plan":"custody_90d"}` returns a `transaction_id` for Paddle checkout and a `claim_token`; after payment, `POST /v5/claim {"claim_token":"…"}` answers `{"state":"ready","key":"…"}` once the payment is recorded. Details in the [Witness quickstart](https://headlessoracle.com/docs#witness-plans).
 
