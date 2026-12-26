@@ -270,7 +270,7 @@ Whoever holds a receipt for that entry, with the entry in it, can show what it s
         </div>
 
         <h2 id="now">With one command: Witness</h2>
-        <p>Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within <a href="/witness#limits">daily limits</a> on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line. We have tested it on Linux, and not yet on Windows or a Mac.</p>
+        <p>Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within <a href="/witness#limits">daily limits</a> on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line. We test it on Linux and, with fewer tests, on a Mac. On Windows it checks logs (<code>check</code> and <code>verify</code>) but can't keep a record of one yet: run it in WSL or a Linux container there.</p>
         <div class="code-block">
           <div class="code-head"><span>shell</span><button type="button" class="copy" data-copy="code-follow">Copy</button></div>
 <pre id="code-follow"><code>npx -y @headlessoracle/chirindo witness agent.log --follow</code></pre>

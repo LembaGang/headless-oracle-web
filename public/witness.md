@@ -53,7 +53,7 @@ The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness
 
 ## Start in a minute
 
-You need Node 20 or later. There is no account and no key to set up. We have tested it on Linux, and not yet on Windows or a Mac.
+You need Node 20 or later. There is no account and no key to set up. We test it on Linux and, with fewer tests, on a Mac. On Windows it checks logs (`check` and `verify`) but can't keep a record of one yet: run it in WSL or a Linux container there.
 
 ```sh
 npx -y @headlessoracle/chirindo witness agent.log --follow
@@ -127,7 +127,7 @@ Without the folder the log can't go on under the same ID, unless you let the key
 
 ### If the log is split into several files
 
-Rotate by renaming the file, as logrotate and most logging libraries do. Numbers or dates in the names are fine, and so is packing with gzip. Don't copy the file and empty it: that can lose lines without a word, and a check of all the files can then read `CHANGED` though nobody changed anything. The command reads the renamed file to its end and goes on with the new one, also when it wasn't running then. If it isn't certain which files belong to the log, for example after two rotations that it didn't see, it stops, sends nothing and asks. It prints a command for each way it can have been: run the one that is true, because a wrong answer can't be taken back. Copying over an older file, undoing a rotation and restoring a backup aren't supported. If the files then don't show how the log goes on, you may need [a new log](https://headlessoracle.com/witness#stuck).
+Rotate by renaming the file, as logrotate and most logging libraries do. Numbers or dates in the names are fine, and so is packing with gzip. Don't copy the file and empty it: that can lose lines without a word, and a check of all the files can then read `CHANGED` though nobody changed anything. The command reads the renamed file to its end and goes on with the new one, also when it wasn't running then. If it isn't certain which files belong to the log, for example after two rotations that it didn't see, it stops, sends nothing and asks. It prints a command for each way it can have been: run the one that is true, because a wrong answer can't be taken back. If another agent's log lies in the same folder under a name like `agent-1.log`, give it its own record first, so that the two aren't mixed up. Copying over an older file, undoing a rotation and restoring a backup aren't supported. If the files then don't show how the log goes on, you may need [a new log](https://headlessoracle.com/witness#stuck).
 
 Exit code 0 from `witness` or `record` means that every whole line in the log and its older files is on record, once. A line that isn't is named, with its file, and the exit code is 5, for example when a program still wrote to the older file after the log had moved on. Move such lines to the end of the log.
 

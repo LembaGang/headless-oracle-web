@@ -112,7 +112,7 @@ The log is one part of the evidence. This is what answers each question in the d
 
 ## With one command: Witness
 
-Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within [daily limits](https://headlessoracle.com/witness#limits) on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line. We have tested it on Linux, and not yet on Windows or a Mac.
+Headless Oracle, which publishes this page, makes and runs Witness, an outside witness for the whole log. It is free for any number of entries, with no account, within [daily limits](https://headlessoracle.com/witness#limits) on the number of receipts, one of which all free users share. You need Node 20 or later and a log with one entry per line. We test it on Linux and, with fewer tests, on a Mac. On Windows it checks logs (`check` and `verify`) but can't keep a record of one yet: run it in WSL or a Linux container there.
 
 ```sh
 npx -y @headlessoracle/chirindo witness agent.log --follow
