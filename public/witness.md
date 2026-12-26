@@ -290,7 +290,7 @@ To send one checkpoint by hand, with nothing but Node and curl, see [the docs](h
 
 With a plan, put its key into the environment of whatever asks for the receipts, which is `--follow`, `record`, the MCP server or your own program: `CHIRINDO_WITNESS_ACCOUNT_KEY=ho_live_...`. There is nothing else to set. Without it the free limits apply.
 
-Evidence Starter and Evidence prices are introductory until 31 December 2026. Checking receipts is always free. [All plans and terms](https://headlessoracle.com/pricing#witness)
+Checking receipts is always free. [All plans and terms](https://headlessoracle.com/pricing#witness)
 
 ## Questions
 

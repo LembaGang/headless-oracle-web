@@ -58,7 +58,6 @@
               "name": "Evidence Starter",
               "price": "49",
               "priceCurrency": "USD",
-              "priceValidUntil": "2026-12-31",
               "description": "$49/month. Your own Witness key, up to 1,000 new checkpoints a UTC day",
               "url": "https://headlessoracle.com/pricing#witness"
             },
@@ -68,7 +67,6 @@
               "name": "Evidence",
               "price": "199",
               "priceCurrency": "USD",
-              "priceValidUntil": "2026-12-31",
               "description": "$199/month. Your own Witness key, up to 3,000 new checkpoints a UTC day",
               "url": "https://headlessoracle.com/pricing#witness"
             }
@@ -153,7 +151,6 @@
                 <h2 id="h-referee">Get your tool graded</h2>
                 <div class="prose">
                     <p>We run the five-alteration test on one version of your tool and publish the result: what your tool's own verification printed for each copy, whether the last two alterations were checked against an outside party, and how many records came after the last outside checkpoint. A published pass carries the limits listed above. If your tool changes, a re-grade publishes the new result beside the original. Headless Oracle wrote the test, makes Chirindo and runs a witness service, so run the test yourself rather than take our grade on trust.</p>
-                    <p class="mono small">Introductory prices, held until 31 December 2026.</p>
                 </div>
 
                 <!-- The neutrality rule. Verbatim and whole; do not paraphrase, do not split. -->
@@ -166,22 +163,22 @@
                 <div class="plans">
 
                     <!-- Conformance entry -->
-                    <div class="plan" data-price-item data-plan="conformance_entry" data-price-usd="2500" data-cycle="one-time" data-introductory-until="2026-12-31">
+                    <div class="plan" data-price-item data-plan="conformance_entry" data-price-usd="2500" data-cycle="one-time">
                         <p class="plan-kind">One-time</p>
                         <h3>Conformance entry</h3>
                         <p class="plan-price">$2,500</p>
-                        <p class="plan-cycle">one-time · Introductory until 31 December 2026</p>
+                        <p class="plan-cycle">one-time</p>
                         <p class="plan-desc grow">One version of your tool run through the five-alteration test. The run and the result are published, with the count of records after the last outside checkpoint.</p>
                         <button onclick="openPaddleCheckout('conformance_entry')" id="conformance_entry-btn" class="btn btn--block">Buy entry: $2,500</button>
                         <div id="conformance_entry-fallback" class="hidden plan-fallback"></div>
                     </div>
 
                     <!-- Re-grade -->
-                    <div class="plan" data-price-item data-plan="regrade" data-price-usd="750" data-cycle="one-time" data-introductory-until="2026-12-31">
+                    <div class="plan" data-price-item data-plan="regrade" data-price-usd="750" data-cycle="one-time">
                         <p class="plan-kind">One-time</p>
                         <h3>Re-grade</h3>
                         <p class="plan-price">$750</p>
-                        <p class="plan-cycle">one-time · Introductory until 31 December 2026</p>
+                        <p class="plan-cycle">one-time</p>
                         <p class="plan-desc grow">A fresh run after your tool changed. The new result is published beside the original.</p>
                         <button onclick="openPaddleCheckout('regrade')" id="regrade-btn" class="btn btn--block">Buy re-grade: $750</button>
                         <div id="regrade-fallback" class="hidden plan-fallback"></div>
@@ -253,22 +250,22 @@
                 <div class="plans">
 
                     <!-- Evidence Starter (Witness account), plan custody_90d -->
-                    <div class="plan" data-price-item data-plan="custody_90d" data-price-usd="49" data-cycle="month" data-introductory-until="2026-12-31">
+                    <div class="plan" data-price-item data-plan="custody_90d" data-price-usd="49" data-cycle="month">
                         <p class="plan-kind">Subscription · Witness account</p>
                         <h3>Evidence Starter</h3>
                         <p class="plan-price">$49</p>
-                        <p class="plan-cycle">/month · Introductory until 31 December 2026</p>
+                        <p class="plan-cycle">/month</p>
                         <p class="plan-desc grow">Your own Witness key, shown on screen after payment. Up to 1,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For one production agent or a pilot.</p>
                         <button onclick="openPaddleCheckout('custody_90d')" id="custody_90d-btn" class="btn btn--block">Subscribe: $49/mo</button>
                         <div id="custody_90d-fallback" class="hidden plan-fallback"></div>
                     </div>
 
                     <!-- Evidence (Witness account), plan custody_1y -->
-                    <div class="plan" data-price-item data-plan="custody_1y" data-price-usd="199" data-cycle="month" data-introductory-until="2026-12-31">
+                    <div class="plan" data-price-item data-plan="custody_1y" data-price-usd="199" data-cycle="month">
                         <p class="plan-kind">Subscription · Witness account</p>
                         <h3>Evidence</h3>
                         <p class="plan-price">$199</p>
-                        <p class="plan-cycle">/month · Introductory until 31 December 2026</p>
+                        <p class="plan-cycle">/month</p>
                         <p class="plan-desc grow">Your own Witness key, shown on screen after payment. Up to 3,000 new checkpoints per UTC day, drawn from your own quota, not the free allowance. For teams preparing evidence for AIUC-1 E015.4 log integrity across several agents.</p>
                         <button onclick="openPaddleCheckout('custody_1y')" id="custody_1y-btn" class="btn btn--block">Subscribe: $199/mo</button>
                         <div id="custody_1y-fallback" class="hidden plan-fallback"></div>
