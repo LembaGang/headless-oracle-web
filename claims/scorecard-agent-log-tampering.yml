@@ -1475,7 +1475,7 @@ claims:
   - id: scorecard-154
     sentence: A graded run (called a conformance entry on the pricing page; that is the name of our own paid test run, not conformance to any standard) is $2,500 one-time; a re-grade after your tool changes is $750 one-time, published beside the original.
     status: SOURCED
-    source: pricing.html lines 169-186 (conformance_entry $2,500 one-time; regrade $750 one-time)
+    source: pricing.html lines 166-185 (conformance_entry $2,500 one-time; regrade $750 one-time)
     depends_on:
       - pricing.html
       - public/pricing.md
