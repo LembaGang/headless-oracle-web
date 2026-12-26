@@ -131,14 +131,14 @@ Rotate by renaming the file, as logrotate and most logging libraries do. Numbers
 
 Exit code 0 from `witness` or `record` means that every whole line in the log and its older files is on record, once. A line that isn't is named, with its file, and the exit code is 5, for example when a program still wrote to the older file after the log had moved on. Move such lines to the end of the log.
 
-A checker names all the files, oldest first, and `npx -y @headlessoracle/chirindo witness evidence agent.log` prints the command with all of them. Named in the wrong order, the check says so and gives the right one, as far as the entries have receipts. If a file is missing, it says which entries aren't there, as far as it can tell. For a log that was split after entry 500 and got a receipt about every three minutes, a check with only the newer file printed this on 25 December 2026, with exit code 11:
+A checker names all the files, oldest first, and `npx -y @headlessoracle/chirindo witness evidence agent.log` prints the command with all of them. Named in the wrong order, the check says so and gives the right one, as far as the entries have receipts. If a file is missing, it says which entries aren't there, as far as it can tell. For a log that was split after entry 500 and got a receipt about every three minutes, a check with only the newer file printed this on 26 December 2026, with exit code 11:
 
 ```
 SHORTER: entries 501 to 900 are unchanged. Entries 1 to 500 are not in the files you gave.
 Ask for the older files too, and name all of them, oldest first.
-Entries 501 to 900 were on record by 2026-12-25T12:04:45.793Z. 5 receipts.
-Entries 501 to 700 were first seen together on 2026-12-25T11:58:49.821Z, 2 minutes after the receipt before (2026-12-25T11:55:51.820Z). A change to them in between wouldn't show.
-Entries 701 to 800 were first seen together on 2026-12-25T12:01:48.934Z, 2 minutes after the receipt before (2026-12-25T11:58:49.821Z). A change to them in between wouldn't show.
+Entries 501 to 900 were on record by 2026-12-26T06:46:15.037Z. 5 receipts.
+Entries 501 to 700 were first seen together on 2026-12-26T06:40:20.472Z, 2 minutes after the receipt before (2026-12-26T06:37:24.160Z). A change to them in between wouldn't show.
+Entries 801 to 900 were first seen together on 2026-12-26T06:46:15.037Z, 2 minutes after the receipt before (2026-12-26T06:43:17.726Z). A change to them in between wouldn't show.
 One history: each of its receipts names the one before it by its hash, and the witness checked before signing that it extends it.
 Bitcoin: not yet. The witness ties its receipts to Bitcoin every few minutes and a block confirms them some hours later.
 ```
