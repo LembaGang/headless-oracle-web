@@ -74,7 +74,7 @@ entry 2: receipt signed 2026-12-23T14:15:32.139Z
 entry 3: receipt signed 2026-12-23T14:15:34.144Z
 ```
 
-This is what a build of 0.8.0 printed on 23 December 2026 against a test copy of the service, so the live Witness doesn't know the log IDs on this page. The three entries are those of [this example](https://headlessoracle.com/prove-agent-log#example). The second line is about the [recovery key](https://headlessoracle.com/witness#recovery-key), which can only be made at a log's first use: if the log matters, take the next step first. If your log has entries already, it says first that nothing vouches for them so far.
+This is what a test build of the command printed on 23 December 2026 against a test copy of the service, so the live Witness doesn't know the log IDs on this page. The three entries are those of [this example](https://headlessoracle.com/prove-agent-log#example). The second line is about the [recovery key](https://headlessoracle.com/witness#recovery-key), which can only be made at a log's first use: if the log matters, take the next step first. If your log has entries already, it says first that nothing vouches for them so far.
 
 It watches the log and gets a receipt for each new entry. Beside the log it keeps a file, `agent.log.witness`, with the receipts and what a checker needs to compare them with the entries.
 
