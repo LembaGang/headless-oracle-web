@@ -54,7 +54,7 @@
 <main id="main">
     <div class="wrap page-head">
         <h1>Privacy Policy</h1>
-        <p class="legal-meta">Last updated: March 2, 2026</p>
+        <p class="legal-meta">Last updated: December 28, 2026</p>
     </div>
 
     <div class="wrap page-body">
@@ -71,7 +71,7 @@
                 <ul>
                     <li><strong>API key and email address</strong> — when you sign up for a paid plan, used for authentication and account management.</li>
                     <li><strong>API usage data</strong> — request counts, endpoints called, MIC codes queried, and timestamps. Stored in our audit log for operational integrity.</li>
-                    <li><strong>IP address</strong> — logged temporarily for rate-limiting and DDoS protection, then purged.</li>
+                    <li><strong>IP address</strong> — logged temporarily for rate-limiting and DDoS protection, then purged. For free use of Witness we keep a hash made from it (section 05).</li>
                     <li><strong>Payment information</strong> — processed by Paddle, our merchant of record. We do not store card details.</li>
                 </ul>
             </section>
@@ -103,7 +103,9 @@
                 <ul>
                     <li>API usage logs are retained for 90 days, then permanently deleted.</li>
                     <li>Account information is retained while your subscription is active.</li>
-                    <li>You may request deletion of your data at any time by emailing <!--email_off--><a href="mailto:hello@headlessoracle.com">hello@headlessoracle.com</a><!--/email_off-->.</li>
+                    <li><strong>Witness receipts are kept permanently</strong> and can be read by anyone who has the log ID. Each holds a number of entries, hashes, the fingerprint of a public key, a log ID, times and signatures, never the content of a log. They can't be deleted, because the proof they give to others rests on them. Some are also tied to the Bitcoin blockchain by a hash. Beside each receipt we keep the public key that signed the checkpoint and, for a paid plan, an identifier made from the plan's key; neither is in the public list.</li>
+                    <li>To limit free use of Witness and the reading of long lists, we keep a hash made from a network address (for IPv6, also from the networks around it), the UTC day and a secret key of ours, with a number beside it. The day is part of it, so the same address gives another hash on another day. These hashes are deleted after 90 days, and are gone from our database's backups within 30 days more.</li>
+                    <li>You may request deletion of your account and usage data at any time by emailing <!--email_off--><a href="mailto:hello@headlessoracle.com">hello@headlessoracle.com</a><!--/email_off-->.</li>
                 </ul>
             </section>
 
@@ -127,7 +129,7 @@
 
             <section>
                 <h2><span class="num">07</span> Your Rights</h2>
-                <p>You may request access to, correction of, or deletion of your personal data at any time by contacting <!--email_off--><a href="mailto:hello@headlessoracle.com">hello@headlessoracle.com</a><!--/email_off-->. We will respond within 30 days.</p>
+                <p>You may request access to, correction of, or deletion of your personal data at any time by contacting <!--email_off--><a href="mailto:hello@headlessoracle.com">hello@headlessoracle.com</a><!--/email_off-->. We will respond within 30 days. Section 05 says what we can't delete.</p>
             </section>
 
             <section>
