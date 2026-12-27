@@ -48,7 +48,7 @@ What applies to Witness itself is in the [Witness spec](https://api.headlessorac
 
 ## Start in a minute
 
-For any log with one entry per line, each with a time or a number, run `npx -y @headlessoracle/chirindo witness agent.log --follow`. It prints a log ID: give it, today, to whoever may need to check the log one day. If there is ever a question, hand over the log together with the file `agent.log.witness` that the command keeps beside it. [More ways to start, and what your auditor runs](https://headlessoracle.com/witness#start).
+For any log with one entry per line, each with a time or a number that never starts again, run `npx -y @headlessoracle/chirindo witness agent.log --follow`. It prints a log ID: give it, today, to whoever may need to check the log one day. If there is ever a question, hand over the log together with the file `agent.log.witness` that the command keeps beside it. [More ways to start, and what your auditor runs](https://headlessoracle.com/witness#start).
 
 ### Or send one checkpoint by hand
 
