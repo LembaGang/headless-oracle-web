@@ -8,7 +8,7 @@ Chirindo signs each agent action into a hash-chained log. Witness signs a receip
 
 Checking is free, with open-source tools, and an auditor can fetch the receipts from Witness directly instead of taking them from the operator.
 
-- [Get a free checkpoint](https://headlessoracle.com/witness#start): free checkpoints need no account and come from a shared pool of 2,000 a UTC day.
+- [Get a free checkpoint](https://headlessoracle.com/witness#start): free checkpoints need no account and have [daily limits](https://headlessoracle.com/v5/pricing).
 - [Evidence Starter, $49/month](https://headlessoracle.com/pricing#witness): paid plans get their own key and quota.
 
 ## How it works
@@ -50,7 +50,7 @@ curl -sS https://api.headlessoracle.com/v1/witness/checkpoints \
   --data-binary @checkpoint.json
 ```
 
-Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so `JSON.stringify` gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry. Free checkpoints share a pool of 2,000 new ones a UTC day.
+Witness answers `201` with a receipt signed by Headless Oracle. The checkpoint's keys are written in sorted order, so `JSON.stringify` gives the exact bytes the spec signs. With the gate, the count and the head hash come from your log; here they stand in for one placeholder entry. Free checkpoints need no account and have [daily limits](https://headlessoracle.com/v5/pricing).
 
 ### Put the gate in front of your MCP server
 
@@ -76,7 +76,7 @@ Sending checkpoints to Witness from the gate (`chirindo checkpoint`, `proxy --ch
 
 | Plan | Price | What you get |
 |---|---|---|
-| Free | $0 | Anonymous checkpoints from a shared pool of 2,000 new ones a UTC day |
+| Free | $0 | No account, within daily limits ([current figures](https://headlessoracle.com/v5/pricing)) |
 | Evidence Starter | $49/month | Your own Witness key, up to 1,000 new checkpoints a UTC day |
 | Evidence | $199/month | Your own Witness key, up to 3,000 new checkpoints a UTC day |
 | Evidence pilot | $4,900 fixed | For a team in its audit window, scope agreed by conversation |

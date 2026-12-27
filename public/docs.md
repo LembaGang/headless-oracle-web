@@ -10,7 +10,7 @@ An operator sends signed chain checkpoints to the witness, which records each on
 
 What it adds: a cut-off tail, or a rewrite by the key holder (edit, delete or reorder, then re-sign and re-link), of any history up to the last witnessed checkpoint, made after that checkpoint was witnessed, is detected when the chain is compared with the witness's receipts. Records after the last witnessed checkpoint, and a history rewritten before it was first witnessed, are not. The full list is in the [Witness spec](https://api.headlessoracle.com/v1/witness/spec), under `honest_limits`.
 
-The free pool needs no account and no key: anonymous checkpoints share one daily pool (figure in the plan table below). Because anyone can submit without an account, anyone can use up the rate limit or the daily cap until it resets; paid plans get their own key and quota.
+Free use needs no account and no key of ours. It has daily limits ([current figures](https://headlessoracle.com/v5/pricing)), and part of them is shared by everybody who uses it free: anyone can use up that part, or the rate limit, until it resets. Paid plans get their own key and quota.
 
 ### Send your first checkpoint
 
@@ -49,7 +49,7 @@ With the Chirindo gate in front of your MCP server, checkpoints come from your r
 
 | Plan | Plan id | Price | Quota |
 |---|---|---|---|
-| Free pool | `witness_free` | $0 | 2,000 new checkpoints per UTC day, shared by every anonymous caller |
+| Free | `witness_free` | $0 | No account, within daily limits ([current figures](https://headlessoracle.com/v5/pricing)) |
 | Evidence Starter | `custody_90d` | $49/month | Up to 1,000 new checkpoints per UTC day, your own key |
 | Evidence | `custody_1y` | $199/month | Up to 3,000 new checkpoints per UTC day, your own key |
 

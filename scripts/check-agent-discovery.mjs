@@ -125,11 +125,10 @@ function visibleText(html) {
 
 /**
  * Facts the homepage must state and the Markdown must state identically. The homepage
- * leads with Chirindo Witness since W4 (2026-10-04), so these are its facts: the free
- * pool, the paid quotas, every dollar amount, the monthly prices, the venue count.
+ * leads with Chirindo Witness since W4 (2026-10-04), so these are its facts:
+ * the paid quotas, every dollar amount, the monthly prices, the venue count.
  */
 const FACTS = {
-  pool: /pool of (\d[\d,]*)/g,
   quota: /up to (\d[\d,]*) new checkpoints a UTC day/g,
   dollars: /\$(\d[\d,]*(?:\.\d+)?)/g,
   monthly: /\$(\d[\d,]*(?:\.\d+)?)\/month/g,
