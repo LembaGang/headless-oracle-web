@@ -54,7 +54,7 @@
 <main id="main">
     <div class="wrap page-head">
         <h1>Privacy Policy</h1>
-        <p class="legal-meta">Last updated: March 2, 2026</p>
+        <p class="legal-meta">Last updated: December 28, 2026</p>
     </div>
 
     <div class="wrap page-body">
@@ -72,7 +72,7 @@
                     <li><strong>API key and email address</strong> — when you sign up for a paid plan, used for authentication and account management.</li>
                     <li><strong>API usage data</strong> — request counts, endpoints called, MIC codes queried, and timestamps. Stored in our audit log for operational integrity.</li>
                     <li><strong>IP address</strong> — logged temporarily for rate-limiting and DDoS protection, then purged.</li>
-                    <li><strong>Payment information</strong> — processed by Paddle, our merchant of record. We do not store card details.</li>
+                    <li><strong>Payment information</strong> — processed by Paddle, our merchant of record. We do not store card details. If you pay with USDC through x402 instead, we record the address that paid, the transaction, the amount and the time (section 05).</li>
                 </ul>
             </section>
 
@@ -82,7 +82,7 @@
                     <li>We do not track individual browsing behaviour on this website.</li>
                     <li>We do not use cookies for advertising or tracking.</li>
                     <li>We do not collect portfolio holdings, trading positions, or account balances.</li>
-                    <li>We do not collect wallet addresses or private keys.</li>
+                    <li>We do not collect private keys. We record a wallet address only when you pay with x402 (section 02).</li>
                     <li>The demo endpoint requires no personal information whatsoever.</li>
                 </ul>
             </section>
@@ -91,7 +91,7 @@
                 <h2><span class="num">04</span> How We Use Your Data</h2>
                 <ul>
                     <li>To provide and maintain the API service.</li>
-                    <li>To process payments via Paddle.</li>
+                    <li>To process payments, through Paddle or x402.</li>
                     <li>To communicate service updates and billing information.</li>
                     <li>To enforce rate limits and prevent abuse.</li>
                     <li>To maintain audit logs as evidence of operational integrity (dispute resolution).</li>
@@ -103,6 +103,7 @@
                 <ul>
                     <li>API usage logs are retained for 90 days, then permanently deleted.</li>
                     <li>Account information is retained while your subscription is active.</li>
+                    <li><strong>Records of x402 payments are kept without a time limit:</strong> the address that paid, the transaction, the amount and the time. Anyone can read them at headlessoracle.com/v5/payment-proof, except payments for a Builder or Pro API key, which are not listed there; for these we also keep which key was bought. If a payment bought a Witness receipt, its transaction and amount also stand with that receipt for good, and anyone who has the receipt can read them. The blockchain holds the same payment for good, and nobody can delete it there.</li>
                     <li>You may request deletion of your data at any time by emailing <!--email_off--><a href="mailto:hello@headlessoracle.com">hello@headlessoracle.com</a><!--/email_off-->.</li>
                 </ul>
             </section>
@@ -114,6 +115,8 @@
                     <dl class="deflist">
                         <dt>Paddle (paddle.com)</dt>
                         <dd>Payment processing and merchant of record. Paddle receives billing information and processes payments on our behalf.</dd>
+                        <dt>Coinbase (coinbase.com)</dt>
+                        <dd>Checking and settling x402 payments. Coinbase receives the signed payment that you send.</dd>
                         <dt>Cloudflare (cloudflare.com)</dt>
                         <dd>Hosting, CDN, and DDoS protection. Cloudflare processes network requests on our behalf.</dd>
                         <dt>Supabase (supabase.com)</dt>
