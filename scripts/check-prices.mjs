@@ -495,8 +495,6 @@ function checkPlanRows(specs, { tiers, refereeBlock, apiByPlan, pageItems }) {
       ];
       for (const [field, re] of quotas) {
         if (typeof tier?.[field] !== 'number') continue;
-        // The free row may state no figure at all and name where the current ones are.
-        if (price === 0 && field === 'checkpoints_per_day' && !/\d{3}/.test(text.replace(/\(https?:[^)]*\)/g, '')) && /daily limits/.test(text) && /current figures/.test(text)) continue;
         if (figure(re) !== tier[field]) fail(EXIT_MISMATCH, `MISMATCH ${id}.row_${field} page=${file}:${figure(re)} api=${tier[field]}`);
       }
       const u = tier?.introductory_until || (service && refereeBlock.introductory_until);
@@ -583,10 +581,7 @@ function checkOfferPages(pages, tiers) {
       }
       // A daily checkpoint figure in the offer must be the API's.
       const n = String(o.description || '').match(/(?:pool of|up to) (\d[\d,]*)/);
-      // Between two deploys of the service the free offer states no figure at all and names
-      // where the current ones are.
-      const pointed = price === 0 && !/\d{3}/.test(o.description) && o.description.includes(`current figures: ${DEFAULT_API}`);
-      if (tier.checkpoints_per_day !== undefined && !pointed && (!n || money(n[1]) !== tier.checkpoints_per_day)) {
+      if (tier.checkpoints_per_day !== undefined && (!n || money(n[1]) !== tier.checkpoints_per_day)) {
         fail(EXIT_MISMATCH, `MISMATCH ${o.sku}.jsonld_checkpoints_per_day page=${page}:${n ? n[1] : '<none>'} api=${tier.checkpoints_per_day}`);
       }
       // A paid monthly offer must also be what the page shows a human.
