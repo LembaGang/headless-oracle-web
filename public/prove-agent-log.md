@@ -2,7 +2,7 @@
 
 Headless Oracle · https://headlessoracle.com/prove-agent-log
 
-Published 22 December 2026, last changed 25 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.
+Published 30 December 2026, by Headless Oracle, which makes and runs Witness, one of the ways below.
 
 Keep an audit log with one entry for each thing the agent does and, as it grows, give a third party outside your company its fingerprint: how many entries there are, and one hash over all of them. Anyone who gets the log later can work out the fingerprint again, and if an entry up to that number was changed, removed, added or moved since, it no longer matches.
 
